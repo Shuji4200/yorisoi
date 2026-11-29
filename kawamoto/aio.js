@@ -117,7 +117,7 @@ window.YAIO = {
     const kg = el('div', 'y-aio-kpis');
     kpis.forEach(([l, v, u, s2, tone]) => { const c = el('div', 'y-aio-k ' + tone); const vv = el('div', 'v'); vv.append(el('b', null, v), el('span', null, u)); c.append(el('div', 'l', l), vv, el('div', 's', s2)); kg.append(c); });
     // 表を作る小さな関数
-    const table = (heads, rows) => { const t = el('table'); const h = el('tr'); heads.forEach((x) => h.append(el('th', null, x))); t.append(h); rows.forEach((cells) => { const tr = el('tr'); cells.forEach((c) => tr.append(c instanceof Node ? c : el('td', null, c))); t.append(tr); }); return t; };
+    const table = (heads, rows) => { const t = el('table'); const h = el('tr'); heads.forEach((x) => h.append(el('th', null, x))); t.append(h); let long = false; rows.forEach((cells) => { const tr = el('tr'); cells.forEach((c, i) => { const td = c instanceof Node ? c : el('td', null, c); td.setAttribute('data-label', heads[i] || ''); if ((td.textContent || '').length > 28) long = true; tr.append(td); }); t.append(tr); }); if (long) t.classList.add('y-stack'); return t; };
     const num = (v) => el('td', 'n', v);
     const sec = (title, open, ...kids) => { const d = el('details', 'y-aio-sec'); if (open) d.open = true; d.append(el('summary', null, title), ...kids); return d; };
     const pc = {高: '#b42318', 中: '#a15c07', 低: '#4a5578'};

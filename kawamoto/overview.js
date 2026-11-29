@@ -79,7 +79,7 @@
 <p>広報マーケ経由の商談設定・着座・成約と、その金額をこれまでの全期間で集計しています（${D.data_until.slice(5).replace('-', '/')}時点）。</p></div>
 <div class="y-ov-k">${cards.map(([l, v, u, s, t, txt]) => `<div class="y-ov-c ${t}"><div class="l">${l}</div><div class="v">${txt ? `<b style="font-size:22px">${txt}</b>` : `<b>${n(v)}</b><span>${u}</span>`}</div><div class="s">${s}</div></div>`).join('')}</div>
 <div class="y-ov-box"><h3>月別の商談設定・着座・成約<small>赤い点線は着座の目標（40件）</small></h3>
-<div class="y-ov-leg"><span><i style="background:#c9ced8"></i>商談設定</span><span><i style="background:#2f3a5f"></i>着座</span><span><i style="background:#22a06b"></i>成約</span></div>${chart(M)}</div>
+<div class="y-ov-leg"><span><i style="background:#c9ced8"></i>商談設定</span><span><i style="background:#2f3a5f"></i>着座</span><span><i style="background:#22a06b"></i>成約</span></div><div class="y-ov-tw">${chart(M)}</div></div>
 <div class="y-ov-box"><h3>月別の数字と金額<small>緑は全期間で最も多い月</small></h3><div class="y-ov-tw"><table class="y-ov-t"><thead><tr>
 <th>月</th><th>商談設定</th><th>商談設定の価値</th><th>着座</th><th>着座の価値</th><th>成約</th><th>うち送客くん・採用くん</th><th>着座→成約</th><th>契約金額（記録分）</th></tr></thead><tbody>`;
     M.forEach((m) => {
