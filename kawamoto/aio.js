@@ -17,13 +17,21 @@ window.YAIO = {
   // SEO（Ahrefs無料プラン 2026/11/29・サーチコンソール）
   seo: [
     {name: '検索クリック／表示', value: '324回／3,057回', note: 'サーチコンソール・11/1〜23'},
-    {name: '自然検索キーワード（推定）', value: '4語', note: 'Ahrefs・上位3位以内が中心（社名など）'},
+    {name: '自然検索キーワード（推定）', value: '6語', note: 'Ahrefs・内訳は下の表'},
     {name: '推定の自然検索流入', value: '359／月', note: 'Ahrefs'},
-    {name: 'ドメインの強さ（DR）', value: '7', note: 'Ahrefs・12/1にDRの計算方法が変わる'},
+    {name: 'ドメインの強さ（DR）', value: '7／100', note: 'Ahrefs・12/1にDRの計算方法が変わる'},
     {name: '被リンクのあるドメイン', value: '1.3K', note: 'Ahrefs・フォローは約27%'},
-    {name: 'サイトの健康スコア', value: '84（+10）', note: 'Ahrefs Site Audit'},
-    {name: 'AIに見つけてもらいやすさ', value: '93', note: 'Ahrefs AI Discoverability Score'},
+    {name: 'サイトの健康スコア', value: '84／100（+10）', note: 'Ahrefs Site Audit・エラーのないページの割合'},
+    {name: 'AIに見つけてもらいやすさ', value: '93／100', note: 'Ahrefs AI Discoverability Score'},
     {name: '404（ページなし）のURL', value: '162件／巡回252件', note: 'Ahrefs・リンク切れの修正が必要'}
+  ],
+  keywords: [
+    {kw: 'yorisoi', type: '社名', pos: 1, vol: 300, traffic: 352, url: '/'},
+    {kw: '20代 転職 面接', type: '求職者', pos: 6, vol: 100, traffic: 6, url: '/column/mensetsuquestion'},
+    {kw: '株式会社ヨリソイ', type: '社名', pos: 1, vol: 20, traffic: 2, url: '/'},
+    {kw: 'ホワイト企業 離職率', type: '求職者', pos: 1, vol: 20, traffic: 1, url: '/column/whitecompany'},
+    {kw: 'ヨリソイキャリア', type: '社名', pos: 5, vol: 100, traffic: 0, url: '/recruit.html'},
+    {kw: '転職 失敗 怖い', type: '求職者', pos: 1, vol: 20, traffic: 0, url: '/column/tenshokukowai'}
   ],
   sheet: 'https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=1383017640'
 };
@@ -65,10 +73,12 @@ window.YAIO = {
     A.metrics.forEach((m) => { const tr = el('tr'); const s = el('td'); s.append(el('span', m.status, m.status === 'ok' ? '計測中 ' : '準備中 '), document.createTextNode(m.value)); tr.append(el('td', null, m.name), el('td', null, m.how), s); t2.append(tr); });
     const t3 = el('table'); t3.style.marginTop = '10px'; const h3 = el('tr'); ['SEOの数字', '値', '出典・補足'].forEach((x) => h3.append(el('th', null, x))); t3.append(h3);
     (A.seo || []).forEach((m) => { const tr = el('tr'); tr.append(el('td', null, m.name), el('td', 'n', m.value), el('td', null, m.note)); t3.append(tr); });
-    right.append(t1, t2, t3);
+    const t4 = el('table'); t4.style.marginTop = '10px'; const h4 = el('tr'); ['自然検索キーワード（Ahrefs推定）', '種類', '順位', '月間検索数', '推定流入', 'ページ'].forEach((x) => h4.append(el('th', null, x))); t4.append(h4);
+    (A.keywords || []).forEach((k) => { const tr = el('tr'); tr.append(el('td', null, k.kw), el('td', null, k.type), el('td', 'n', k.pos + '位'), el('td', 'n', k.vol), el('td', 'n', k.traffic), el('td', null, k.url)); t4.append(tr); });
+    right.append(t1, t2, t3, t4);
     const grid = el('div', 'y-aio-grid'); grid.append(kpi, right);
     const link = el('a', null, 'AIO定点観測シートを開く ↗'); link.href = A.sheet; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'font-size:13px;font-weight:700;color:#5b3fd1';
-    box.append(head, grid, link, el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。11月は26日までのデータです。Ahrefsは無料プランの数字で、推定値を含みます。'));
+    box.append(head, grid, link, el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。11月は26日までのデータです。Ahrefsは無料プランの数字で、推定値を含みます。スコアはどれも100点満点。法人向けのキーワード（送客・採用代行など）はまだ入っていません。'));
   };
   const go = () => document.querySelectorAll('[data-aio]').forEach(render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
