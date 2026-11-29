@@ -33,6 +33,43 @@ window.YAIO = {
     {kw: 'ヨリソイキャリア', type: '社名', pos: 5, vol: 100, traffic: 0, url: '/recruit.html'},
     {kw: '転職 失敗 怖い', type: '求職者', pos: 1, vol: 20, traffic: 0, url: '/column/tenshokukowai'}
   ],
+  // 検索順位（サーチコンソール・直近28日・11/26取得）
+  ranks: [
+    {kw: '株式会社yorisoi', type: '社名', pos: 2.5, clicks: 126, imp: 255},
+    {kw: 'yorisoi', type: '社名', pos: 1.5, clicks: 64, imp: 325},
+    {kw: '送客くん', type: '法人', pos: 1.0, clicks: 22, imp: 32},
+    {kw: '採用くん', type: '法人', pos: 2.6, clicks: 6, imp: 14},
+    {kw: '送客', type: '法人', pos: 9.8, clicks: 0, imp: 24},
+    {kw: '送客サービス', type: '法人', pos: 10.4, clicks: 1, imp: 5},
+    {kw: '採用代行', type: '法人', pos: 28.8, clicks: 0, imp: 21},
+    {kw: 'ホワイト企業 残業時間', type: '求職者', pos: 9.3, clicks: 0, imp: 72},
+    {kw: '離職率 ホワイト企業', type: '求職者', pos: 6.8, clicks: 2, imp: 64},
+    {kw: '転職面接 聞かれること 20代', type: '求職者', pos: 6.9, clicks: 2, imp: 52},
+    {kw: '転職したいけど怖い', type: '求職者', pos: 11.4, clicks: 0, imp: 43},
+    {kw: '20代 転職 面接', type: '求職者', pos: 13.3, clicks: 5, imp: 19}
+  ],
+  // 競合（公開情報・2026/11/29調べ）
+  rivals: [
+    {name: 'HADO「求職者送客ダイレクト」', model: '送客1件ごとの課金（1件3,000円〜・初期/月額0円）', target: '若手・未経験層', diff: '1社独占の送客は同じ。YORISOIは日程調整・リマインド・着座確認まで行い「面談に座った」状態で渡す'},
+    {name: 'PISTEC「求職者送客ナビ」', model: '定額制（月額＋採用成果報酬・12ヶ月契約）', target: '20〜34歳の未経験層', diff: 'YORISOIは長期契約なし・成果報酬で始められ、Aアポ/Bアポ/Sアポで質と単価を選べる'},
+    {name: 'ネオキャリア「人材会社様向け業務代行」', model: '稼働時間・業務範囲で見積もり', target: '人材紹介・派遣会社', diff: 'YORISOIは採用くん（月額で集客体制づくり）と送客くん（即効の面談）を組み合わせ、FCで立ち上げまで支援'}
+  ],
+  points: [
+    '「送る」ではなく「着座まで」：日程調整・前日リマインド・当日の着座確認まで含む',
+    '1求職者を1社限定（Sアポ）から選べる：取り合いのない面談',
+    'Z世代に強い自社集客（転職.comのSNS・LINE）が求職者の供給元',
+    '採用くん（中長期の集客体制）×送客くん（即効の面談）×FC（立ち上げ）を一社で',
+    '「10件テスト」で小さく始められる'
+  ],
+  next: [
+    {pri: '高', what: '404（ページなし）162件を直す：古いURLを新しいページへリダイレクトし、内部リンクを修正', why: 'SEOの評価とAIの引用の両方を下げている'},
+    {pri: '高', what: '「送客」（9.8位）「送客サービス」（10.4位）を5位以内へ：送客くんのページに「求職者送客サービス」の見出し・FAQ・料金の考え方・事例を追加', why: '法人の問い合わせに直結する語で、あと一歩の位置'},
+    {pri: '高', what: '比較記事「求職者送客サービスの選び方（送客課金・着座課金・定額制）」を作る', why: '競合と比べて探す人が多く、AIの回答にも引用されやすい形'},
+    {pri: '中', what: '「採用代行 人材紹介」向けの記事を作り、採用くんのページへつなぐ', why: '「採用代行」は28.8位で、法人向けの記事が0本'},
+    {pri: '中', what: 'FAQの構造化データを送客くん・採用くんのページに入れる', why: 'AIによる概要に拾われやすくする'},
+    {pri: '低', what: '求職者向けコラムで6〜11位の語（ホワイト企業 残業時間・転職したいけど怖い など）をリライト', why: '転職.comの集客用。表示は多いがクリックが少ない'},
+    {pri: '低', what: 'Bing Webmaster Toolsに登録し、12月から定点観測を開始', why: 'AIでの引用・言及を毎月追えるようにする'}
+  ],
   sheet: 'https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=1383017640'
 };
 
@@ -75,10 +112,20 @@ window.YAIO = {
     (A.seo || []).forEach((m) => { const tr = el('tr'); tr.append(el('td', null, m.name), el('td', 'n', m.value), el('td', null, m.note)); t3.append(tr); });
     const t4 = el('table'); t4.style.marginTop = '10px'; const h4 = el('tr'); ['自然検索キーワード（Ahrefs推定）', '種類', '順位', '月間検索数', '推定流入', 'ページ'].forEach((x) => h4.append(el('th', null, x))); t4.append(h4);
     (A.keywords || []).forEach((k) => { const tr = el('tr'); tr.append(el('td', null, k.kw), el('td', null, k.type), el('td', 'n', k.pos + '位'), el('td', 'n', k.vol), el('td', 'n', k.traffic), el('td', null, k.url)); t4.append(tr); });
-    right.append(t1, t2, t3, t4);
+    const t5 = el('table'); t5.style.marginTop = '10px'; const h5 = el('tr'); ['検索順位（サーチコンソール・直近28日）', '種類', '平均順位', 'クリック', '表示'].forEach((x) => h5.append(el('th', null, x))); t5.append(h5);
+    (A.ranks || []).forEach((k) => { const tr = el('tr'); const p = el('td', 'n', k.pos.toFixed(1) + '位'); if (k.pos <= 3) p.style.color = '#167a4f'; else if (k.pos <= 10) p.style.color = '#a15c07'; else p.style.color = '#c0392b'; tr.append(el('td', null, k.kw), el('td', null, k.type), p, el('td', 'n', k.clicks), el('td', 'n', k.imp)); t5.append(tr); });
+    right.append(t1, t2, t3, t5, t4);
     const grid = el('div', 'y-aio-grid'); grid.append(kpi, right);
     const link = el('a', null, 'AIO定点観測シートを開く ↗'); link.href = A.sheet; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'font-size:13px;font-weight:700;color:#5b3fd1';
-    box.append(head, grid, link, el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。11月は26日までのデータです。Ahrefsは無料プランの数字で、推定値を含みます。スコアはどれも100点満点。法人向けのキーワード（送客・採用代行など）はまだ入っていません。'));
+    const sec = el('div'); sec.style.marginTop = '16px';
+    const t6 = el('table'); const h6 = el('tr'); ['競合（公開情報）', '料金の形', '対象', 'YORISOIとの違い'].forEach((x) => h6.append(el('th', null, x))); t6.append(h6);
+    (A.rivals || []).forEach((r) => { const tr = el('tr'); tr.append(el('td', null, r.name), el('td', null, r.model), el('td', null, r.target), el('td', null, r.diff)); t6.append(tr); });
+    const pts = el('ol'); pts.style.cssText = 'margin:8px 0 0;padding-left:1.3em;font-size:13px;line-height:1.8'; (A.points || []).forEach((p) => pts.append(el('li', null, p)));
+    const t7 = el('table'); t7.style.marginTop = '8px'; const h7 = el('tr'); ['優先', 'ネクストアクション（SEO・AIO）', '理由'].forEach((x) => h7.append(el('th', null, x))); t7.append(h7);
+    const pc = {高: '#b42318', 中: '#a15c07', 低: '#4a5578'};
+    (A.next || []).forEach((n) => { const tr = el('tr'); const p = el('td', null, n.pri); p.style.cssText = 'font-weight:800;color:' + pc[n.pri]; tr.append(p, el('td', null, n.what), el('td', null, n.why)); t7.append(tr); });
+    sec.append(el('div', 'note', '競合との比較'), t6, el('div', 'note', 'YORISOIの差別化ポイント'), pts, el('div', 'note', 'ネクストアクション'), t7);
+    box.append(head, grid, sec, link, el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。11月は26日までのデータです。Ahrefsは無料プランの数字で、推定値を含みます。スコアはどれも100点満点。法人向けのキーワード（送客・採用代行など）はまだ入っていません。'));
   };
   const go = () => document.querySelectorAll('[data-aio]').forEach(render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
