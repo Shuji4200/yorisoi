@@ -89,6 +89,12 @@ window.YAIO = {
 .y-aio table{width:100%;border-collapse:collapse;font-size:13px}.y-aio th{text-align:left;color:#8b909a;font-weight:500;font-size:12px;padding:6px 8px;border-bottom:1px solid #eef0f3}
 .y-aio td{padding:7px 8px;border-bottom:1px solid #f3f4f6;vertical-align:top}.y-aio td.n{text-align:right;font-variant-numeric:tabular-nums}
 .y-aio .ok{color:#167a4f;font-weight:700}.y-aio .todo{color:#a15c07;font-weight:700}
+.y-aio-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.y-aio-k{border:1px solid #e3ddfd;border-top:4px solid #8b5cf6;border-radius:12px;padding:10px 12px;background:#fff}
+.y-aio-k.ok{border-top-color:#22a06b}.y-aio-k.warn{border-top-color:#e5484d;background:#fff8f8}
+.y-aio-k .l{font-size:12px;font-weight:700;color:#5b606a}.y-aio-k .v b{font-size:26px;font-weight:800;color:#16181d}.y-aio-k .v span{font-size:12px;color:#8b909a;margin-left:3px}.y-aio-k .s{font-size:12px;color:#5b606a}
+.y-aio-sec{border-top:1px solid #eef0f3;padding:8px 0}.y-aio-sec>summary{cursor:pointer;font-size:14px;font-weight:800;color:#16181d;padding:4px 0}.y-aio-sec>summary:hover{color:#5b3fd1}
+.y-aio-sec table{margin-top:6px}
 .y-aio .note{font-size:12px;color:#8b909a;margin-top:8px;line-height:1.6}
 @media (max-width:800px){.y-aio-grid{grid-template-columns:1fr}}`;
   document.head.append(st);
@@ -96,36 +102,38 @@ window.YAIO = {
   const render = (box) => {
     box.replaceChildren(); box.classList.add('y-aio');
     const cur = A.months[A.months.length - 1], prev = A.months[A.months.length - 2];
-    const head = el('div', 'y-aio-head'); head.append(el('b', null, 'SEO・AIO：検索とAI経由の数字'), el('span', null, `${A.asof}時点`));
-    const kpi = el('div', 'y-aio-kpi');
-    const v = el('div', 'v'); v.append(el('b', null, String(cur.sessions)), el('span', null, '訪問'));
-    const rate = cur.sessions ? Math.round(1000 * cur.cv / cur.sessions) / 10 : 0;
-    const tags = el('div', 'y-aio-tags');
-    [`CV ${cur.cv}件（CV率 ${rate}%）`, prev ? `前月 ${prev.sessions}訪問・CV ${prev.cv}件` : '', cur.detail].filter(Boolean).forEach((t) => tags.append(el('span', null, t)));
-    kpi.append(el('div', 'l', `AI経由の訪問（${cur.month}）`), v, tags);
-    const right = el('div');
-    const t1 = el('table'); const h1 = el('tr'); ['月', 'AI経由の訪問', 'CV', '内訳'].forEach((x) => h1.append(el('th', null, x))); t1.append(h1);
-    A.months.forEach((m) => { const tr = el('tr'); tr.append(el('td', null, m.month), el('td', 'n', m.sessions), el('td', 'n', m.cv), el('td', null, m.detail)); t1.append(tr); });
-    const t2 = el('table'); t2.style.marginTop = '10px'; const h2 = el('tr'); ['毎月見る数字', '取り方', '状態'].forEach((x) => h2.append(el('th', null, x))); t2.append(h2);
-    A.metrics.forEach((m) => { const tr = el('tr'); const s = el('td'); s.append(el('span', m.status, m.status === 'ok' ? '計測中 ' : '準備中 '), document.createTextNode(m.value)); tr.append(el('td', null, m.name), el('td', null, m.how), s); t2.append(tr); });
-    const t3 = el('table'); t3.style.marginTop = '10px'; const h3 = el('tr'); ['SEOの数字', '値', '出典・補足'].forEach((x) => h3.append(el('th', null, x))); t3.append(h3);
-    (A.seo || []).forEach((m) => { const tr = el('tr'); tr.append(el('td', null, m.name), el('td', 'n', m.value), el('td', null, m.note)); t3.append(tr); });
-    const t4 = el('table'); t4.style.marginTop = '10px'; const h4 = el('tr'); ['自然検索キーワード（Ahrefs推定）', '種類', '順位', '月間検索数', '推定流入', 'ページ'].forEach((x) => h4.append(el('th', null, x))); t4.append(h4);
-    (A.keywords || []).forEach((k) => { const tr = el('tr'); tr.append(el('td', null, k.kw), el('td', null, k.type), el('td', 'n', k.pos + '位'), el('td', 'n', k.vol), el('td', 'n', k.traffic), el('td', null, k.url)); t4.append(tr); });
-    const t5 = el('table'); t5.style.marginTop = '10px'; const h5 = el('tr'); ['検索順位（サーチコンソール・直近28日）', '種類', '平均順位', 'クリック', '表示'].forEach((x) => h5.append(el('th', null, x))); t5.append(h5);
-    (A.ranks || []).forEach((k) => { const tr = el('tr'); const p = el('td', 'n', k.pos.toFixed(1) + '位'); if (k.pos <= 3) p.style.color = '#167a4f'; else if (k.pos <= 10) p.style.color = '#a15c07'; else p.style.color = '#c0392b'; tr.append(el('td', null, k.kw), el('td', null, k.type), p, el('td', 'n', k.clicks), el('td', 'n', k.imp)); t5.append(tr); });
-    right.append(t1, t2, t3, t5, t4);
-    const grid = el('div', 'y-aio-grid'); grid.append(kpi, right);
-    const link = el('a', null, 'AIO定点観測シートを開く ↗'); link.href = A.sheet; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'font-size:13px;font-weight:700;color:#5b3fd1';
-    const sec = el('div'); sec.style.marginTop = '16px';
-    const t6 = el('table'); const h6 = el('tr'); ['競合（公開情報）', '料金の形', '対象', 'YORISOIとの違い'].forEach((x) => h6.append(el('th', null, x))); t6.append(h6);
-    (A.rivals || []).forEach((r) => { const tr = el('tr'); tr.append(el('td', null, r.name), el('td', null, r.model), el('td', null, r.target), el('td', null, r.diff)); t6.append(tr); });
-    const pts = el('ol'); pts.style.cssText = 'margin:8px 0 0;padding-left:1.3em;font-size:13px;line-height:1.8'; (A.points || []).forEach((p) => pts.append(el('li', null, p)));
-    const t7 = el('table'); t7.style.marginTop = '8px'; const h7 = el('tr'); ['優先', 'ネクストアクション（SEO・AIO）', '理由'].forEach((x) => h7.append(el('th', null, x))); t7.append(h7);
+    const head = el('div', 'y-aio-head'); head.append(el('b', null, 'SEO・AIO：検索とAI経由の数字'), el('span', null, `${A.asof}時点・詳細は下の項目を開いて確認`));
+    // 重要な数字（カード）
+    const kw = (A.ranks || []).find((x) => x.kw === '送客');
+    const seo = (n) => (A.seo || []).find((x) => x.name.startsWith(n)) || {};
+    const kpis = [
+      ['AI経由の訪問', String(cur.sessions), '訪問', `CV ${cur.cv}件・前月 ${prev ? prev.sessions : '—'}訪問`, 'info'],
+      ['AIの回答に出た質問', '4', '件', 'Ahrefs・AIによる概要 3件', 'info'],
+      ['「送客」の検索順位', kw ? kw.pos.toFixed(1) : '—', '位', '目標：5位以内', kw && kw.pos <= 5 ? 'ok' : 'warn'],
+      ['検索クリック', '324', '回', '11/1〜23・表示 3,057回', 'info'],
+      ['404（ページなし）', '162', '件', '巡回252件のうち・要修正', 'warn'],
+      ['サイトの健康スコア', '84', '／100', 'AIに見つけてもらいやすさ 93／100', 'ok']
+    ];
+    const kg = el('div', 'y-aio-kpis');
+    kpis.forEach(([l, v, u, s2, tone]) => { const c = el('div', 'y-aio-k ' + tone); const vv = el('div', 'v'); vv.append(el('b', null, v), el('span', null, u)); c.append(el('div', 'l', l), vv, el('div', 's', s2)); kg.append(c); });
+    // 表を作る小さな関数
+    const table = (heads, rows) => { const t = el('table'); const h = el('tr'); heads.forEach((x) => h.append(el('th', null, x))); t.append(h); rows.forEach((cells) => { const tr = el('tr'); cells.forEach((c) => tr.append(c instanceof Node ? c : el('td', null, c))); t.append(tr); }); return t; };
+    const num = (v) => el('td', 'n', v);
+    const sec = (title, open, ...kids) => { const d = el('details', 'y-aio-sec'); if (open) d.open = true; d.append(el('summary', null, title), ...kids); return d; };
     const pc = {高: '#b42318', 中: '#a15c07', 低: '#4a5578'};
-    (A.next || []).forEach((n) => { const tr = el('tr'); const p = el('td', null, n.pri); p.style.cssText = 'font-weight:800;color:' + pc[n.pri]; tr.append(p, el('td', null, n.what), el('td', null, n.why)); t7.append(tr); });
-    sec.append(el('div', 'note', '競合との比較'), t6, el('div', 'note', 'YORISOIの差別化ポイント'), pts, el('div', 'note', 'ネクストアクション'), t7);
-    box.append(head, grid, sec, link, el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。11月は26日までのデータです。Ahrefsは無料プランの数字で、推定値を含みます。スコアはどれも100点満点。法人向けのキーワード（送客・採用代行など）はまだ入っていません。'));
+    const nextRows = (A.next || []).map((n) => { const p = el('td', null, n.pri); p.style.cssText = 'font-weight:800;white-space:nowrap;color:' + pc[n.pri]; return [p, n.what, n.why]; });
+    const rankRows = (A.ranks || []).map((k) => { const p = num(k.pos.toFixed(1) + '位'); p.style.color = k.pos <= 3 ? '#167a4f' : k.pos <= 10 ? '#a15c07' : '#c0392b'; p.style.fontWeight = '700'; return [k.kw, k.type, p, num(k.clicks), num(k.imp)]; });
+    const pts = el('ol'); pts.style.cssText = 'margin:8px 0 0;padding-left:1.3em;font-size:13px;line-height:1.8'; (A.points || []).forEach((p) => pts.append(el('li', null, p)));
+    const metricRows = A.metrics.map((m) => { const s3 = el('td'); s3.append(el('span', m.status, m.status === 'ok' ? '計測中 ' : '準備中 '), document.createTextNode(m.value)); return [m.name, m.how, s3]; });
+    const link = el('a', null, 'AIO定点観測シートを開く ↗'); link.href = A.sheet; link.target = '_blank'; link.rel = 'noopener'; link.style.cssText = 'display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:#5b3fd1';
+    box.append(head, kg,
+      sec('ネクストアクション（優先順）', true, table(['優先', 'やること', '理由'], nextRows)),
+      sec('検索順位（サーチコンソール・直近28日）', true, table(['キーワード', '種類', '平均順位', 'クリック', '表示'], rankRows)),
+      sec('競合との比較と差別化ポイント', false, table(['競合（公開情報）', '料金の形', '対象', 'YORISOIとの違い'], (A.rivals || []).map((r) => [r.name, r.model, r.target, r.diff])), el('div', 'note', 'YORISOIの差別化ポイント'), pts),
+      sec('AI経由の訪問（月別）', false, table(['月', 'AI経由の訪問', 'CV', '内訳'], A.months.map((m) => [m.month, num(m.sessions), num(m.cv), m.detail]))),
+      sec('SEOの数字（Ahrefs・サーチコンソール）', false, table(['項目', '値', '出典・補足'], (A.seo || []).map((m) => [m.name, num(m.value), m.note])), table(['自然検索キーワード（Ahrefs推定）', '種類', '順位', '月間検索数', '推定流入', 'ページ'], (A.keywords || []).map((k) => [k.kw, k.type, num(k.pos + '位'), num(k.vol), num(k.traffic), k.url]))),
+      sec('毎月見る数字と計測の状態', false, table(['数字', '取り方', '状態'], metricRows), link),
+      el('div', 'note', 'AI経由＝GA4で参照元がChatGPT・Gemini・Perplexity・Copilot・Claudeなどの訪問。CVはHPフォーム送信（営業・求職者を含む）。Ahrefsは無料プランの推定値。スコアは100点満点。'));
   };
   const go = () => document.querySelectorAll('[data-aio]').forEach(render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();

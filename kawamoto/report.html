@@ -119,7 +119,8 @@ html,body{margin:0;background:#fff}body{padding:16px}
  <div class="y-r-months" id="months" role="group" aria-label="月" data-draw="r-months" data-source="pstats"></div>
  <h2 class="y-h2" id="summary" data-draw="r-title">—</h2>
  <p class="y-lede" data-draw="r-lede">—</p>
- <div class="y-card" id="progress" data-draw="r-progress" data-source="pstats"></div>
+ <div data-summary></div>
+  <div class="y-card" id="progress" data-draw="r-progress" data-source="pstats"></div>
   <div data-hire style="margin:16px 0 var(--cds-gap-md,16px)"></div>
   <div data-aio style="margin:16px 0"></div>
  <h2 class="y-h2" id="channels">チャネル別の数字<small>▲▼は前月比（今月は先月の同じ日までと比較）</small></h2>
@@ -417,8 +418,9 @@ dash.draw('r-trend', (el) => {
   el.append(w);
 });
 </script>
-<script src="hiring.js?v=1126f"></script>
-<script src="aio.js?v=1129c"></script>
+<script src="hiring.js?v=1129d"></script>
+<script src="aio.js?v=1129d"></script>
+<script src="summary.js?v=1129d"></script>
 <script>
 (function(){
   const T = {"items": [], "asof": "2026-11-28", "start_month": "", "person": ""};
