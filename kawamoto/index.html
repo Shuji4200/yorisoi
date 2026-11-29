@@ -346,6 +346,7 @@ body{padding:16px}
   <button data-tab="home" aria-current="page">🏠 ホーム（施策マップ）</button>
   <button data-tab="actions"><span>✅ ネクストアクション</span><span class="y-badge" data-draw="nb-na"></span></button>
   <button data-tab="report">📅 月別レポート</button>
+  <button data-tab="overview">🧾 全体総括</button>
   <button data-tab="pmf"><span>🎯 問い合わせ・PMF</span><span class="y-badge" data-draw="nb-pmf"></span></button>
   <div class="y-navlabel">① 法人リード</div>
   <button data-tab="traffic">📈 HP流入・問い合わせ</button>
@@ -585,6 +586,11 @@ body{padding:16px}
    <div data-draw="lp-editor"></div>
    <div class="y-note">編集した内容はこのページには保存されません。「編集後のHTMLをコピー」で書き出して使うか、Claudeに「LP Aの○○を△△に変えて」と頼むと保存版を更新します。</div>
   </div>
+ </section>
+
+ <!-- 全体総括 -->
+ <section id="overview" data-page hidden>
+  <div data-overview></div>
  </section>
 
  <!-- 問い合わせ・PMF -->
@@ -868,5 +874,7 @@ body{padding:16px}
 <script src="hiring.js?v=1129d"></script>
 <script src="aio.js?v=1129d"></script>
 <script src="summary.js?v=1129d"></script>
+<script src="overview_data.js?v=1129e"></script>
+<script src="overview.js?v=1129e"></script>
 </body>
 </html>

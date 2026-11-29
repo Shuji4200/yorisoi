@@ -106,11 +106,12 @@ html,body{margin:0;background:#fff}body{padding:16px}
  <div class="y-r-hero" id="hero">
   <div class="y-r-kicker">YORISOI 広報・マーケ｜週次MTG用</div>
   <h1 class="y-h1">定例レポート</h1>
-  <p>広報・マーケの月次の数字と、問い合わせ・PMF、転職.comの数字をまとめています。下のタブで切り替えます。</p>
+  <p>広報・マーケの月次の数字と、これまでの全体総括、問い合わせ・PMF、転職.comの数字をまとめています。下のタブで切り替えます。</p>
  </div>
  <div class="y-asof" id="asof">2026年11月26日 9:30時点の集計です（広報マーケのダッシュボードと同じデータ。有効な問い合わせの分類は11/24 14時まで）。毎週の定例前に最新化します。</div>
  <div class="y-tabs" role="tablist" aria-label="表示する内容">
   <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="true">月次レポート</button>
+  <button type="button" role="tab" id="tab-ov" aria-controls="panel-ov" aria-selected="false">全体総括</button>
   <button type="button" role="tab" id="tab-pmf" aria-controls="panel-pmf" aria-selected="false">問い合わせ・PMF</button>
   <button type="button" role="tab" id="tab-tc" aria-controls="panel-tc" aria-selected="false">転職.com</button>
  </div>
@@ -156,6 +157,8 @@ html,body{margin:0;background:#fff}body{padding:16px}
 
  <div class="y-note" id="notes">目標：着座 月40件、送客くん・採用くんの成約 月8件（金額は問わない）。11月の契約金額はKPIシートの契約法人一覧の金額（成約1件ごとの契約金額で、月額とは限りません。成果報酬型の美喜株式会社は合計に含めていません）。着座の価値は、BtoBリードの着座1件を3.5〜5万円とみなして着座数に掛けた目安です（実際の売上ではありません）。着座→成約率は、その月の成約数÷その月の着座数です（着座した商談がその月に成約したとは限りません）。商談・成約は11月分を広報マーケKPIシート（Notion商談DBは11/11以降が未反映）、10月以前をNotion商談DB（法人）で数え、着座・商談設定は商談日の月、成約は成約日の月で数えます。有効な問い合わせは、HPフォームの通知メール（Gmail、10/22から受信）を1件ずつ読み、送客くん・新卒の送客・採用くん・FCを利用したい問い合わせを数えたものです（営業・売り込み、取材、求職者、重複送信は除く）。11月の有効な問い合わせとフォーム送信は11/24 14時までの数です。HP・SNS・PR TIMESの流入はGA4（9/15から計測）、検索はサーチコンソール（11/23まで反映、前月比は10/1〜26と比較）です。SNSの公開投稿数はPostiz（11/1〜11/26）、PR TIMESの配信本数と公式LINEの友だち増加は各管理画面から11/14に取得した値のままです。11月の商談設定は11/26以降の予定を含み、着座は11/25までに実施したもの（キャンセル・リスケ除く）です。</div>
  </div>
+
+ <div class="y-panel" id="panel-ov" role="tabpanel" aria-labelledby="tab-ov" hidden><div data-overview></div></div>
 
  <div class="y-panel" id="panel-tc" role="tabpanel" aria-labelledby="tab-tc" hidden>
   <h2 class="y-h2" style="margin-top:4px">転職.comのSNS<small>11/18時点・各SNSの公開ページから取得</small></h2>
@@ -421,6 +424,8 @@ dash.draw('r-trend', (el) => {
 <script src="hiring.js?v=1129d"></script>
 <script src="aio.js?v=1129d"></script>
 <script src="summary.js?v=1129d"></script>
+<script src="overview_data.js?v=1129e"></script>
+<script src="overview.js?v=1129e"></script>
 <script>
 (function(){
   const T = {"items": [], "asof": "2026-11-28", "start_month": "", "person": ""};
@@ -433,10 +438,10 @@ dash.draw('r-trend', (el) => {
   const items = T.items, done = items.filter(i => i.done).length, chk = items.filter(i => i.checked).length;
 
   // タブ
-  const tabs = [['tab-report','panel-report'],['tab-pmf','panel-pmf'],['tab-tc','panel-tc']];
+  const tabs = [['tab-report','panel-report'],['tab-ov','panel-ov'],['tab-pmf','panel-pmf'],['tab-tc','panel-tc']];
   const show = (id) => tabs.forEach(([t,p]) => { const on = t === id; $(t).setAttribute('aria-selected', on); $(p).hidden = !on; });
-  tabs.forEach(([t]) => $(t).addEventListener('click', () => { show(t); history.replaceState(null,'', t === 'tab-training' ? '#training' : t === 'tab-tc' ? '#tenshoku' : t === 'tab-pmf' ? '#pmf' : '#'); }));
-  if (location.hash === '#tenshoku') show('tab-tc'); if (location.hash === '#pmf') show('tab-pmf');
+  tabs.forEach(([t]) => $(t).addEventListener('click', () => { show(t); history.replaceState(null,'', t === 'tab-training' ? '#training' : t === 'tab-tc' ? '#tenshoku' : t === 'tab-pmf' ? '#pmf' : t === 'tab-ov' ? '#overview' : '#'); }));
+  if (location.hash === '#tenshoku') show('tab-tc'); if (location.hash === '#pmf') show('tab-pmf'); if (location.hash === '#overview') show('tab-ov');
   if (!$('panel-training')) return;
 
   $('t-asof').textContent = `${asof.getMonth()+1}/${asof.getDate()}時点`;
