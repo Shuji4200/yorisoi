@@ -1,11 +1,11 @@
 // ---------- AIO（AI検索・AIアシスタント経由）の数字：両方のダッシュボードで共通 ----------
 window.YAIO = {
-  asof: '2026/11/29',
+  asof: '2026/11/30',
   // GA4（参照元がchatgpt.com・gemini等、またはメディアがai-assistant）
   months: [
     {month: '9月（15日〜）', sessions: 14, cv: 2, detail: 'ChatGPT 12・Gemini 2'},
     {month: '10月', sessions: 18, cv: 2, detail: 'ChatGPT 18'},
-    {month: '11月（1〜26日）', sessions: 29, cv: 7, detail: 'ChatGPT 29'}
+    {month: '11月（1〜29日）', sessions: 29, cv: 7, detail: 'ChatGPT 29'}
   ],
   metrics: [
     {name: 'AI経由の訪問数・CV数', how: 'GA4（AIアシスタントの流入）', status: 'ok', value: '11月 29訪問・CV 7件'},
@@ -16,7 +16,7 @@ window.YAIO = {
   ],
   // SEO（Ahrefs無料プラン 2026/11/29・サーチコンソール）
   seo: [
-    {name: '検索クリック／表示', value: '324回／3,057回', note: 'サーチコンソール・11/1〜23'},
+    {name: '検索クリック／表示', value: '360回／3,441回', note: 'サーチコンソール・11/1〜27'},
     {name: '自然検索キーワード（推定）', value: '6語', note: 'Ahrefs・内訳は下の表'},
     {name: '推定の自然検索流入', value: '359／月', note: 'Ahrefs'},
     {name: 'ドメインの強さ（DR）', value: '7／100', note: 'Ahrefs・12/1にDRの計算方法が変わる'},
@@ -35,18 +35,18 @@ window.YAIO = {
   ],
   // 検索順位（サーチコンソール・直近28日・11/26取得）
   ranks: [
-    {kw: '株式会社yorisoi', type: '社名', pos: 2.5, clicks: 126, imp: 255},
-    {kw: 'yorisoi', type: '社名', pos: 1.5, clicks: 64, imp: 325},
-    {kw: '送客くん', type: '法人', pos: 1.0, clicks: 22, imp: 32},
-    {kw: '採用くん', type: '法人', pos: 2.6, clicks: 6, imp: 14},
-    {kw: '送客', type: '法人', pos: 9.8, clicks: 0, imp: 24},
+    {kw: '株式会社yorisoi', type: '社名', pos: 2.8, clicks: 104, imp: 221},
+    {kw: 'yorisoi', type: '社名', pos: 1.6, clicks: 54, imp: 311},
+    {kw: '送客くん', type: '法人', pos: 1.0, clicks: 25, imp: 40},
+    {kw: '採用くん', type: '法人', pos: 2.7, clicks: 6, imp: 13},
+    {kw: '送客', type: '法人', pos: 11.0, clicks: 0, imp: 18},
     {kw: '送客サービス', type: '法人', pos: 10.4, clicks: 1, imp: 5},
-    {kw: '採用代行', type: '法人', pos: 28.8, clicks: 0, imp: 21},
-    {kw: 'ホワイト企業 残業時間', type: '求職者', pos: 9.3, clicks: 0, imp: 72},
-    {kw: '離職率 ホワイト企業', type: '求職者', pos: 6.8, clicks: 2, imp: 64},
-    {kw: '転職面接 聞かれること 20代', type: '求職者', pos: 6.9, clicks: 2, imp: 52},
-    {kw: '転職したいけど怖い', type: '求職者', pos: 11.4, clicks: 0, imp: 43},
-    {kw: '20代 転職 面接', type: '求職者', pos: 13.3, clicks: 5, imp: 19}
+    {kw: '採用代行', type: '法人', pos: 30.2, clicks: 0, imp: 20},
+    {kw: 'ホワイト企業 残業時間', type: '求職者', pos: 9.3, clicks: 0, imp: 75},
+    {kw: '離職率 ホワイト企業', type: '求職者', pos: 6.7, clicks: 2, imp: 66},
+    {kw: '転職面接 聞かれること 20代', type: '求職者', pos: 6.7, clicks: 1, imp: 47},
+    {kw: '転職したいけど怖い', type: '求職者', pos: 11.6, clicks: 0, imp: 45},
+    {kw: '20代 転職 面接', type: '求職者', pos: 12.8, clicks: 1, imp: 12}
   ],
   // 競合（公開情報・2026/11/29調べ）
   rivals: [
@@ -63,9 +63,9 @@ window.YAIO = {
   ],
   next: [
     {pri: '高', what: '404（ページなし）162件を直す：古いURLを新しいページへリダイレクトし、内部リンクを修正', why: 'SEOの評価とAIの引用の両方を下げている'},
-    {pri: '高', what: '「送客」（9.8位）「送客サービス」（10.4位）を5位以内へ：送客くんのページに「求職者送客サービス」の見出し・FAQ・料金の考え方・事例を追加', why: '法人の問い合わせに直結する語で、あと一歩の位置'},
+    {pri: '高', what: '「送客」（11.0位）「送客サービス」（10.4位）を5位以内へ：送客くんのページに「求職者送客サービス」の見出し・FAQ・料金の考え方・事例を追加', why: '法人の問い合わせに直結する語で、あと一歩の位置'},
     {pri: '高', what: '比較記事「求職者送客サービスの選び方（送客課金・着座課金・定額制）」を作る', why: '競合と比べて探す人が多く、AIの回答にも引用されやすい形'},
-    {pri: '中', what: '「採用代行 人材紹介」向けの記事を作り、採用くんのページへつなぐ', why: '「採用代行」は28.8位で、法人向けの記事が0本'},
+    {pri: '中', what: '「採用代行 人材紹介」向けの記事を作り、採用くんのページへつなぐ', why: '「採用代行」は30.2位で、法人向けの記事が0本'},
     {pri: '中', what: 'FAQの構造化データを送客くん・採用くんのページに入れる', why: 'AIによる概要に拾われやすくする'},
     {pri: '低', what: '求職者向けコラムで6〜11位の語（ホワイト企業 残業時間・転職したいけど怖い など）をリライト', why: '転職.comの集客用。表示は多いがクリックが少ない'},
     {pri: '低', what: 'Bing Webmaster Toolsに登録し、12月から定点観測を開始', why: 'AIでの引用・言及を毎月追えるようにする'}
@@ -110,7 +110,7 @@ window.YAIO = {
       ['AI経由の訪問', String(cur.sessions), '訪問', `CV ${cur.cv}件・前月 ${prev ? prev.sessions : '—'}訪問`, 'info'],
       ['AIの回答に出た質問', '4', '件', 'Ahrefs・AIによる概要 3件', 'info'],
       ['「送客」の検索順位', kw ? kw.pos.toFixed(1) : '—', '位', '目標：5位以内', kw && kw.pos <= 5 ? 'ok' : 'warn'],
-      ['検索クリック', '324', '回', '11/1〜23・表示 3,057回', 'info'],
+      ['検索クリック', '360', '回', '11/1〜27・表示 3,441回', 'info'],
       ['404（ページなし）', '162', '件', '巡回252件のうち・要修正', 'warn'],
       ['サイトの健康スコア', '84', '／100', 'AIに見つけてもらいやすさ 93／100', 'ok']
     ];
