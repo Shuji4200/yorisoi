@@ -1,25 +1,540 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>YORISOI 広報・マーケ 定例レポート</title>
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>YORISOI 広報マーケ 月次レポート</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
-:root{--ink:#1d2330;--sub:#6b7280;--line:#e7e9ee;--bg:#f6f7f9;--navy:#1f3361;--now:#fff8e6}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:var(--sub);font-size:13px}
-.grp{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:18px;padding:16px 18px}
-.grp h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}.grp h2 span{background:var(--navy);color:#fff;border-radius:8px;padding:0 8px;font-size:14px}
-.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px;table-layout:fixed}th.k{width:28%}th:last-child{width:13%}
-th,td{padding:10px 10px;border-top:1px solid var(--line);text-align:center;white-space:nowrap}
-th{font-size:12px;color:var(--sub);font-weight:700;border-top:0}th small{display:block;font-weight:400;font-size:11px}
-th.k,td.k{text-align:left;white-space:normal;min-width:190px}td.k small{display:block;color:var(--sub);font-size:11px}
-td.n{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.now{background:var(--now)}
-.na{color:#c3c7cf;font-weight:400}.dl{display:block;font-size:11px;font-weight:700}.up{color:#167a4f}.dn{color:#c0392b}
-.pc{display:block;font-size:11px;color:var(--sub);font-weight:700}td.g{font-size:12px;color:var(--sub);white-space:normal;min-width:90px}
-footer{margin-top:14px;font-size:11px;color:var(--sub)}
-@media(max-width:760px){.wrap{padding:18px 12px}table{min-width:0}thead{display:none}table,tbody,tr,td{display:block;width:auto}
-tr{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}td{border:0;padding:4px;text-align:left}
-td.k{grid-column:1/-1;min-width:0}td.n{font-size:17px}td.g.none{display:none}td.n::before,td.g::before{content:attr(data-l);display:block;font-size:11px;color:var(--sub);font-weight:700}td.g{grid-column:1/-1}}
-</style></head><body><div class="wrap">
-<header><h1>YORISOI 広報・マーケ 定例レポート</h1><p>2026/12/3 13時時点／黄色＝今月</p></header>
-<section class="grp"><h2><span>①</span>法人リード（送客くん・採用くん）</h2><div class="sc"><table><thead><tr><th class="k">指標</th><th class="">今週<small>11/26〜12/2</small></th><th class="">前週<small>11/19〜11/25</small></th><th class="now">12月<small>12/1〜12/2</small></th><th class="">11月<small>確定</small></th><th class="">10月<small>確定</small></th><th>目標</th></tr></thead><tbody><tr><td class="k"><b>法人リード数</b><small>HPフォームのうち発注につながる問い合わせ</small></td><td class="n " data-l="今週">9<span class="dl dn">▼2</span></td><td class="n " data-l="前週">11</td><td class="n now" data-l="12月">3</td><td class="n " data-l="11月">45</td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g none" data-l="目標">—</td></tr><tr><td class="k"><b>商談設定数</b><small>日程が入った商談（予定を含む）</small></td><td class="n " data-l="今週">7<span class="dl up">▲2</span></td><td class="n " data-l="前週">5</td><td class="n now" data-l="12月">5</td><td class="n " data-l="11月">34</td><td class="n " data-l="10月">33</td><td class="g none" data-l="目標">—</td></tr><tr><td class="k"><b>商談数</b><small>実施した商談（キャンセル・リスケを除く）</small></td><td class="n " data-l="今週">6<span class="dl up">▲2</span></td><td class="n " data-l="前週">4</td><td class="n now" data-l="12月">3<span class="pc">8%</span></td><td class="n " data-l="11月">29</td><td class="n " data-l="10月">32</td><td class="g" data-l="目標">40件／月</td></tr><tr><td class="k"><b>成約数</b><small>送客くん・採用くんの契約</small></td><td class="n " data-l="今週">0</td><td class="n " data-l="前週">0</td><td class="n now" data-l="12月">0<span class="pc">0%</span></td><td class="n " data-l="11月">7</td><td class="n " data-l="10月">1</td><td class="g" data-l="目標">8件／月</td></tr></tbody></table></div></section><section class="grp"><h2><span>②</span>転職.com（求職者集客）</h2><div class="sc"><table><thead><tr><th class="k">指標</th><th class="">今週<small>11/26〜12/2</small></th><th class="">前週<small>11/19〜11/25</small></th><th class="now">12月<small>12/1〜12/2</small></th><th class="">11月<small>確定</small></th><th class="">10月<small>確定</small></th><th>目標</th></tr></thead><tbody><tr><td class="k"><b>内定承諾者数</b><small>転職.com経由の求職者</small></td><td class="n " data-l="今週"><span class="na">—</span></td><td class="n " data-l="前週"><span class="na">—</span></td><td class="n now" data-l="12月"><span class="na">—</span></td><td class="n " data-l="11月"><span class="na">—</span></td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g none" data-l="目標">—</td></tr><tr><td class="k"><b>面談設定数</b><small>転職.com経由のCA面談</small></td><td class="n " data-l="今週"><span class="na">—</span></td><td class="n " data-l="前週"><span class="na">—</span></td><td class="n now" data-l="12月"><span class="na">—</span></td><td class="n " data-l="11月"><span class="na">—</span></td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g none" data-l="目標">—</td></tr><tr><td class="k"><b>LINE登録者数</b><small>新しく友だちになった人数（友だち数 592人・11/18時点）</small></td><td class="n " data-l="今週"><span class="na">—</span></td><td class="n " data-l="前週"><span class="na">—</span></td><td class="n now" data-l="12月"><span class="na">—</span></td><td class="n " data-l="11月"><span class="na">—</span></td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g none" data-l="目標">—</td></tr><tr><td class="k"><b>動画投稿数</b><small>YouTube・TikTok・Instagram（同じ動画は1本）</small></td><td class="n " data-l="今週">0<span class="dl dn">▼1</span></td><td class="n " data-l="前週">1</td><td class="n now" data-l="12月">0</td><td class="n " data-l="11月">2</td><td class="n " data-l="10月">15</td><td class="g none" data-l="目標">—</td></tr></tbody></table></div></section><section class="grp"><h2><span>③</span>CA採用</h2><div class="sc"><table><thead><tr><th class="k">指標</th><th class="">今週<small>11/26〜12/2</small></th><th class="">前週<small>11/19〜11/25</small></th><th class="now">12月<small>12/1〜12/2</small></th><th class="">11月<small>確定</small></th><th class="">10月<small>確定</small></th><th>目標</th></tr></thead><tbody><tr><td class="k"><b>CA採用人数</b><small>採用決定（累計）</small></td><td class="n " data-l="今週"><span class="na">—</span></td><td class="n " data-l="前週"><span class="na">—</span></td><td class="n now" data-l="12月"><span class="na">—</span></td><td class="n " data-l="11月"><span class="na">—</span></td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g" data-l="目標">4名（12月末までの累計）</td></tr><tr><td class="k"><b>面談設定数</b><small>CA候補との面談</small></td><td class="n " data-l="今週"><span class="na">—</span></td><td class="n " data-l="前週"><span class="na">—</span></td><td class="n now" data-l="12月"><span class="na">—</span></td><td class="n " data-l="11月"><span class="na">—</span></td><td class="n " data-l="10月"><span class="na">—</span></td><td class="g none" data-l="目標">—</td></tr></tbody></table></div></section>
-<footer>数字の出どころ：①はKPIシートの商談一覧とHPフォームの通知メール、②③はKPIシートの「④転職.com_週次KPI」「⑤CA採用_週次KPI」タブ（「—」は未入力）。週は木〜水。12月は12/1〜12/2の途中経過。</footer>
-</div></body></html>
+html,body{margin:0;background:#fff}body{padding:16px}
+.y-wrap{font:14px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#16181d;max-width:1100px;margin:0 auto;padding:4px}
+.y-wrap{background:#fff;border-radius:20px}
+.y-r-hero{background:#fff;color:#16181d;border:1px solid #e7e9ee;border-top:4px solid #22a06b;border-radius:18px;padding:22px 26px;margin-bottom:16px}
+.y-r-hero .y-h1{color:#16181d;margin:4px 0 6px;font-size:28px;font-weight:800}
+.y-r-hero p{margin:0;color:#5b606a;font-size:14px}
+.y-r-kicker{font-size:11px;letter-spacing:.12em;color:#22a06b;font-weight:700}
+.y-asof{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f3d9a6;color:#6b4d12;font-size:13px}
+.y-r-months{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;padding:12px 14px;background:#fff;border:1px solid #e7e9ee;border-radius:16px}
+.y-r-months button{border:1px solid #e1e4ea;background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;color:#16181d;font-family:inherit}
+.y-r-months button[aria-pressed=true]{background:#22a06b;border-color:#22a06b;color:#fff;font-weight:700}
+.y-r-year{font-weight:800;margin:0 4px 0 2px;color:#5b606a}
+.y-h2{font-size:18px;font-weight:800;margin:22px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.y-h2 small{font-size:12px;font-weight:400;color:#8b909a}
+.y-lede{margin:0 0 12px;color:#5b606a}
+.y-warn{color:#b25e09;font-weight:700}.y-ok{color:#1f8a4c;font-weight:700}
+.y-card{background:#fff;border:1px solid #e7e9ee;border-radius:16px;padding:18px 20px}
+.y-sub{font-size:12px;color:#8b909a}
+.y-r-ph{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.y-r-ph b{font-size:18px}
+.y-r-days{flex:0 1 360px;min-width:220px;font-size:13px;color:#5b606a}
+.y-bar{height:10px;border-radius:999px;background:#eceef2;position:relative;margin:6px 0 0}
+.y-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#9aa0aa}
+.y-r-pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.y-r-pc{border:1px solid #e7e9ee;border-radius:16px;padding:16px}
+.y-r-pc .y-bar{margin:12px 0}
+.y-r-pc .y-bar>i{background:#22a06b}
+.y-r-pc .y-bar>em{position:absolute;top:-5px;bottom:-5px;width:2px;background:#16181d;border-radius:1px}
+.y-pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.y-pk{border-radius:16px;padding:14px 16px;background:#fff;border:1px solid #e7e9ee;border-left:5px solid #9aa0aa}
+.y-pk-l{font-size:12px;font-weight:700;color:#5b606a}
+.y-pk-v b{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.y-pk-v span{font-size:13px;color:#8b909a;margin-left:4px}
+.y-pk.t-blue{border-left-color:#3b82f6}.y-pk.t-purple{border-left-color:#8b5cf6}
+.y-pk.t-orange{border-left-color:#f59e0b}.y-pk.t-green{border-left-color:#22a06b}
+.y-pk.t-teal{border-left-color:#0ea5a4}.y-pk.t-navy{border-left-color:#2f3a5f}
+.y-asof{background:#f6f7f9!important;border-color:#e7e9ee!important;color:#5b606a!important}
+.y-r-tags,.y-r-dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.y-r-dl{margin:6px 0 4px}
+.y-r-tag,.y-r-delta{font-size:12px;border-radius:999px;padding:3px 10px;background:#f1f3f6;color:#5b606a;font-weight:700}
+.y-r-tag.t-ok,.y-r-delta.t-up{background:#e6f6ee;color:#167a4f}
+.y-r-tag.t-warn,.y-r-delta.t-down{background:#fdecec;color:#c0392b}
+.y-tablewrap{overflow-x:auto;background:#fff;border:1px solid #e7e9ee;border-radius:16px}
+.y-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+.y-table th{background:#f6f7f9;text-align:left;padding:9px 12px;font-size:12px;color:#5b606a}
+.y-table td{padding:9px 12px;border-top:1px solid #eef0f3}
+.y-table td.n{text-align:right;font-variant-numeric:tabular-nums}
+.y-table tr.y-go{cursor:pointer}.y-table tr.y-go:hover td{background:#f8faf9}
+.y-table tr.y-r-sel td{background:#eef7f2;font-weight:700}
+.y-note{margin-top:16px;font-size:12px;color:#8b909a;line-height:1.7}
+.y-won li{display:block!important;padding:4px 0}.y-won li b{display:block}.y-won li span{display:block;text-align:left!important;color:#5b606a;font-size:12px}.y-won{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #eef0f3;font-size:13px}.y-won li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}.y-won li span{color:#5b606a;white-space:nowrap}
+.y-amt{display:inline-flex;flex-direction:column;align-items:flex-start;margin-left:14px;padding:4px 12px;border-left:3px solid #22a06b;background:#f3fbf7;border-radius:8px;vertical-align:bottom;line-height:1.2}.y-amt small{font-size:11px;font-weight:700;color:#167a4f}.y-amt b{font-size:22px!important;font-weight:800;color:#167a4f}.y-pk.y-key,.y-r-pc{background:#fff1f1!important;border-color:#f6c9c6!important}.y-pk.y-key{border-left-color:#e5484d!important}.y-pk.y-key .y-pk-l{color:#b42318}.y-r-pc .y-pk-l{color:#b42318}
+.y-tabs{display:flex;gap:6px;margin:0 0 14px;padding:6px;background:#f6f7f9;border:1px solid #e7e9ee;border-radius:14px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.y-tabs button{border:0;background:transparent;border-radius:10px;padding:8px 18px;font:inherit;font-size:14px;font-weight:700;color:#5b606a;cursor:pointer}
+.y-tabs button[aria-selected=true]{background:#fff;color:#16181d;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.y-panel[hidden]{display:none}
+.t-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.t-ph{display:grid;grid-template-columns:150px 1fr 70px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #eef0f3}
+.t-ph:first-child{border-top:0}
+.t-ph .y-bar{margin:0}.t-ph .y-bar>i{background:#22a06b}
+.t-ph b{font-size:13px}.t-ph .n{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:#5b606a}
+.t-ph small{display:block;font-size:11px;color:#8b909a;font-weight:400}
+.t-pill{display:inline-block;font-size:12px;border-radius:999px;padding:2px 10px;font-weight:700;background:#f1f3f6;color:#5b606a}
+.t-pill.ok{background:#e6f6ee;color:#167a4f}.t-pill.ng{background:#fdecec;color:#c0392b}.t-pill.now{background:#e8f0fe;color:#1d4ed8}
+.y-table td.wrap{white-space:normal;min-width:220px}
+@media (max-width:600px){.t-ph{grid-template-columns:1fr 60px}.t-ph .y-bar{grid-column:1/-1;order:3}}
+
+.p-ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.p-step{border:1px solid #e7e9ee;border-radius:14px;padding:12px 12px 10px;background:#fff;position:relative;min-width:0}
+.p-step b{display:block;font-size:16px;color:#16181d}
+.p-step small{display:block;font-size:11px;color:#8b909a;margin-bottom:6px}
+.p-step p{margin:0;font-size:12px;line-height:1.55;color:#3a3f48}
+.p-step .p-m{margin-top:6px;font-size:11px;color:#8b909a}
+.p-step.done{background:#f3fbf7;border-color:#c5ead6}
+.p-step.now{background:#eef3ff;border-color:#2f3a5f;box-shadow:0 0 0 2px #2f3a5f inset}
+.p-step.now::after{content:"いまここ";position:absolute;top:-10px;right:10px;background:#2f3a5f;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.p-step.goal{border-style:dashed;border-color:#22a06b}
+.p-step.goal::after{content:"次のゴール";position:absolute;top:-10px;right:10px;background:#22a06b;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.p-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.p-card{border:1px solid #e7e9ee;border-radius:16px;padding:16px 18px;background:#fff}
+.p-card h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.p-card dl{margin:8px 0 0;display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:13px;line-height:1.6}
+.p-card dt{color:#8b909a;font-weight:700}.p-card dd{margin:0;color:#16181d}
+.p-dots{display:flex;gap:4px;margin:4px 0 2px}
+.p-dots i{width:22px;height:6px;border-radius:3px;background:#e7e9ee}
+.p-dots i.on{background:#2f3a5f}.p-dots i.half{background:linear-gradient(90deg,#2f3a5f 50%,#e7e9ee 50%)}
+.p-next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.p-next li{border:1px solid #e7e9ee;border-radius:14px;padding:12px 14px;background:#fff}
+.p-next li b{font-size:14px}
+.p-next li p{margin:4px 0 0;font-size:13px;color:#5b606a;line-height:1.6}
+.p-pri{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;background:#fde8e8;color:#b42318}
+.p-pri.m{background:#fef3e2;color:#a15c07}
+.p-verdict{border-radius:18px;padding:18px 22px;background:linear-gradient(135deg,#2f3a5f,#4b5d96);color:#fff;margin-bottom:14px}
+.p-verdict b{font-size:20px}.p-verdict p{margin:6px 0 0;font-size:14px;opacity:.92;line-height:1.7}
+@media (max-width:900px){.p-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.p-svc{grid-template-columns:1fr}}
+@media (max-width:520px){.p-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="mobile.css?v=1129f">
+<style id="wk-css">
+.wk{margin:0 0 22px}.wk .y-h2 small{display:block;font-size:12px;color:#8b909a;font-weight:400;margin-top:2px}
+.wk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
+.wk-t{background:#fff;border:1px solid #e7e9ee;border-radius:12px;padding:12px}
+.wk-k{font-size:12px;color:#5b606a;font-weight:700}.wk-v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.wk-v small{font-size:13px;margin-left:2px}
+.wk-d{font-size:12px;color:#5b606a}.wk-d.up{color:#167a4f}.wk-d.dn{color:#c0392b}.wk-n{font-size:11px;color:#8b909a;margin-top:2px}
+.wk-alert{background:#fff7ed;border:1px solid #fbd38d;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.wk-alert b{color:#b45309}
+.wk-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wk-sc{overflow-x:auto}.wk table{width:100%;border-collapse:collapse;font-size:13px}.wk th,.wk td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:left;white-space:nowrap}
+.wk th{font-size:12px;color:#5b606a}.wk td.n{text-align:right;font-variant-numeric:tabular-nums}.wk td.wrap{white-space:normal;min-width:200px}
+.wk-p{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:#f1f3f6;font-weight:700}.wk-p.hi{background:#fdecec;color:#c0392b}
+.wk ol{margin:6px 0 0 18px;padding:0;font-size:14px}.wk ol li{margin:4px 0}
+.wk .y-h3{font-size:14px;font-weight:800;margin:0 0 6px}
+.wk-foot{font-size:11px;color:#8b909a;margin-top:8px}
+@media (max-width:760px){.wk-cols{grid-template-columns:1fr}.wk-v{font-size:22px}.wk .stk thead{display:none}.wk .stk,.wk .stk tbody,.wk .stk tr,.wk .stk td{display:block;width:auto}.wk .stk tr{border-top:1px solid #eef0f3;padding:6px 0}.wk .stk td{border:0;padding:2px 4px;white-space:normal;text-align:left!important;min-width:0!important}.wk .cmp th,.wk .cmp td{white-space:normal;padding:6px 4px;font-size:12px}.wk .stk td::before{content:attr(data-l)'：';color:#8b909a;font-size:11px;margin-right:4px}}
+</style>
+<style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
+</head><body>
+
+<div class="y-wrap">
+ <div class="y-r-hero" id="hero">
+  <div class="y-r-kicker">YORISOI 広報・マーケ｜週次MTG用</div>
+  <h1 class="y-h1">定例レポート</h1>
+  <p>広報・マーケの月次の数字と、これまでの全体総括、問い合わせ・PMF、転職.comの数字をまとめています。下のタブで切り替えます。</p>
+ </div>
+ <div class="y-asof" id="asof">2026年12月3日 10:37時点の集計です（広報マーケのダッシュボードと同じデータ。有効な問い合わせの分類は11/30 10時まで）。毎週の定例前に最新化します。</div>
+ <div class="y-tabs" role="tablist" aria-label="表示する内容">
+  <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="true">月次レポート</button>
+  <button type="button" role="tab" id="tab-ov" aria-controls="panel-ov" aria-selected="false">全体総括</button>
+  <button type="button" role="tab" id="tab-pmf" aria-controls="panel-pmf" aria-selected="false">問い合わせ・PMF</button>
+  <button type="button" role="tab" id="tab-tc" aria-controls="panel-tc" aria-selected="false">転職.com</button>
+ </div>
+ <div class="y-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
+
+ <section class="wk" id="weekly">
+ <h2 class="y-h2">今週の定例（11/26〜12/2）<small>12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></h2>
+ <div class="wk-g"><div class="wk-t"><div class="wk-k">商談</div><div class="wk-v">7<small>件</small></div><span class="wk-d up">▲2（前週 5）</span><div class="wk-n">うちHP経由 5件</div></div><div class="wk-t"><div class="wk-k">着座</div><div class="wk-v">6<small>件</small></div><span class="wk-d up">▲2（前週 4）</span><div class="wk-n">当日リスケ1件を除く</div></div><div class="wk-t"><div class="wk-k">送客くん・採用くんの成約</div><div class="wk-v">0<small>件</small></div><span class="wk-d">前週と同じ</span><div class="wk-n"></div></div><div class="wk-t"><div class="wk-k">有効な問い合わせ</div><div class="wk-v">9<small>件</small></div><span class="wk-d dn">▼2（前週 11）</span><div class="wk-n">フォーム送信 34件のうち</div></div><div class="wk-t"><div class="wk-k">HPの流入</div><div class="wk-v">314<small></small></div><span class="wk-d up">▲28（前週 286）</span><div class="wk-n">セッション</div></div><div class="wk-t"><div class="wk-k">X経由（河本）</div><div class="wk-v">19<small></small></div><span class="wk-d up">▲15（前週 4）</span><div class="wk-n">11/26だけで13</div></div></div>
+ <div class="wk-alert"><b>一番の論点：</b>発注につながりそうな問い合わせのうち、KPIシートの商談一覧にない会社が <b>11社</b>（今週7社・前週4社）。12月の商談は実施3件＋予定2件＝5件／目標40件。</div>
+ <div class="wk-cols">
+  <div class="y-card"><h3 class="y-h3">前週との比較</h3><div class="wk-sc"><table class="cmp"><thead><tr><th>指標</th><th>前週<br>11/19〜25</th><th>今週<br>11/26〜12/2</th><th>差</th></tr></thead><tbody><tr><td data-l="指標">商談（その週に行ったもの）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>7</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">うち広報マーケ経由（HP）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>5</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">着座</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>6</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">送客くん・採用くんの成約</td><td class="n" data-l="前週">0</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">HPフォーム送信</td><td class="n" data-l="前週">47</td><td class="n" data-l="今週"><b>34</b></td><td class="n" data-l="差">-13</td></tr><tr><td data-l="指標">有効な問い合わせ</td><td class="n" data-l="前週">11</td><td class="n" data-l="今週"><b>9</b></td><td class="n" data-l="差">-2</td></tr><tr><td data-l="指標">HPの流入（セッション）</td><td class="n" data-l="前週">286</td><td class="n" data-l="今週"><b>314</b></td><td class="n" data-l="差">+28</td></tr><tr><td data-l="指標">検索経由</td><td class="n" data-l="前週">107</td><td class="n" data-l="今週"><b>112</b></td><td class="n" data-l="差">+5</td></tr><tr><td data-l="指標">X経由（河本プロフィール）</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>19</b></td><td class="n" data-l="差">+15</td></tr><tr><td data-l="指標">PR TIMES経由</td><td class="n" data-l="前週">39</td><td class="n" data-l="今週"><b>22</b></td><td class="n" data-l="差">-17</td></tr><tr><td data-l="指標">転職.com 動画配信数</td><td class="n" data-l="前週">1</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">-1</td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">今週の商談（7件）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>日付</th><th>会社</th><th>経路</th><th>状態</th></tr></thead><tbody><tr><td data-l="日付">11/26</td><td data-l="会社">株式会社Xedge</td><td data-l="経路">サーカス経由（再商談）</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社NODE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社キャリアプランニング</td><td data-l="経路">HP</td><td data-l="状態">当日リスケ</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社Structured.</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社FAM</td><td data-l="経路">導入企業</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社LINKGATE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/2</td><td data-l="会社">Eightキャリア株式会社</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr></tbody></table></div></div>
+ </div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">商談一覧にない有効な問い合わせ（11社）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>問い合わせ日</th><th>会社</th><th>内容</th><th>優先</th></tr></thead><tbody><tr><td data-l="問い合わせ日">11/19・11/30</td><td data-l="会社"><b>Asset Business</b></td><td class="wrap" data-l="内容">送客くん。2回目の問い合わせで、12/1の商談を希望していた</td><td data-l="優先"><span class="wk-p hi">最優先</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>株式会社ZEKA</b></td><td class="wrap" data-l="内容">送客くん。料金がわかる資料の希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>オールイン株式会社</b></td><td class="wrap" data-l="内容">送客くん。支援先への提案を検討</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/27</td><td data-l="会社"><b>医療法人社団Plexus</b></td><td class="wrap" data-l="内容">送客くん。2027年の事業立ち上げに向けて</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/30</td><td data-l="会社"><b>株式会社A-Doc</b></td><td class="wrap" data-l="内容">送客くん。ターゲットと料金を聞きたい</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>アイビーメディカル株式会社</b></td><td class="wrap" data-l="内容">医療・介護の人材紹介。資料請求</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>株式会社KoKoKaRa</b></td><td class="wrap" data-l="内容">送客くん。少数からの導入を検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社明光キャリアパートナーズ</b></td><td class="wrap" data-l="内容">送客くん。導入検討・電話希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社ナハト</b></td><td class="wrap" data-l="内容">送客くん。利用希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/20</td><td data-l="会社"><b>ママル株式会社</b></td><td class="wrap" data-l="内容">送客くん。岡山県北での対応可否</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/25</td><td data-l="会社"><b>株式会社ハンズグローバル</b></td><td class="wrap" data-l="内容">送客くん。前向きに検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr></tbody></table></div></div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">次の一手（目標に効く順）</h3><ol><li>商談一覧にない有効な問い合わせ11社の対応状況を確認し、追いかける（Asset Businessを最優先）</li><li>有効な問い合わせは届いた日にKPIシートへ「対応中」で記入し、返信・日程調整の漏れを止める</li><li>Xの11/26の流入（13セッション）の元になった投稿をGrokで確認し、伸びた型を続ける</li><li>PR TIMES経由の減少分は、問い合わせにつながりやすい送客くん・採用くんのサービス発表で補う</li></ol></div>
+ <div class="wk-foot">商談・着座はKPIシートの商談一覧で、商談日がその週のもの（キャンセル・リスケは着座に含めない）。有効な問い合わせは、HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・FCを利用したい問い合わせを数えたもの（営業・売り込み・取材・求職者は除く）。「商談一覧にない」はKPIシートに行がないという意味で、対応中で未記入の可能性もあります。流入はGA4。</div>
+</section>
+ <section class="wk tk" id="tenshoku">
+ <h2 class="y-h2">転職.com（求職者集客）<small>動画配信数・LINE登録者数・面談設定数｜12/3 12時時点・今週＝11/26〜12/2</small></h2>
+ <div class="wk-g"><div class="wk-t"><div class="wk-k">動画配信数（今週）</div><div class="wk-v">0</div><span class="wk-d">▼1（前週 1）</span><div class="wk-n">YouTube・TikTok・Instagram</div></div><div class="wk-t"><div class="wk-k">LINE友だち数</div><div class="wk-v">592</div><div class="wk-n">11/18時点（いちばん新しい記録）</div></div><div class="wk-t"><div class="wk-k">LINE新規登録（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">Lステップ／公式LINE</div></div><div class="wk-t"><div class="wk-k">面談設定数（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">堀越さんのTimeRex</div></div></div>
+ <div class="wk-cols">
+  <div class="y-card"><h3 class="y-h3">週別（木〜水）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>週</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="週">10/29〜11/4</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/5〜11/11</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/12〜11/18</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/19〜11/25</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/26〜12/2</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">12/3〜12/9（途中）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">月別</h3><div class="wk-sc"><table class="stk"><thead><tr><th>月</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="月">2026年9月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年10月</td><td class="n" data-l="動画配信数">15</td><td class="n" data-l="YouTube">15</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年11月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">2</td><td class="n" data-l="Instagram">2</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年12月（1〜3日）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
+ </div>
+ <div class="wk-foot">動画配信数は同じ動画を3媒体に出しても1本と数えます（YouTubeショート・TikTok・Instagramリールの公開データ）。10月のInstagramは取得できた範囲が一部のため空欄。LINE友だち数は11/18時点（9/1〜11/18の追加33人）。LINE新規登録と面談設定数は、KPIシートの「④転職.com_週次KPI」タブに毎週水曜に入力すると反映されます（いまは未入力）。 入力シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7104" target="_blank" rel="noopener">④転職.com_週次KPI</a></div>
+</section>
+<div class="y-r-months" id="months" role="group" aria-label="月" data-draw="r-months" data-source="pstats"></div>
+ <h2 class="y-h2" id="summary" data-draw="r-title">—</h2>
+ <p class="y-lede" data-draw="r-lede">—</p>
+ <div data-summary></div>
+  <div class="y-card" id="progress" data-draw="r-progress" data-source="pstats"></div>
+  <div data-hire style="margin:16px 0 var(--cds-gap-md,16px)"></div>
+  <div data-aio style="margin:16px 0"></div>
+ <h2 class="y-h2" id="channels">チャネル別の数字<small>▲▼は前月比（今月は先月の同じ日までと比較）</small></h2>
+ <div class="y-pks" data-draw="r-cards" data-source="pstats"></div>
+ <h2 class="y-h2" id="trend">月別の推移<small>行をクリックするとその月に切り替わります</small></h2>
+ <div data-draw="r-trend" data-source="pstats"></div>
+ 
+ <h2 class="y-h2" id="activity">広報・SNSの動き（11/1〜11/23）<small>投稿数はPostiz、HPへの流入はGA4（プロフィール欄のUTM）</small></h2>
+ <div class="y-tablewrap"><table class="y-table">
+  <tr><th>媒体・アカウント</th><th>公開した投稿</th><th>HPへの流入</th><th>HPでの送信</th><th>メモ</th></tr>
+  <tr><td><b>X｜竹原 甲斐斗</b></td><td class="n">28件</td><td class="n">5</td><td class="n">0</td><td class="wrap">1日2本ペース。採用くんのLINE誘導投稿を含む。フォロバ作戦を次の施策として予定</td></tr>
+  <tr><td><b>X｜河本（YORISOI）</b></td><td class="n">14件</td><td class="n">18</td><td class="n">2</td><td class="wrap">通常投稿は11/3〜11/10の14件。以降はX記事7本を28日間に分けて配信（X上で予約、Postiz外）</td></tr>
+  <tr><td><b>X｜YORISOI公式</b></td><td class="n">0件</td><td class="n">4</td><td class="n">1</td><td class="wrap">11月はPostizからの投稿なし</td></tr>
+  <tr><td><b>Threads（2アカウント）</b></td><td class="n">42件</td><td class="n">12</td><td class="n">0</td><td class="wrap">yorisoi_hr.jp 14件・bamboo_pegasasu 28件</td></tr>
+  <tr><td><b>LinkedIn｜河本</b></td><td class="n">14件</td><td class="n">0</td><td class="n">0</td><td class="wrap">9/15以降、GA4でLinkedIn経由の流入は0。プロフィールにUTMが未設定のため、直接流入に紛れている可能性あり</td></tr>
+  <tr><td><b>Instagram（転職.com）</b></td><td class="n">—</td><td class="n">41</td><td class="n">0</td><td class="wrap">求職者向け。法人の送信は0件</td></tr>
+  <tr><td><b>PR TIMES</b></td><td class="n">16本</td><td class="n">114</td><td class="n">17</td><td class="wrap">配信本数は11/14時点。PR TIMES経由の送信17件は、直接流入・Google検索に次いで3番目に多い</td></tr>
+ </table></div>
+ <p class="y-note" style="margin-top:8px">Xのインプレッション（表示回数）は、Postizの分析では取得できなかったため、この版には入れていません。X記事の公開済み本数とインプレッションは、Xのアナリティクス画面から次回の更新で追加します。</p>
+ <h2 class="y-h2" id="hp">HPでよく見られたページ（11/1〜11/23）<small>GA4・表示回数</small></h2>
+ <div class="y-tablewrap"><table class="y-table">
+  <tr><th>ページ</th><th>表示回数</th><th>メモ</th></tr>
+  <tr><td>トップ（/・/index.html）</td><td class="n">725</td><td class="wrap"></td></tr>
+  <tr><td>お問い合わせ（/contact.html）</td><td class="n">401</td><td class="wrap">完了ページ（/thanks.html）は108</td></tr>
+  <tr><td>会社概要（/company.html）</td><td class="n">309</td><td class="wrap"></td></tr>
+  <tr><td>送客くん（/soukyakukun）</td><td class="n">209</td><td class="wrap">サービスページで最多</td></tr>
+  <tr><td>採用くん（/saiyokun）</td><td class="n">108</td><td class="wrap">送客くんの約半分</td></tr>
+  <tr><td>採用情報（/recruit.html）</td><td class="n">72</td><td class="wrap"></td></tr>
+  <tr><td>サービス一覧（/service.html）</td><td class="n">70</td><td class="wrap"></td></tr>
+  <tr><td>YORISOI FC（/yorisoi-fc/）</td><td class="n">42</td><td class="wrap"></td></tr>
+  <tr><td>コラム（一覧＋記事）</td><td class="n">約110</td><td class="wrap">一覧40、記事は1本あたり1〜10</td></tr>
+ </table></div>
+
+ <div class="y-note" id="notes">目標：着座 月40件、送客くん・採用くんの成約 月8件（金額は問わない）。11月の契約金額はKPIシートの契約法人一覧の金額（成約1件ごとの契約金額で、月額とは限りません。成果報酬型の美喜株式会社は合計に含めていません）。着座の価値は、BtoBリードの着座1件を3.5〜5万円とみなして着座数に掛けた目安です（実際の売上ではありません）。着座→成約率は、その月の成約数÷その月の着座数です（着座した商談がその月に成約したとは限りません）。商談・成約は11月分を広報マーケKPIシート（Notion商談DBは11/11以降が未反映）、10月以前をNotion商談DB（法人）で数え、着座・商談設定は商談日の月、成約は成約日の月で数えます。有効な問い合わせは、HPフォームの通知メール（Gmail、10/22から受信）を1件ずつ読み、送客くん・新卒の送客・採用くん・FCを利用したい問い合わせを数えたものです（営業・売り込み、取材、求職者、重複送信は除く）。11月の有効な問い合わせとフォーム送信は11/24 14時までの数です。HP・SNS・PR TIMESの流入はGA4（9/15から計測）、検索はサーチコンソール（11/29まで反映、前月比は10/1〜30と比較）です。SNSの公開投稿数はPostiz（11/1〜11/29）、PR TIMESの配信本数と公式LINEの友だち増加は各管理画面から11/14に取得した値のままです。11月の商談設定は11/30 14時以降の予定を含み、着座は11/29までに実施したもの（キャンセル・リスケ除く）です。</div>
+ </div>
+
+ <div class="y-panel" id="panel-ov" role="tabpanel" aria-labelledby="tab-ov" hidden><div data-overview></div></div>
+
+ <div class="y-panel" id="panel-tc" role="tabpanel" aria-labelledby="tab-tc" hidden>
+  <h2 class="y-h2" style="margin-top:4px">転職.comのSNS<small>11/18時点・各SNSの公開ページから取得</small></h2>
+  <p class="y-lede">求職者集客（送客くん・採用くんの面談の土台）のSNSです。フォロワーは5媒体合計で約14.8万人。いま最も見られているのはInstagramで、YouTubeとTikTokは2024年の伸びた時期から大きく落ちています。週ごとの伸びは11/18を起点に毎週記録し、11/25から前週比を出します。</p>
+  <div class="y-pks">
+   <div class="y-pk t-purple"><div class="y-pk-l">フォロワー合計（5媒体）</div><div class="y-pk-v"><b>148,150</b><span>人</span></div><div class="y-sub">YouTube・TikTokで95%</div></div>
+   <div class="y-pk t-orange"><div class="y-pk-l">10月の動画1本あたり再生（中央値）</div><div class="y-pk-v"><b>9,627</b><span>回</span></div><div class="y-sub">Instagram。YouTubeは約2,900回</div></div>
+   <div class="y-pk t-blue"><div class="y-pk-l">直近7日の投稿</div><div class="y-pk-v"><b>各1</b><span>本</span></div><div class="y-sub">YouTubeは10/14〜11/17に投稿なし</div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">Instagram→HPの流入（11月）</div><div class="y-pk-v"><b>37</b><span>セッション</span></div><div class="y-sub">GA4・utm_source=ig</div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">LINE友だち追加（9/1〜11/18）</div><div class="y-pk-v"><b>33</b><span>人</span></div><div class="y-sub">9月11・10月16・11月6（18日まで）</div></div>
+  </div>
+  <h2 class="y-h2">媒体別の規模</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <tr><th>媒体</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>直近の状況</th></tr>
+   <tr><td><b>YouTube</b>（@tenshokuzukan）</td><td class="n">97,500</td><td class="n">692本</td><td class="n">再生 約9,344万回</td><td class="wrap">1本あたりの再生中央値は2024年（約2.9万回）の約1/8（3,586回）</td></tr>
+   <tr><td><b>TikTok</b></td><td class="n">43,500</td><td class="n">352本</td><td class="n">いいね 約110万</td><td class="wrap">2025年以降は1本あたり再生が一桁〜二桁。配信が絞られている可能性（推測・要確認）</td></tr>
+   <tr><td><b>Instagram</b></td><td class="n">6,466</td><td class="n">99件</td><td class="n">リール再生 約1,522万回</td><td class="wrap">10月の14本で中央値9,627回と最も伸びている。火・水20時の配信を継続</td></tr>
+   <tr><td><b>Threads</b></td><td class="n">678</td><td class="n">55件</td><td class="n">いいね 約55</td><td class="wrap">2026/8開始。反応はまだ少ない</td></tr>
+   <tr><td><b>X</b>（@tenshokudotcom）</td><td class="n">6</td><td class="n">48件</td><td class="n">表示 2,559回</td><td class="wrap">2026/9開始。反応はまだ少ない</td></tr>
+  </table></div>
+  <h2 class="y-h2">転職.com LINE（@447euwke）の友だち追加<small>LINE公式アカウントの分析画面より・11/18まで</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <tr><th>月</th><th>友だち追加</th><th>ブロック</th><th>月末のターゲットリーチ</th><th>主な追加経路</th></tr>
+   <tr><td>9月</td><td class="n">11人</td><td class="n">3人</td><td class="n">576人</td><td class="wrap">URL・QRコード 11人</td></tr>
+   <tr><td>10月</td><td class="n">16人</td><td class="n">4人</td><td class="n">588人</td><td class="wrap">URL・QRコード 16人</td></tr>
+   <tr><td>11月（1〜18日）</td><td class="n">6人</td><td class="n">2人</td><td class="n">592人</td><td class="wrap">URL・QRコード 5人・その他 1人</td></tr>
+   <tr><td><b>合計</b></td><td class="n"><b>33人</b></td><td class="n">9人</td><td class="n">+24人（9/1比）</td><td class="wrap">流入経路のパラメーターが未設定のため、SNS別の内訳は出せない</td></tr>
+  </table></div>
+  <p class="y-note" style="margin-top:8px">旧アカウント「転職.com｜旧：転職図鑑」（@318rnqap、1,612人）は9/1〜11/18の追加1人・ブロック17人で、新規の流入はほぼ止まっています。</p>
+  <h2 class="y-h2">次の打ち手</h2>
+  <div class="y-card"><ol style="margin:0;padding-left:20px;line-height:1.9">
+   <li>Instagramを主力にし、火・水20時のショート動画配信を続ける</li>
+   <li>YouTubeショートは2024年に伸びた型（企業名×驚き×数字1つ）を再現し、投稿頻度を戻す</li>
+   <li>TikTokはアカウントの状態を管理画面で確認する</li>
+   <li>媒体ごとにLINEの流入経路URLを分け、SNS別のLINE登録数を比べられるようにする</li>
+  </ol></div>
+  <div class="y-note">元データ：各SNSの公開ページ（11/18取得、Googleスプレッドシート「数値DB」のtc_weeklyタブに記録）、Notion分析レポート「転職.com SNS数値分析」。LINEは転職.com（@447euwke）の分析画面から11/19に取得。LINE登録数は媒体別の計測がまだできていません。</div>
+ </div>
+
+ <div class="y-panel" id="panel-pmf" role="tabpanel" aria-labelledby="tab-pmf" hidden>
+  <h2 class="y-h2" style="margin-top:4px">問い合わせの状況<small>11/24 14時時点</small></h2>
+  <p class="y-lede">HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・新卒の送客・FCを使いたい問い合わせだけを「有効」として数えています（営業・売り込み、取材、求職者、重複は除く）。11月は1〜30日でフォーム送信170件のうち有効45件、そのうち大手・上場系からの連絡が6件です。</p>
+  <div class="y-pks">
+   <div class="y-pk t-blue"><div class="y-pk-l">お問い合わせ（フォーム送信）</div><div class="y-pk-v"><b>170</b><span>件</span></div><div class="y-sub">11/1〜11/24・HPフォーム</div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">有効な問い合わせ</div><div class="y-pk-v"><b>45</b><span>件</span></div><div class="y-sub">送信の26%・要確認3件は除く</div></div>
+   <div class="y-pk t-navy"><div class="y-pk-l">うち送客くん</div><div class="y-pk-v"><b>33</b><span>件</span></div><div class="y-sub">新卒の送客8・採用くん2・FC2</div></div>
+   <div class="y-pk t-purple"><div class="y-pk-l">大手・上場系からの連絡</div><div class="y-pk-v"><b>6</b><span>社</span></div><div class="y-sub">すべて送客くんの問い合わせ</div></div>
+  </div>
+  <h2 class="y-h2">月別の問い合わせ</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <tr><th>月</th><th>フォーム送信</th><th>有効</th><th>送客くん</th><th>新卒の送客</th><th>採用くん</th><th>FC</th><th>大手・上場系</th><th>集計の範囲</th></tr>
+   <tr><td><b>9月（15日〜）</b></td><td class='n'>57件</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='wrap'>GA4は9/15から計測。Gmail連携前のため有効は未集計（フォーム送信：GA4）</td></tr><tr><td><b>10月</b></td><td class='n'>174件</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='wrap'>Gmailの通知は10/23から。有効は未集計（フォーム送信：GA4）</td></tr><tr><td><b>11月（1〜30日）</b></td><td class='n'>170件</td><td class='n'>45件</td><td class='n'>33件</td><td class='n'>8件</td><td class='n'>2件</td><td class='n'>2件</td><td class='n'>6件</td><td class='wrap'>HPフォーム通知メールを1件ずつ分類（11/30 10時まで）（フォーム送信：Gmail）</td></tr>
+  </table></div>
+  <h2 class="y-h2">大手・上場系からの連絡<small>上場企業・そのグループ会社・大手の非上場企業</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <tr><th>受信日</th><th>会社</th><th>サービス</th><th>区分の根拠</th><th>状況</th></tr><tr><td>11/11</td><td><b>株式会社ワンキャリア</b></td><td>送客くん</td><td class='wrap'>東証グロース上場</td><td>要対応</td></tr><tr><td>11/13</td><td><b>株式会社マイナビ</b></td><td>送客くん</td><td class='wrap'>大手人材・メディア（非上場）</td><td>要対応</td></tr><tr><td>11/17</td><td><b>Eightキャリア株式会社</b></td><td>送客くん</td><td class='wrap'>Sansan（東証プライム）のグループ会社</td><td>12/2に商談予定</td></tr><tr><td>11/19</td><td><b>株式会社ROXX</b></td><td>送客くん</td><td class='wrap'>東証グロース上場（ベンチマーク先）</td><td>11/25に商談済み</td></tr><tr><td>11/19</td><td><b>株式会社明光キャリアパートナーズ</b></td><td>送客くん</td><td class='wrap'>明光ネットワークジャパン（上場）の子会社</td><td>要対応・電話希望</td></tr><tr><td>11/19</td><td><b>株式会社ナハト</b></td><td>送客くん</td><td class='wrap'>非上場の大手広告会社</td><td>要対応</td></tr>
+  </table></div>
+  <h2 class="y-h2">前回（11/19）以降の新着（有効）<small>11/20〜11/24</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <tr><th>受信</th><th>会社</th><th>サービス</th><th>内容</th></tr><tr><td>11/20 09:33</td><td><b>株式会社キャリアプランニング</b></td><td>送客くん</td><td class='wrap'>岡山・広島・愛媛が対象。11/30に商談予定</td></tr><tr><td>11/20 11:55</td><td><b>株式会社アーデントスタッフ</b></td><td>送客くん</td><td class='wrap'>正社員領域の人材紹介。11/24に商談予定</td></tr><tr><td>11/20 12:27</td><td><b>ママル株式会社</b></td><td>送客くん</td><td class='wrap'>岡山県北の地方特化型人材紹介。事業責任者から</td></tr><tr><td>11/20 16:26</td><td><b>シンクトワイス株式会社</b></td><td>新卒の送客</td><td class='wrap'>新卒向け就職支援サービス</td></tr><tr><td>11/23 17:09</td><td><b>NexusLink株式会社</b></td><td>新卒の送客</td><td class='wrap'>27・28卒の就活生支援「リクルバ」</td></tr>
+  </table></div>
+
+  <h2 class="y-h2">YORISOIはいまPMFのどこにいるか<small>フィットジャーニー（6段階）で判定</small></h2>
+  <div class="p-verdict"><b>いまは「PMF（検証中）」。次のゴールは PMF の達成と GTM（売れる仕組みづくり）です。</b>
+   <p>送客くん・採用くんはお金を払う顧客が複数いて、サービスとして提供もできている（PSF・SPFは通過）。大手からも自発的な問い合わせが来はじめています。一方で、PMFの判定に必要な「顧客の定着（継続率）」「満足度（NPS・ショーン・エリステスト）」をまだ測っていないため、PMF達成とは言い切れません。これはClaudeの判断で、数字は商談DB（11/11時点の登録分）・KPIシート（11月の成約7社）・HPフォームの実データです。</p></div>
+  <div class="p-ladder"><div class='p-step done'><b>CPF</b><small>Customer Problem Fit</small><p>顧客に切実な課題があるか</p><div class='p-m'>指標：課題があり、解決する価値があること</div></div><div class='p-step done'><b>PSF</b><small>Problem Solution Fit</small><p>解決策にお金を払ってもらえるか</p><div class='p-m'>指標：熱心な顧客が数社いること</div></div><div class='p-step done'><b>SPF</b><small>Solution Product Fit</small><p>解決策をサービスとして提供できるか</p><div class='p-m'>指標：契約・継続提供ができること</div></div><div class='p-step now'><b>PMF</b><small>Product Market Fit</small><p>市場に受け入れられ、顧客が定着するか</p><div class='p-m'>指標：NPS・ショーン・エリステスト・継続率</div></div><div class='p-step goal'><b>GTM</b><small>Go-to-Market</small><p>売れる仕組みを再現・拡大できるか</p><div class='p-m'>指標：受注数の成長率・ユニットエコノミクス</div></div><div class='p-step '><b>Growth</b><small>Growth</small><p>計画どおりに事業を伸ばす</p><div class='p-m'>指標：顧客数・利益率</div></div></div>
+  <div class="y-note">緑＝通過、紺＝いまここ、点線＝次のゴール（法人事業全体として）。各段階の指標は図「フィットジャーニーの6つのフェーズ」に沿っています。</div>
+
+  <h2 class="y-h2">サービス別の段階</h2>
+  <div class="p-svc"><div class='p-card'><h3>送客くん<span class='t-pill now'>PMF（検証中）</span></h3><div class='p-dots' aria-label='6段階のうち4段階目'><i class='on'></i><i class='on'></i><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>11月の有効な問い合わせ37件のうち25件。大手・上場系6社からも自分から問い合わせが来ている。11月は送客くんの成約が3社（KPIシート）</dd><dt>足りない</dt><dd>継続・リピートの記録がない。NPS・満足度を測っていない。面談（求職者）の供給量の上限が分からない</dd><dt>次の一手</dt><dd>成約企業に継続意向・NPSを聞く／大手6社を最優先で商談化／転職.comからの面談供給量を測る</dd><dt>次の段階</dt><dd>PMFの達成 → GTM</dd></dl></div><div class='p-card'><h3>採用くん<span class='t-pill now'>PMF（検証の入口）</span></h3><div class='p-dots' aria-label='6段階のうち4段階目'><i class='on'></i><i class='on'></i><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>商談DBの成約12件で最多。11月も4社と成約（KPIシート）。HPからの有効な問い合わせは11月2件と少ない</dd><dt>足りない</dt><dd>契約後の成果（集客数・採用数）と継続率を記録していない。HPからの需要がまだ小さい</dd><dt>次の一手</dt><dd>成果データを事例にする／採用くんLPで問い合わせを増やす／更新・継続を商談DBに記録する</dd><dt>次の段階</dt><dd>PMFの検証</dd></dl></div><div class='p-card'><h3>YORISOI FC<span class='t-pill now'>PSF（検証中）</span></h3><div class='p-dots' aria-label='6段階のうち2段階目'><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>11月の有効な問い合わせ2件（立ち上げ検討・加盟状況の確認）。商談DBにFCの成約はない</dd><dt>足りない</dt><dd>お金を払う熱心な顧客がまだいない</dd><dt>次の一手</dt><dd>問い合わせ2社と商談し、加盟の判断材料（課題・懸念）を集める。仕込みは継続</dd><dt>次の段階</dt><dd>PSFの達成</dd></dl></div><div class='p-card'><h3>転職.com（求職者集客）<span class='t-pill now'>CPF〜PSF</span></h3><div class='p-dots' aria-label='6段階のうち1段階目'><i class='half'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>LINE（@447euwke）の友だち追加は9/1〜11/18で33人。SNSのフォロワーは5媒体で約14.8万人</dd><dt>足りない</dt><dd>SNSごとのLINE登録数と、送客くんの面談にどれだけつながったかが測れていない</dd><dt>次の一手</dt><dd>SNS別のLINE流入経路URLを作る／LINE登録→面談の数を毎週記録する</dd><dt>次の段階</dt><dd>送客くんの面談供給源として検証</dd></dl></div></div>
+
+  <h2 class="y-h2">次にやること（PMF達成 → GTM へ）<small>広報マーケで進める順</small></h2>
+  <ul class="p-next"><li><span class='p-pri'>高</span><b>1. 成約企業にPMFアンケートを取る</b><p>なぜ：PMFの判定に使う指標（ショーン・エリステスト・NPS・継続意向）が今はゼロ。これがないと次に進めない</p><p>やり方：成約企業（送客くん・採用くん）に「使えなくなったらどう感じるか」「人に勧めるか」「次も使うか」の3問を送る。40%以上が「とても残念」ならPMFの目安</p></li><li><span class='p-pri'>高</span><b>2. 大手・上場系6社を最優先で商談化する</b><p>なぜ：大手から自発的な問い合わせが来ているのは、市場に受け入れられ始めているサイン。決まれば事例と信用になる</p><p>やり方：48時間以内に返信・日程調整。商談後は事例化の可否も確認する</p></li><li><span class='p-pri'>高</span><b>3. 商談DBに「継続・追加発注」と「成果」の列を足す</b><p>なぜ：PMFの指標のうちリテンション（定着）が測れていない</p><p>やり方：成約後30日・60日で、継続したか・追加発注があったか・成果（面談数・採用数）を記録する</p></li><li><span class='p-pri m'>中</span><b>4. 価値の言い方（バリュープロポジション）を1つに絞る</b><p>なぜ：有効な問い合わせの約7割が送客くん。何が刺さっているかを言語化するとHP・LP・SNSの訴求がそろう</p><p>やり方：成約企業と大手の問い合わせ文から「困りごと」を集め、LP・HPの見出しに反映する</p></li><li><span class='p-pri m'>中</span><b>5. GTMの準備：チャネル別の商談化率を出す</b><p>なぜ：PMFの次は「売れる仕組みの再現」。どのチャネルが商談・成約につながるかを数字で持つ</p><p>やり方：問い合わせ→商談→成約をHP・X・PR TIMES・LINE別に毎月出す</p></li></ul>
+  <div class="y-note">事実：HPフォーム通知メール（Gmail）、GA4（9月・10月のフォーム送信）、Notion商談DB（法人商談194件・着座152件・成約26件、11/11時点の登録分）、広報マーケKPIシート（11月の成約7社）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。</div>
+ </div>
+
+</div>
+
+<script>window.YDATA={"rows": [{"start": "2026-12-01", "end": "2026-12-31", "title": "2026年12月", "days": 2, "full_days": 31, "meetings": 5, "seated": 3, "lost": 0, "won": 0, "won25": 0, "target_seated": 40, "target_won": 8, "sessions": 113, "cv": 15, "ga_from": "2026-09-15", "ga_partial": false, "clicks": null, "impressions": null, "sns_sessions": 1, "sns_cv": 0, "pr_sessions": 10, "pr_cv": 0, "sns_pub": null, "pr": null, "line_add": null, "line_block_add": null, "line_until": null, "valid_inq": 3, "valid_soukyaku": 3, "valid_shinsotsu": 0, "valid_saiyo": 0, "valid_fc": 0, "valid_check": 0, "form_total": 15, "big_inq": 0, "won_amount": 0, "won_amount_saiyo": 0, "won_amount_soukyaku": 0, "won_list": [], "period": "m0", "kind": "month", "current": true}, {"period": "m1", "kind": "month", "start": "2026-11-01", "end": "2026-11-30", "title": "2026年11月", "days": 30, "full_days": 30, "current": false, "meetings": 34, "seated": 29, "lost": 1, "won": 7, "won25": 7, "target_seated": 40, "target_won": 8, "sessions": 1384, "cv": 170, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 360, "impressions": 3441, "sns_sessions": 107, "sns_cv": 3, "pr_sessions": 142, "pr_cv": 20, "sns_pub": 98, "pr": 16, "line_add": 7, "line_block_add": 1, "line_until": "2026-11-14", "valid_inq": 45, "valid_soukyaku": 25, "valid_shinsotsu": 8, "valid_saiyo": 2, "valid_fc": 2, "valid_check": 3, "form_total": 170, "won_list": [{"name": "株式会社FOXTAGE", "service": "採用くん", "amount": "23万円"}, {"name": "フロントキャリア株式会社", "service": "採用くん", "amount": "25万円"}, {"name": "美喜株式会社", "service": "採用くん", "amount": "成果報酬（有効応募1件2,000円）"}, {"name": "フィラーシステムズ株式会社", "service": "送客くん Bアポ", "amount": "25万円（10件）"}, {"name": "株式会社セレブリックス", "service": "送客くん Aアポ", "amount": "35万円（10件）"}, {"name": "シェアジャパン株式会社", "service": "送客くん Bアポ", "amount": "25万円"}, {"name": "マインドウェイ", "service": "採用くん", "amount": "75万円（ライト3件）"}], "big_inq": 6, "won_amount": 2080000, "won_amount_saiyo": 1230000, "won_amount_soukyaku": 850000}, {"period": "m2", "kind": "month", "start": "2026-10-01", "end": "2026-10-31", "title": "2026年10月", "days": 31, "full_days": 31, "current": false, "meetings": 33, "seated": 32, "lost": 4, "won": 1, "won25": 1, "target_seated": 40, "target_won": 8, "sessions": 1531, "cv": 174, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 449, "impressions": 2867, "sns_sessions": 141, "sns_cv": 8, "pr_sessions": 104, "pr_cv": 10, "sns_pub": 56, "pr": 15, "line_add": 15, "line_block_add": 2, "line_until": "2026-10-31"}, {"period": "m3", "kind": "month", "start": "2026-09-01", "end": "2026-09-30", "title": "2026年9月", "days": 30, "full_days": 30, "current": false, "meetings": 37, "seated": 34, "lost": 6, "won": 6, "won25": 6, "target_seated": 40, "target_won": 8, "sessions": 809, "cv": 57, "ga_from": "2026-09-15", "ga_partial": true, "clicks": 531, "impressions": 3728, "sns_sessions": 13, "sns_cv": 0, "pr_sessions": 44, "pr_cv": 4, "sns_pub": 0, "pr": 1, "line_add": 29, "line_block_add": 5, "line_until": "2026-09-30"}, {"period": "m4", "kind": "month", "start": "2026-08-01", "end": "2026-08-31", "title": "2026年8月", "days": 31, "full_days": 31, "current": false, "meetings": 21, "seated": 21, "lost": 6, "won": 6, "won25": 5, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 371, "impressions": 3207, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 24, "line_add": 13, "line_block_add": 3, "line_until": "2026-08-31"}, {"period": "m5", "kind": "month", "start": "2026-07-01", "end": "2026-07-31", "title": "2026年7月", "days": 31, "full_days": 31, "current": false, "meetings": 6, "seated": 4, "lost": 0, "won": 4, "won25": 1, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 115, "impressions": 1808, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 2, "line_add": null, "line_block_add": null, "line_until": null}, {"period": "m6", "kind": "month", "start": "2026-06-01", "end": "2026-06-30", "title": "2026年6月", "days": 30, "full_days": 30, "current": false, "meetings": 8, "seated": 6, "lost": 0, "won": 4, "won25": 3, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 253, "impressions": 13556, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 0, "line_add": null, "line_block_add": null, "line_until": null}, {"period": "m7", "kind": "month", "start": "2026-05-01", "end": "2026-05-31", "title": "2026年5月", "days": 31, "full_days": 31, "current": false, "meetings": 8, "seated": 8, "lost": 0, "won": 1, "won25": 1, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 268, "impressions": 14557, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 1, "line_add": null, "line_block_add": null, "line_until": null}, {"period": "m8", "kind": "month", "start": "2026-04-01", "end": "2026-04-30", "title": "2026年4月", "days": 30, "full_days": 30, "current": false, "meetings": 19, "seated": 19, "lost": 4, "won": 1, "won25": 1, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 193, "impressions": 14611, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 1, "line_add": null, "line_block_add": null, "line_until": null}, {"period": "m9", "kind": "month", "start": "2026-03-01", "end": "2026-03-31", "title": "2026年3月", "days": 31, "full_days": 31, "current": false, "meetings": 12, "seated": 12, "lost": 3, "won": 0, "won25": 0, "target_seated": 40, "target_won": 8, "sessions": null, "cv": null, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 185, "impressions": 11532, "sns_sessions": null, "sns_cv": null, "pr_sessions": null, "pr_cv": null, "sns_pub": 0, "pr": 1, "line_add": null, "line_block_add": null, "line_until": null}, {"start": "2026-11-01", "end": "2026-11-02", "title": "2026年11月（1〜2日）", "days": 2, "full_days": 30, "meetings": 1, "seated": 1, "lost": 0, "won": null, "won25": null, "target_seated": 40, "target_won": 8, "sessions": 82, "cv": 5, "ga_from": "2026-09-15", "ga_partial": false, "clicks": 27, "impressions": 170, "sns_sessions": 8, "sns_cv": 0, "pr_sessions": 11, "pr_cv": 0, "sns_pub": null, "pr": null, "line_add": null, "line_block_add": null, "line_until": null, "period": "m1s", "kind": "month", "current": false}], "meta": [{"label": "集計時点", "value": "2026-12-03 10:37 JST（12月は12/1〜2の途中経過。商談は12/3 10時のKPIシート、GA4は12/2まで、有効な問い合わせは12/3 10時までのHPフォーム通知メール）"}, {"label": "商談・成約", "value": "11月は【YORISOI】_広報マーケ「①広報・マーケKPI」タブ。商談設定は11月に日程がある商談（11/30 14時以降の予定を含む）、着座は11/29までに実施しキャンセル・リスケ以外。成約は契約法人一覧の11月分（7社）"}, {"label": "HP・SNS・PR TIMES流入", "value": "GA4（株式会社YORISOI、Windsor.ai経由）。計測は2026-09-15から。SNS流入＝medium=social、PR流入＝sourceにprtimesを含む"}, {"label": "検索", "value": "Googleサーチコンソール（Windsor.ai経由）。11/29まで反映、前月比は10/1〜30と比較"}, {"label": "SNS公開投稿・PR配信本数・LINE友だち", "value": "SNS公開投稿はPostiz（11/1〜11/29）。PR配信本数とLINE友だちは11/14に管理画面から取得した値のまま"}, {"label": "金額", "value": "11月の契約金額はKPIシート「契約法人一覧」の契約金額（固定分の合計。美喜株式会社の成果報酬は含まない）。月額とは限らず、契約1件あたりの金額"}, {"label": "有効な問い合わせ", "value": "HPフォーム通知メール（Gmail・HomuPa!、10/22〜）を目視で分類。11月は送信136件中37件（11/24 14時まで）"}]};</script>
+<script>window.dash=(function(){const D={},F={};return{loader:(n,s)=>{D[n]={status:'ok',data:s.fn({answer:window.YDATA}).data};},data:(n)=>D[n]||{status:'missing',data:null},draw:(n,f)=>{if(f)F[n]=f;if(!F[n])return;document.querySelectorAll('[data-draw="'+n+'"]').forEach((e)=>F[n](e));}};})();</script>
+<script>window.Y = {fmt: (v) => (v == null || v === '' || isNaN(+v) ? '—' : d3.format(',')(+v))};
+dash.loader('pstats', {description: 'ファイルの rows を月ごとの行として読みます。', fn: ({answer}) => ({data: answer.rows, columns: ['period', 'title', 'start', 'end', 'meetings', 'seated', 'lost', 'won', 'won25', 'cv', 'sessions', 'clicks', 'impressions', 'sns_sessions', 'sns_cv', 'sns_pub', 'pr', 'pr_sessions', 'pr_cv', 'line_add', 'line_block_add'], meta: answer.meta})});
+</script>
+<script>// ---------- 月別レポート・今月の進捗 ----------
+window.Y_month = window.Y_month || 'm0';
+const RMd = (x) => (+x.slice(5, 7)) + '/' + (+x.slice(8, 10));
+const RM = {
+  rows: () => { const d = dash.data('pstats'); return d.status === 'ok' && d.data ? d.data : null; },
+  months: () => { const r = RM.rows(); return r ? r.filter((x) => x.kind === 'month' && x.period !== 'm1s') : []; },
+  cur: () => RM.months().find((x) => x.period === window.Y_month) || null,
+  // 比べる相手：今月は「先月の同じ日まで」、過去の月は前の月
+  prev: (r) => {
+    const all = RM.rows() || [];
+    if (r.current) return all.find((x) => x.period === 'm1s') || null;
+    return all.find((x) => x.period === 'm' + (+r.period.slice(1) + 1)) || null;
+  },
+  f: (v) => (v == null ? '—' : Y.fmt(v)),
+  amt: (v, label) => { const w = document.createElement('span'); w.className = 'y-amt'; const t = document.createElement('small'); t.textContent = label; const m = document.createElement('b'); m.textContent = RM.man(v); w.append(t, m); return w; },
+  seatv: (n) => { const w = document.createElement('span'); w.className = 'y-amt'; const t = document.createElement('small'); t.textContent = '着座の価値（1件3.5〜5万円）'; const m = document.createElement('b'); m.textContent = n ? `${(Math.round(n * 35) / 10).toLocaleString('ja-JP')}〜${(n * 5).toLocaleString('ja-JP')}万円` : '0円'; w.append(t, m); return w; },
+  man: (v) => (v == null ? '—' : (Math.round(v / 1000) / 10).toLocaleString('ja-JP') + '万円'),
+  pct: (a, b) => (b ? Math.round(100 * a / b) : null)
+};
+const R_DRAWS = ['r-months', 'r-title', 'r-lede', 'r-progress', 'r-cards', 'r-trend'];
+window.YSetMonth = (id) => { window.Y_month = id; R_DRAWS.forEach((n) => dash.draw(n)); };
+
+dash.draw('r-months', (el) => {
+  el.replaceChildren();
+  const ms = RM.months(); if (!ms.length) return;
+  d3.groups(ms, (m) => m.start.slice(0, 4)).forEach(([y, list]) => {
+    const yl = document.createElement('span'); yl.className = 'y-r-year'; yl.textContent = y + '年';
+    el.append(yl);
+    list.forEach((m) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.textContent = (+m.start.slice(5, 7)) + '月' + (m.current ? '（今月）' : '');
+      b.setAttribute('aria-pressed', m.period === window.Y_month ? 'true' : 'false');
+      b.addEventListener('click', () => window.YSetMonth(m.period));
+      el.append(b);
+    });
+  });
+});
+
+dash.draw('r-title', (el) => { const r = RM.cur(); el.textContent = r ? `${r.title}のサマリー` : '月別レポート'; });
+
+dash.draw('r-lede', (el) => {
+  const r = RM.cur(); el.replaceChildren(); if (!r) return;
+  const p = RM.prev(r);
+  const t = document.createElement('span');
+  t.textContent = r.current
+    ? `${RMd(r.start)}〜${RMd(r.end)}の途中経過（${r.days}/${r.full_days}日）。前月比は「先月の同じ日まで」と比べています。`
+    : `${RMd(r.start)}〜${RMd(r.end)}の月間実績。前月比は${p ? p.title : '前の月'}と比べています。`;
+  el.append(t);
+  if (r.sessions == null || r.ga_partial) {
+    const n = document.createElement('span'); n.className = 'y-warn';
+    n.textContent = r.ga_from ? ` GA4は${RMd(r.ga_from)}からのデータのため、この月のHP・SNS・PR TIMESの流入は${r.sessions == null ? '出せません' : '一部の日だけです'}。` : '';
+    el.append(n);
+  }
+});
+
+// 今月の進捗（今月を選んだとき）／達成状況（過去の月）
+dash.draw('r-progress', (el) => {
+  const r = RM.cur(); el.replaceChildren(); if (!r) return;
+  const left = Math.max(0, r.full_days - r.days);
+  const items = [['着座', r.seated, r.target_seated], ['送客くん・採用くんの成約', r.won25, r.target_won], ['商談設定', r.meetings, r.target_seated]];
+  const head = document.createElement('div'); head.className = 'y-r-ph';
+  const h = document.createElement('b'); h.textContent = r.current ? '今月の進捗' : '目標の達成状況';
+  head.append(h);
+  if (r.current) {
+    const dbar = document.createElement('div'); dbar.className = 'y-r-days';
+    const s = document.createElement('span'); s.textContent = `経過 ${r.days}日／${r.full_days}日（残り${left}日）`;
+    const bar = document.createElement('div'); bar.className = 'y-bar'; const i = document.createElement('i'); i.style.width = (100 * r.days / r.full_days) + '%'; bar.append(i);
+    dbar.append(s, bar); head.append(dbar);
+  }
+  el.append(head);
+  const grid = document.createElement('div'); grid.className = 'y-r-pgrid';
+  items.forEach(([name, v, tgt], k) => {
+    const c = document.createElement('div'); c.className = 'y-r-pc';
+    const l = document.createElement('div'); l.className = 'y-pk-l'; l.textContent = name + (k === 2 ? '（目安）' : '');
+    const big = document.createElement('div'); big.className = 'y-pk-v';
+    const b = document.createElement('b'); b.textContent = RM.f(v);
+    const u = document.createElement('span'); u.textContent = `／ 目標 ${tgt}件`;
+    big.append(b, u);
+    if (k === 0) big.append(RM.seatv(v)); else if (k === 1 && r.won_amount) big.append(RM.amt(r.won_amount, '今月の契約金額'));
+    const rate = RM.pct(v, tgt);
+    const bar = document.createElement('div'); bar.className = 'y-bar'; const fill = document.createElement('i'); fill.style.width = Math.min(100, rate || 0) + '%'; bar.append(fill);
+    if (r.current) { const mk = document.createElement('em'); mk.style.left = (100 * r.days / r.full_days) + '%'; mk.title = '今日時点の目安'; bar.append(mk); }
+    const rows = [];
+    if (r.current) {
+      const pace = Math.round(tgt * r.days / r.full_days);
+      const fc = r.days ? Math.round(v / r.days * r.full_days) : 0;
+      const need = left ? Math.ceil(Math.max(0, tgt - v) / left * 10) / 10 : Math.max(0, tgt - v);
+      rows.push([`達成率 ${rate}%`, rate >= 100 ? 'ok' : (v >= pace ? 'ok' : 'warn')],
+        [`今日時点の目安 ${pace}件`, v >= pace ? 'ok' : 'warn'],
+        [`このペースの着地 ${fc}件`, fc >= tgt ? 'ok' : 'warn'],
+        [v >= tgt ? '目標達成' : `残り${tgt - v}件・1日あたり ${need}件`, v >= tgt ? 'ok' : 'plain']);
+    } else {
+      rows.push([`達成率 ${rate}%`, rate >= 100 ? 'ok' : 'warn'], [v >= tgt ? '目標達成' : `目標まであと${tgt - v}件`, v >= tgt ? 'ok' : 'plain']);
+    }
+    const tags = document.createElement('div'); tags.className = 'y-r-tags';
+    rows.forEach(([txt, tone]) => { const t = document.createElement('span'); t.className = 'y-r-tag t-' + tone; t.textContent = txt; tags.append(t); });
+    c.append(l, big, bar, tags);
+    if (k === 1 && r.won_list && r.won_list.length) {
+      const ul = document.createElement('ul'); ul.className = 'y-won';
+      r.won_list.forEach((w) => { const li = document.createElement('li'); const n = document.createElement('b'); n.textContent = w.name; const sv = document.createElement('span'); sv.textContent = w.service + (w.amount ? '・' + w.amount : ''); li.append(n, sv); ul.append(li); });
+      c.append(ul);
+    }
+    grid.append(c);
+  });
+  el.append(grid);
+});
+
+// サマリーカード（前月比つき）
+const rDelta = (v, p, unit) => {
+  const s = document.createElement('span'); s.className = 'y-r-delta';
+  if (v == null || p == null) { s.classList.add('t-plain'); s.textContent = '前月比 —'; return s; }
+  const d = v - p;
+  s.classList.add(d > 0 ? 't-up' : d < 0 ? 't-down' : 't-plain');
+  s.textContent = `${d > 0 ? '▲' : d < 0 ? '▼' : '±'}${Y.fmt(Math.abs(d))}${unit || ''}`;
+  return s;
+};
+dash.draw('r-cards', (el) => {
+  const r0 = RM.cur(); el.replaceChildren(); if (!r0) return;
+  const sr = (x) => (x && x.seated ? Math.round(1000 * x.won / x.seated) / 10 : null);
+  const r = {...r0, seat_rate: sr(r0)};
+  const p0 = RM.prev(r0); const p = p0 ? {...p0, seat_rate: sr(p0)} : {};
+  const cards = [
+    ['商談', '着座', 'seated', '件', `商談設定 ${RM.f(r.meetings)}件・失注 ${RM.f(r.lost)}件`, 'navy'],
+    ['商談', '送客くん・採用くんの成約', 'won25', '件', `全成約 ${RM.f(r.won)}件（成約日で数える）` + (r.won_amount ? `・契約金額 計${RM.man(r.won_amount)}` : ''), 'green'],
+    ['商談', '商談設定', 'meetings', '件', '商談日がこの月の法人商談', 'navy'],
+    ['商談', '契約金額（成約の合計）', 'won_amount', '万円', r.won_amount ? `採用くん ${RM.man(r.won_amount_saiyo)}・送客くん ${RM.man(r.won_amount_soukyaku)}（成果報酬の契約は含まない）` : 'この月の金額は未集計', 'green', (v) => (v == null ? null : Math.round(v / 10000))],
+    ['商談', '着座→成約率', 'seat_rate', '%', r.seated ? `成約 ${RM.f(r.won)}件 ÷ 着座 ${RM.f(r.seated)}件` + (r.won_amount ? `・着座1件あたり 約${RM.man(r.won_amount / r.seated)}` : '') : '着座なし', 'green'],
+    ['HP', 'フォーム送信', 'cv', '件', 'GA4キーイベント（営業・求職者も含む）', 'blue'],
+    ['HP', '有効な問い合わせ', 'valid_inq', '件', r.valid_inq == null ? 'Gmail連携（10/22）前のため未集計' : `送客くん ${RM.f(r.valid_soukyaku)}・新卒の送客 ${RM.f(r.valid_shinsotsu)}・採用くん ${RM.f(r.valid_saiyo)}・FC ${RM.f(r.valid_fc)}（要確認 ${RM.f(r.valid_check)}件は除く）`, 'blue'],
+    ['HP', 'HPセッション', 'sessions', '', 'yorisoi-hr.com 全体', 'blue'],
+    ['検索', '検索クリック', 'clicks', '回', `表示 ${RM.f(r.impressions)}回`, 'teal'],
+    ['SNS', 'SNS経由の流入', 'sns_sessions', 'セッション', `公開投稿 ${RM.f(r.sns_pub)}件・送信 ${RM.f(r.sns_cv)}件`, 'purple'],
+    ['PR TIMES', 'PR TIMES経由の流入', 'pr_sessions', 'セッション', `配信 ${RM.f(r.pr)}本・送信 ${RM.f(r.pr_cv)}件`, 'orange'],
+    ['公式LINE', '友だち増加', 'line_add', '人', r.line_until ? `ブロック +${RM.f(r.line_block_add)}・${(+r.line_until.slice(5, 7)) + '/' + (+r.line_until.slice(8, 10))}までのデータ` : 'データなし', 'green']
+  ];
+  cards.forEach(([ch, name, f, unit, sub, tone, conv]) => {
+    const cv = conv || ((v) => v);
+    const c = document.createElement('div'); c.className = 'y-pk t-' + tone + (['seated', 'won25', 'meetings'].includes(f) ? ' y-key' : '');
+    const l = document.createElement('div'); l.className = 'y-pk-l'; l.textContent = `${ch}｜${name}`;
+    const n = document.createElement('div'); n.className = 'y-pk-v';
+    const b = document.createElement('b'); b.textContent = RM.f(cv(r[f]));
+    const u = document.createElement('span'); u.textContent = unit;
+    n.append(b, u);
+    if (f === 'seated' && r.seated != null) n.append(RM.seatv(r.seated)); else if (f === 'won25' && r.won_amount) n.append(RM.amt(r.won_amount, '契約金額'));
+    const dl = document.createElement('div'); dl.className = 'y-r-dl';
+    dl.append(rDelta(cv(r[f]), p[f] == null ? null : cv(p[f]), unit === 'セッション' ? '' : unit === '%' ? 'pt' : unit));
+    const pv = document.createElement('span'); pv.className = 'y-sub'; pv.textContent = p.title ? `${r.current ? '先月同日' : '前月'} ${RM.f(p[f] == null ? null : cv(p[f]))}` : '';
+    dl.append(pv);
+    const s = document.createElement('div'); s.className = 'y-sub'; s.textContent = sub;
+    c.append(l, n, dl, s); el.append(c);
+  });
+});
+
+// 月別の推移（表）
+dash.draw('r-trend', (el) => {
+  const ms = RM.months(); el.replaceChildren(); if (!ms.length) return;
+  const cols = [['月', null], ['商談設定', 'meetings'], ['着座', 'seated'], ['着座の達成率', 'rate'], ['送客くん・採用くん', 'won25'], ['全成約', 'won'], ['フォーム送信', 'cv'], ['有効問い合わせ', 'valid_inq'], ['HPセッション', 'sessions'], ['検索クリック', 'clicks'], ['SNS流入', 'sns_sessions'], ['PR配信', 'pr'], ['PR流入', 'pr_sessions'], ['LINE友だち増加', 'line_add']];
+  const t = document.createElement('table'); t.className = 'y-table';
+  const th = document.createElement('thead'); const hr = document.createElement('tr');
+  cols.forEach(([c]) => { const x = document.createElement('th'); x.textContent = c; hr.append(x); });
+  th.append(hr); t.append(th);
+  const tb = document.createElement('tbody');
+  ms.forEach((r) => {
+    const tr = document.createElement('tr'); tr.className = 'y-go' + (r.period === window.Y_month ? ' y-r-sel' : '');
+    tr.addEventListener('click', () => window.YSetMonth(r.period));
+    cols.forEach(([c, f]) => {
+      const td = document.createElement('td');
+      if (!f) { td.textContent = r.title + (r.current ? `（${r.days}日目）` : ''); }
+      else if (f === 'rate') { const v = RM.pct(r.seated, r.target_seated); td.className = 'n'; td.textContent = v == null ? '—' : v + '%'; if (v != null) td.classList.add(v >= 100 ? 'y-ok' : 'y-warn'); }
+      else { td.className = 'n'; td.textContent = RM.f(r[f]); }
+      tr.append(td);
+    });
+    tb.append(tr);
+  });
+  t.append(tb);
+  const w = document.createElement('div'); w.className = 'y-tablewrap'; w.append(t);
+  el.append(w);
+});
+</script>
+<script src="hiring.js?v=1129d"></script>
+<script src="aio.js?v=1130a"></script>
+<script src="summary.js?v=1129d"></script>
+<script src="overview_data.js?v=1129e"></script>
+<script src="overview.js?v=1129f"></script>
+<script>
+(function(){
+  const T = {"items": [], "asof": "2026-11-28", "start_month": "", "person": ""};
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const ym = (s) => (+s.slice(5,7)) + '月';
+  const asof = new Date(T.asof);
+  const now = new Date(Date.now() + 9*3600e3).toISOString().slice(0,7);
+  const started = now >= T.start_month;
+  const items = T.items, done = items.filter(i => i.done).length, chk = items.filter(i => i.checked).length;
+
+  // タブ
+  const tabs = [['tab-report','panel-report'],['tab-ov','panel-ov'],['tab-pmf','panel-pmf'],['tab-tc','panel-tc']];
+  const show = (id) => tabs.forEach(([t,p]) => { const on = t === id; $(t).setAttribute('aria-selected', on); $(p).hidden = !on; });
+  tabs.forEach(([t]) => $(t).addEventListener('click', () => { show(t); history.replaceState(null,'', t === 'tab-training' ? '#training' : t === 'tab-tc' ? '#tenshoku' : t === 'tab-pmf' ? '#pmf' : t === 'tab-ov' ? '#overview' : '#'); }));
+  if (location.hash === '#tenshoku') show('tab-tc'); if (location.hash === '#pmf') show('tab-pmf'); if (location.hash === '#overview') show('tab-ov');
+  if (!$('panel-training')) return;
+
+  $('t-asof').textContent = `${asof.getMonth()+1}/${asof.getDate()}時点`;
+  const nextItem = items.find(i => !i.done);
+  $('t-lede').textContent = started
+    ? `30日で独り立ちし、2〜5ヶ月目で任せる業務を毎月広げる計画です。チェックリスト${items.length}項目のうち${done}項目が完了しています。`
+    : `${T.person}は${ym(T.start_month)}入社予定のため、育成はまだ始まっていません（${T.start_note}）。入社後はこのタブでチェックリストの完了状況とゲートの結果を毎週お見せします。`;
+
+  // 状態カード
+  const nextGate = items.find(i => i.kind === 'ゲート' && !i.done);
+  const curPhase = started ? (nextItem ? nextItem.phase : '完了') : '入社前';
+  const cards = [
+    ['現在のフェーズ', curPhase, started ? '' : `${ym(T.start_month)}入社予定`, 't-navy'],
+    ['チェックリスト完了', `${done}`, `/ ${items.length}項目（${Math.round(100*done/items.length)}%）`, 't-green'],
+    ['河本の確認済み', `${chk}`, `/ ${items.length}項目`, 't-blue'],
+    ['次のゲート', nextGate ? nextGate.name.split('：')[0] : '—', nextGate ? `${nextGate.when}｜${(T.gates.find(g => nextGate.name.startsWith(g.gate))||{}).criteria||''}` : '', 't-orange']
+  ];
+  cards.forEach(([l,v,s,c]) => {
+    const k = el('div','y-pk '+c); k.append(el('div','y-pk-l',l));
+    const vv = el('div','y-pk-v'); vv.append(el('b',null,v)); if (s) vv.append(el('span',null,s)); k.append(vv);
+    $('t-status').append(k);
+  });
+
+  // フェーズ別
+  const order = [...new Set(items.map(i => i.phase))];
+  order.forEach((p) => {
+    const its = items.filter(i => i.phase === p), d = its.filter(i => i.done).length, c = its.filter(i => i.checked).length;
+    const ph = T.phases.find(x => x.name === p);
+    const row = el('div','t-ph');
+    const name = el('b',null,p); name.append(el('small',null, ph ? ph.days : '月間の目標・勉強会・追加業務'));
+    const bar = el('div','y-bar'); const fill = el('i'); fill.style.width = (100*d/its.length)+'%'; bar.append(fill);
+    row.append(name, bar, el('div','n',`${d}/${its.length}（${c}）`));
+    $('t-phases').append(row);
+  });
+
+  // ゲート
+  const gt = $('t-gates');
+  const hr = gt.insertRow(); ['ゲート','時期','合格基準','未達のときの対応','結果'].forEach(h => hr.append(el('th',null,h)));
+  T.gates.forEach((g) => {
+    const it = items.find(i => i.name.startsWith(g.gate));
+    const r = gt.insertRow();
+    r.append(el('td',null,g.gate), el('td',null,g.when), el('td','wrap',g.criteria), el('td','wrap',g.fallback));
+    const td = el('td'); td.append(el('span','t-pill'+(it && it.done ? ' ok' : ''), it && it.done ? '合格' : '未実施')); r.append(td);
+  });
+
+  // 立ち上がり
+  const rt = $('t-ramp');
+  const h2 = rt.insertRow(); ['月','目標の水準','商談 目標','商談 実績','LINE登録 目標','LINE登録 実績','勉強会','追加で任せる業務'].forEach(h => h2.append(el('th',null,h)));
+  T.ramp.forEach((m) => {
+    const r = rt.insertRow(); const on = m.month <= now;
+    const td0 = el('td'); td0.append(el('b',null,`${ym(m.month)}（${m.label}）`)); if (m.month === now) { td0.append(' '); td0.append(el('span','t-pill now','今月')); }
+    r.append(td0, el('td',null,m.goal), el('td','n',m.deals+'件'), el('td','n', on ? (m.deals_actual ?? 0)+'件' : '—'), el('td','n',m.line+'名'), el('td','n', on ? (m.line_actual == null ? '集計前' : m.line_actual+'名') : '—'), el('td','wrap',m.study), el('td','wrap',m.tasks));
+  });
+})();
+</script>
+</body></html>
