@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YORISOI 広報マーケ ダッシュボード</title>
+<title>YORISOI 法人リード獲得 ダッシュボード</title>
 <meta name="robots" content="noindex, nofollow">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
@@ -364,7 +364,7 @@ body{padding:16px}
 </style>
 <div class="y-app">
  <nav class="y-nav" id="nav" aria-label="ページ">
-  <div class="y-brand"><div class="y-logo">Y</div><div><b>YORISOI 広報マーケ</b><small>成果・施策・発信の管理</small></div></div>
+  <div class="y-brand"><div class="y-logo">Y</div><div><b>YORISOI 法人リード獲得</b><small>リード・商談・広報の管理</small></div></div>
   <a class="y-exec" href="report.html">📊 広報マーケ 定例レポート</a>
   <button data-tab="home" aria-current="page">🏠 ホーム（施策マップ）</button>
   <button data-tab="actions"><span>✅ ネクストアクション</span><span class="y-badge" data-draw="nb-na"></span></button>
@@ -379,10 +379,10 @@ body{padding:16px}
   <div class="y-navlabel">② 商談</div>
   <button data-tab="deals"><span>🤝 商談一覧</span><span class="y-badge" data-draw="nb-deals"></span></button>
   <button data-tab="follow"><span>⏰ 要フォロー</span><span class="y-badge" data-draw="nb-follow"></span></button>
-  <div class="y-navlabel">③ ブランディング・採用広報</div>
+  <div class="y-navlabel">③ ブランディング</div>
   <button data-tab="seo">🔍 検索・HPブログ</button>
-  <button data-tab="wantedly"><span>💼 Wantedly・候補者</span><span class="y-badge" data-draw="nb-wantedly"></span></button>
-  <div class="y-navlabel">④ 転職.com</div>
+  <div class="y-navlabel">ほかのダッシュボード</div>
+  <a class="y-sw y-sw-h" href="saiyo.html">👥 採用（CA）ダッシュボードへ ↗</a>
   <a class="y-sw" href="tenshoku.html">📱 転職.com ダッシュボードへ ↗</a>
   <div class="y-navlabel">HP・LP管理</div>
   <button data-tab="hp">🖥️ HPダッシュボード</button>
@@ -409,7 +409,7 @@ body{padding:16px}
 
   <div data-summary></div>
   <div class="y-card" id="home-progress" data-draw="r-progress" style="margin-bottom:var(--cds-gap-md)"></div>
-  <div data-hire style="margin:0 0 var(--cds-gap-md,16px)"></div>
+  
   <div data-aio style="margin:0 0 var(--cds-gap-md,16px)"></div>
   <h2 class="y-h2" id="goal">ゴールと現在地<small>選んだ期間の数字（目標：月 着座40・成約8／週 着座10・成約2）</small></h2>
   <div class="y-grid y-goal">
@@ -770,32 +770,7 @@ body{padding:16px}
  </section>
 
  <!-- Wantedly -->
- <section id="wantedly" data-page hidden>
-  <h1 class="y-h1">Wantedly・候補者</h1>
-  <p class="y-lede">Wantedly管理画面（株式会社YORISOI）の直近30日。応募 <b data-draw="w-applies">—</b> 件・スカウト <b data-draw="w-scouts">—</b> 件。候補者は未対応 <b data-draw="w-unhandled">—</b> 人・対応中 <b data-draw="w-progress">—</b> 人です。</p>
-  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（Wantedly）</h3><ul class="y-nalist" data-draw="na-6" data-ch="Wantedly"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
-  <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
-   <div class="y-card"><h3>募集のPV（直近30日）</h3><span class="y-big" data-draw="w-pv">—</span></div>
-   <div class="y-card"><h3>会社ランキング</h3><span class="y-big" data-draw="w-rank">—</span><span class="y-unit">位</span>
-    <div class="y-sub">全 <span data-draw="w-rank-total">—</span> 社中</div></div>
-   <div class="y-card"><h3>公開中のストーリー</h3><span class="y-big" data-draw="w-st-count">—</span><span class="y-unit">本</span>
-    <div class="y-sub">PV合計 <span data-draw="w-st-pv">—</span></div></div>
-  </div>
-  <h2 class="y-h2">候補者</h2>
-  <div class="y-tools"><select class="dash-select" data-draw="cand-status" aria-label="状態"></select></div>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>応募日</th><th>候補者</th><th>年齢</th><th>現職種</th><th>応募した募集</th><th>状態</th><th>メモ</th></tr></thead>
-   <tbody data-draw="cand-body"></tbody></table></div>
-  <div class="y-note">公開ページのため、候補者名は番号に置き換えています。応募日は一覧の「n日前」から2026/11/14を基準に計算した日付です。対応はWantedlyの管理画面で行ってください。</div>
-  <h2 class="y-h2">募集</h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>職種</th><th>募集タイトル</th><th>状態</th><th>最終編集</th><th>PV</th><th>応援</th><th>応募</th></tr></thead>
-   <tbody data-draw="wproj-body"></tbody></table></div>
-  <h2 class="y-h2">ストーリー</h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>公開日</th><th>タイトル</th><th>著者</th><th>PV</th><th>いいね</th></tr></thead>
-   <tbody data-draw="wstory-body"></tbody></table></div>
- </section>
+ 
 
  <!-- 分析 -->
  <section id="analysis" data-page hidden>
@@ -851,7 +826,7 @@ body{padding:16px}
 <script src="tc.js?v=1126f"></script>
 <script src="pmf.js?v=1126f"></script>
 <script>dash.drawAll();</script>
-<script src="hiring.js?v=1129d"></script>
+
 <script src="aio.js?v=1130a"></script>
 <script src="summary.js?v=1129d"></script>
 <script src="overview_data.js?v=1129e"></script>
