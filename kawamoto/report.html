@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>YORISOI 広報マーケ 月次レポート</title>
+<meta name="robots" content="noindex, nofollow"><title>YORISOI 広報マーケ 定例レポート</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
 html,body{margin:0;background:#fff}body{padding:16px}
@@ -101,6 +101,11 @@ html,body{margin:0;background:#fff}body{padding:16px}
 @media (max-width:520px){.p-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="mobile.css?v=1129f">
+
+
+
+
+
 <style id="wk-css">
 .wk{margin:0 0 22px}.wk .y-h2 small{display:block;font-size:12px;color:#8b909a;font-weight:400;margin-top:2px}
 .wk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
@@ -119,24 +124,60 @@ html,body{margin:0;background:#fff}body{padding:16px}
 @media (max-width:760px){.wk-cols{grid-template-columns:1fr}.wk-v{font-size:22px}.wk .stk thead{display:none}.wk .stk,.wk .stk tbody,.wk .stk tr,.wk .stk td{display:block;width:auto}.wk .stk tr{border-top:1px solid #eef0f3;padding:6px 0}.wk .stk td{border:0;padding:2px 4px;white-space:normal;text-align:left!important;min-width:0!important}.wk .cmp th,.wk .cmp td{white-space:normal;padding:6px 4px;font-size:12px}.wk .stk td::before{content:attr(data-l)'：';color:#8b909a;font-size:11px;margin-right:4px}}
 </style>
 <style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
+<style id="ysec-css">
+.yswitch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.yswitch a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #d8dde6;background:#fff;color:#334155;font-weight:700;font-size:13.5px;text-decoration:none}
+.yswitch a.on{background:var(--ys,#1e3a8a);border-color:var(--ys,#1e3a8a);color:#fff}
+.yswitch a:not(.on):hover{border-color:var(--ys,#1e3a8a);color:var(--ys,#1e3a8a)}
+.ytoc{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:0 0 16px;background:rgba(246,247,249,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid #e5e7eb;scrollbar-width:none}
+.ytoc::-webkit-scrollbar{display:none}
+.ytoc a{flex:0 0 auto;font-size:12.5px;font-weight:600;color:#334155;text-decoration:none;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;white-space:nowrap}
+.ytoc a b{color:var(--ys,#1e3a8a);margin-right:5px;font-weight:800}
+.ytoc a:hover,.ytoc a.on{border-color:var(--ys,#1e3a8a);color:var(--ys,#1e3a8a)}
+.ysec{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px 20px 20px;margin:0 0 22px;scroll-margin-top:62px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ysec-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin:0 0 16px;border-bottom:2px solid #eef2f7}
+.ysec-n{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--ys,#1e3a8a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ysec-h b{display:block;font-size:19px;line-height:1.35;color:#0f172a}
+.ysec-h small{display:block;margin-top:2px;color:#64748b;font-size:12px;font-weight:400}
+.ysec-b>:first-child{margin-top:0!important}
+.ysec .y-h2{font-size:15.5px;margin-top:18px}
+.ysec section.wk{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.ysec section.wk>.y-h2:first-child{display:none}
+.ysec .y-r-months{margin-top:0}
+.ysec .y-hire-head b,.ysec .y-aio-head b{display:none}.ysec .y-hire-head,.ysec .y-aio-head{justify-content:flex-end}
+.ysec-k{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:var(--ys,#1e3a8a);font-size:11px;font-weight:700;vertical-align:middle}
+.yplan-bar{height:10px;border-radius:999px;background:#eef2f7;overflow:hidden;margin:6px 0 4px}
+.yplan-bar i{display:block;height:100%;background:var(--ys,#0f766e)}
+.yplan-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.yplan-c{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.yplan-c h4{margin:0 0 6px;font-size:13px;color:#0f172a}
+.yplan-c ul{list-style:none;margin:0;padding:0}
+.yplan-c li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #eef2f7;font-size:12.5px}
+.yplan-c li:first-child{border-top:0}
+.yplan-c li span{color:#64748b;white-space:nowrap}
+.yplan-c li.done{color:#15803d;font-weight:700}
+.yplan-c li.done span{color:#15803d}
+@media (max-width:760px){.ysec{padding:14px 12px 16px;border-radius:14px}.ysec-h b{font-size:17px}.yplan-g{grid-template-columns:1fr 1fr}}
+</style>
 </head><body>
 
 <div class="y-wrap">
  <div class="y-r-hero" id="hero">
   <div class="y-r-kicker">YORISOI 広報・マーケ｜週次MTG用</div>
-  <h1 class="y-h1">定例レポート</h1>
-  <p>広報・マーケの月次の数字と、これまでの全体総括、問い合わせ・PMF、転職.comの数字をまとめています。下のタブで切り替えます。</p>
+  <h1 class="y-h1">広報マーケ 定例レポート</h1>
+  <p>法人リード（送客くん・採用くん・FC）と広報・ブランディングの数字です。転職.com（求職者集客）は別のレポートにまとめています。</p>
+  <div class="yswitch" role="navigation" aria-label="レポートの切り替え"><a href="report.html" class="on" aria-current="page">🏢 広報マーケ（法人リード・広報）</a><a href="report_tenshoku.html">📱 転職.com（求職者集客）</a></div>
  </div>
  <div class="y-asof" id="asof">2026年12月3日 10:37時点の集計です（広報マーケのダッシュボードと同じデータ。有効な問い合わせの分類は11/30 10時まで）。毎週の定例前に最新化します。</div>
  <div class="y-tabs" role="tablist" aria-label="表示する内容">
   <button type="button" role="tab" id="tab-report" aria-controls="panel-report" aria-selected="true">月次レポート</button>
   <button type="button" role="tab" id="tab-ov" aria-controls="panel-ov" aria-selected="false">全体総括</button>
   <button type="button" role="tab" id="tab-pmf" aria-controls="panel-pmf" aria-selected="false">問い合わせ・PMF</button>
-  <button type="button" role="tab" id="tab-tc" aria-controls="panel-tc" aria-selected="false">転職.com</button>
  </div>
  <div class="y-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report">
-
- <section class="wk" id="weekly">
+<nav class="ytoc" aria-label="このページの目次"><a href="#s-week"><b>01</b>今週の定例</a><a href="#s-month"><b>02</b>今月のサマリー</a><a href="#s-hire"><b>03</b>採用</a><a href="#s-aio"><b>04</b>SEO・AIO</a><a href="#s-channels"><b>05</b>チャネル別の数字</a><a href="#s-trend"><b>06</b>月別の推移</a><a href="#s-activity"><b>07</b>広報・SNSの動き</a><a href="#s-hp"><b>08</b>HPでよく見られたページ</a></nav>
+<section class="ysec" id="s-week"><div class="ysec-h"><span class="ysec-n">01</span><div><b>今週の定例</b><small>11/26〜12/2｜12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></div></div><div class="ysec-b">
+<section class="wk" id="weekly">
  <h2 class="y-h2">今週の定例（11/26〜12/2）<small>12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></h2>
  <div class="wk-g"><div class="wk-t"><div class="wk-k">商談</div><div class="wk-v">7<small>件</small></div><span class="wk-d up">▲2（前週 5）</span><div class="wk-n">うちHP経由 5件</div></div><div class="wk-t"><div class="wk-k">着座</div><div class="wk-v">6<small>件</small></div><span class="wk-d up">▲2（前週 4）</span><div class="wk-n">当日リスケ1件を除く</div></div><div class="wk-t"><div class="wk-k">送客くん・採用くんの成約</div><div class="wk-v">0<small>件</small></div><span class="wk-d">前週と同じ</span><div class="wk-n"></div></div><div class="wk-t"><div class="wk-k">有効な問い合わせ</div><div class="wk-v">9<small>件</small></div><span class="wk-d dn">▼2（前週 11）</span><div class="wk-n">フォーム送信 34件のうち</div></div><div class="wk-t"><div class="wk-k">HPの流入</div><div class="wk-v">314<small></small></div><span class="wk-d up">▲28（前週 286）</span><div class="wk-n">セッション</div></div><div class="wk-t"><div class="wk-k">X経由（河本）</div><div class="wk-v">19<small></small></div><span class="wk-d up">▲15（前週 4）</span><div class="wk-n">11/26だけで13</div></div></div>
  <div class="wk-alert"><b>一番の論点：</b>発注につながりそうな問い合わせのうち、KPIシートの商談一覧にない会社が <b>11社</b>（今週7社・前週4社）。12月の商談は実施3件＋予定2件＝5件／目標40件。</div>
@@ -148,28 +189,36 @@ html,body{margin:0;background:#fff}body{padding:16px}
  <div class="y-card" style="margin-top:12px"><h3 class="y-h3">次の一手（目標に効く順）</h3><ol><li>商談一覧にない有効な問い合わせ11社の対応状況を確認し、追いかける（Asset Businessを最優先）</li><li>有効な問い合わせは届いた日にKPIシートへ「対応中」で記入し、返信・日程調整の漏れを止める</li><li>Xの11/26の流入（13セッション）の元になった投稿をGrokで確認し、伸びた型を続ける</li><li>PR TIMES経由の減少分は、問い合わせにつながりやすい送客くん・採用くんのサービス発表で補う</li></ol></div>
  <div class="wk-foot">商談・着座はKPIシートの商談一覧で、商談日がその週のもの（キャンセル・リスケは着座に含めない）。有効な問い合わせは、HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・FCを利用したい問い合わせを数えたもの（営業・売り込み・取材・求職者は除く）。「商談一覧にない」はKPIシートに行がないという意味で、対応中で未記入の可能性もあります。流入はGA4。</div>
 </section>
- <section class="wk tk" id="tenshoku">
- <h2 class="y-h2">転職.com（求職者集客）<small>動画配信数・LINE登録者数・面談設定数｜12/3 12時時点・今週＝11/26〜12/2</small></h2>
- <div class="wk-g"><div class="wk-t"><div class="wk-k">動画配信数（今週）</div><div class="wk-v">0</div><span class="wk-d">▼1（前週 1）</span><div class="wk-n">YouTube・TikTok・Instagram</div></div><div class="wk-t"><div class="wk-k">LINE友だち数</div><div class="wk-v">592</div><div class="wk-n">11/18時点（いちばん新しい記録）</div></div><div class="wk-t"><div class="wk-k">LINE新規登録（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">Lステップ／公式LINE</div></div><div class="wk-t"><div class="wk-k">面談設定数（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">堀越さんのTimeRex</div></div></div>
- <div class="wk-cols">
-  <div class="y-card"><h3 class="y-h3">週別（木〜水）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>週</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="週">10/29〜11/4</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/5〜11/11</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/12〜11/18</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/19〜11/25</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/26〜12/2</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">12/3〜12/9（途中）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
-  <div class="y-card"><h3 class="y-h3">月別</h3><div class="wk-sc"><table class="stk"><thead><tr><th>月</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="月">2026年9月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年10月</td><td class="n" data-l="動画配信数">15</td><td class="n" data-l="YouTube">15</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年11月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">2</td><td class="n" data-l="Instagram">2</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年12月（1〜3日）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
- </div>
- <div class="wk-foot">動画配信数は同じ動画を3媒体に出しても1本と数えます（YouTubeショート・TikTok・Instagramリールの公開データ）。10月のInstagramは取得できた範囲が一部のため空欄。LINE友だち数は11/18時点（9/1〜11/18の追加33人）。LINE新規登録と面談設定数は、KPIシートの「④転職.com_週次KPI」タブに毎週水曜に入力すると反映されます（いまは未入力）。 入力シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7104" target="_blank" rel="noopener">④転職.com_週次KPI</a></div>
-</section>
+</div></section>
+<section class="ysec" id="s-month"><div class="ysec-h"><span class="ysec-n">02</span><div><b>今月のサマリー</b><small>月を切り替えると、下の数字もその月に変わります</small></div></div><div class="ysec-b">
 <div class="y-r-months" id="months" role="group" aria-label="月" data-draw="r-months" data-source="pstats"></div>
  <h2 class="y-h2" id="summary" data-draw="r-title">—</h2>
  <p class="y-lede" data-draw="r-lede">—</p>
  <div data-summary></div>
   <div class="y-card" id="progress" data-draw="r-progress" data-source="pstats"></div>
-  <div data-hire style="margin:16px 0 var(--cds-gap-md,16px)"></div>
-  <div data-aio style="margin:16px 0"></div>
- <h2 class="y-h2" id="channels">チャネル別の数字<small>▲▼は前月比（今月は先月の同じ日までと比較）</small></h2>
+  
+</div></section>
+<section class="ysec" id="s-hire"><div class="ysec-h"><span class="ysec-n">03</span><div><b>採用：CA（キャリアアドバイザー）</b><small>目標 4名（2026年12月末まで）</small></div></div><div class="ysec-b">
+<div data-hire style="margin:16px 0 var(--cds-gap-md,16px)"></div>
+  
+</div></section>
+<section class="ysec" id="s-aio"><div class="ysec-h"><span class="ysec-n">04</span><div><b>SEO・AIO：検索とAI経由の数字</b><small>詳細は各項目を開いて確認</small></div></div><div class="ysec-b">
+<div data-aio style="margin:16px 0"></div>
+ 
+</div></section>
+<section class="ysec" id="s-channels"><div class="ysec-h"><span class="ysec-n">05</span><div><b>チャネル別の数字</b><small>▲▼は前月比（今月は先月の同じ日までと比較）</small></div></div><div class="ysec-b">
+
  <div class="y-pks" data-draw="r-cards" data-source="pstats"></div>
- <h2 class="y-h2" id="trend">月別の推移<small>行をクリックするとその月に切り替わります</small></h2>
+ 
+</div></section>
+<section class="ysec" id="s-trend"><div class="ysec-h"><span class="ysec-n">06</span><div><b>月別の推移</b><small>行をクリックするとその月に切り替わります</small></div></div><div class="ysec-b">
+
  <div data-draw="r-trend" data-source="pstats"></div>
  
- <h2 class="y-h2" id="activity">広報・SNSの動き（11/1〜11/23）<small>投稿数はPostiz、HPへの流入はGA4（プロフィール欄のUTM）</small></h2>
+ 
+</div></section>
+<section class="ysec" id="s-activity"><div class="ysec-h"><span class="ysec-n">07</span><div><b>広報・SNSの動き（11/1〜11/23）</b><small>投稿数はPostiz、HPへの流入はGA4（プロフィール欄のUTM）</small></div></div><div class="ysec-b">
+
  <div class="y-tablewrap"><table class="y-table">
   <tr><th>媒体・アカウント</th><th>公開した投稿</th><th>HPへの流入</th><th>HPでの送信</th><th>メモ</th></tr>
   <tr><td><b>X｜竹原 甲斐斗</b></td><td class="n">28件</td><td class="n">5</td><td class="n">0</td><td class="wrap">1日2本ペース。採用くんのLINE誘導投稿を含む。フォロバ作戦を次の施策として予定</td></tr>
@@ -181,7 +230,10 @@ html,body{margin:0;background:#fff}body{padding:16px}
   <tr><td><b>PR TIMES</b></td><td class="n">16本</td><td class="n">114</td><td class="n">17</td><td class="wrap">配信本数は11/14時点。PR TIMES経由の送信17件は、直接流入・Google検索に次いで3番目に多い</td></tr>
  </table></div>
  <p class="y-note" style="margin-top:8px">Xのインプレッション（表示回数）は、Postizの分析では取得できなかったため、この版には入れていません。X記事の公開済み本数とインプレッションは、Xのアナリティクス画面から次回の更新で追加します。</p>
- <h2 class="y-h2" id="hp">HPでよく見られたページ（11/1〜11/23）<small>GA4・表示回数</small></h2>
+ 
+</div></section>
+<section class="ysec" id="s-hp"><div class="ysec-h"><span class="ysec-n">08</span><div><b>HPでよく見られたページ（11/1〜11/23）</b><small>GA4・表示回数</small></div></div><div class="ysec-b">
+
  <div class="y-tablewrap"><table class="y-table">
   <tr><th>ページ</th><th>表示回数</th><th>メモ</th></tr>
   <tr><td>トップ（/・/index.html）</td><td class="n">725</td><td class="wrap"></td></tr>
@@ -195,51 +247,20 @@ html,body{margin:0;background:#fff}body{padding:16px}
   <tr><td>コラム（一覧＋記事）</td><td class="n">約110</td><td class="wrap">一覧40、記事は1本あたり1〜10</td></tr>
  </table></div>
 
- <div class="y-note" id="notes">目標：着座 月40件、送客くん・採用くんの成約 月8件（金額は問わない）。11月の契約金額はKPIシートの契約法人一覧の金額（成約1件ごとの契約金額で、月額とは限りません。成果報酬型の美喜株式会社は合計に含めていません）。着座の価値は、BtoBリードの着座1件を3.5〜5万円とみなして着座数に掛けた目安です（実際の売上ではありません）。着座→成約率は、その月の成約数÷その月の着座数です（着座した商談がその月に成約したとは限りません）。商談・成約は11月分を広報マーケKPIシート（Notion商談DBは11/11以降が未反映）、10月以前をNotion商談DB（法人）で数え、着座・商談設定は商談日の月、成約は成約日の月で数えます。有効な問い合わせは、HPフォームの通知メール（Gmail、10/22から受信）を1件ずつ読み、送客くん・新卒の送客・採用くん・FCを利用したい問い合わせを数えたものです（営業・売り込み、取材、求職者、重複送信は除く）。11月の有効な問い合わせとフォーム送信は11/24 14時までの数です。HP・SNS・PR TIMESの流入はGA4（9/15から計測）、検索はサーチコンソール（11/29まで反映、前月比は10/1〜30と比較）です。SNSの公開投稿数はPostiz（11/1〜11/29）、PR TIMESの配信本数と公式LINEの友だち増加は各管理画面から11/14に取得した値のままです。11月の商談設定は11/30 14時以降の予定を含み、着座は11/29までに実施したもの（キャンセル・リスケ除く）です。</div>
+ 
+</div></section>
+<div class="y-note" id="notes">目標：着座 月40件、送客くん・採用くんの成約 月8件（金額は問わない）。11月の契約金額はKPIシートの契約法人一覧の金額（成約1件ごとの契約金額で、月額とは限りません。成果報酬型の美喜株式会社は合計に含めていません）。着座の価値は、BtoBリードの着座1件を3.5〜5万円とみなして着座数に掛けた目安です（実際の売上ではありません）。着座→成約率は、その月の成約数÷その月の着座数です（着座した商談がその月に成約したとは限りません）。商談・成約は11月分を広報マーケKPIシート（Notion商談DBは11/11以降が未反映）、10月以前をNotion商談DB（法人）で数え、着座・商談設定は商談日の月、成約は成約日の月で数えます。有効な問い合わせは、HPフォームの通知メール（Gmail、10/22から受信）を1件ずつ読み、送客くん・新卒の送客・採用くん・FCを利用したい問い合わせを数えたものです（営業・売り込み、取材、求職者、重複送信は除く）。11月の有効な問い合わせとフォーム送信は11/24 14時までの数です。HP・SNS・PR TIMESの流入はGA4（9/15から計測）、検索はサーチコンソール（11/29まで反映、前月比は10/1〜30と比較）です。SNSの公開投稿数はPostiz（11/1〜11/29）、PR TIMESの配信本数と公式LINEの友だち増加は各管理画面から11/14に取得した値のままです。11月の商談設定は11/30 14時以降の予定を含み、着座は11/29までに実施したもの（キャンセル・リスケ除く）です。</div>
  </div>
 
  <div class="y-panel" id="panel-ov" role="tabpanel" aria-labelledby="tab-ov" hidden><div data-overview></div></div>
 
- <div class="y-panel" id="panel-tc" role="tabpanel" aria-labelledby="tab-tc" hidden>
-  <h2 class="y-h2" style="margin-top:4px">転職.comのSNS<small>11/18時点・各SNSの公開ページから取得</small></h2>
-  <p class="y-lede">求職者集客（送客くん・採用くんの面談の土台）のSNSです。フォロワーは5媒体合計で約14.8万人。いま最も見られているのはInstagramで、YouTubeとTikTokは2024年の伸びた時期から大きく落ちています。週ごとの伸びは11/18を起点に毎週記録し、11/25から前週比を出します。</p>
-  <div class="y-pks">
-   <div class="y-pk t-purple"><div class="y-pk-l">フォロワー合計（5媒体）</div><div class="y-pk-v"><b>148,150</b><span>人</span></div><div class="y-sub">YouTube・TikTokで95%</div></div>
-   <div class="y-pk t-orange"><div class="y-pk-l">10月の動画1本あたり再生（中央値）</div><div class="y-pk-v"><b>9,627</b><span>回</span></div><div class="y-sub">Instagram。YouTubeは約2,900回</div></div>
-   <div class="y-pk t-blue"><div class="y-pk-l">直近7日の投稿</div><div class="y-pk-v"><b>各1</b><span>本</span></div><div class="y-sub">YouTubeは10/14〜11/17に投稿なし</div></div>
-   <div class="y-pk t-green"><div class="y-pk-l">Instagram→HPの流入（11月）</div><div class="y-pk-v"><b>37</b><span>セッション</span></div><div class="y-sub">GA4・utm_source=ig</div></div>
-   <div class="y-pk t-green"><div class="y-pk-l">LINE友だち追加（9/1〜11/18）</div><div class="y-pk-v"><b>33</b><span>人</span></div><div class="y-sub">9月11・10月16・11月6（18日まで）</div></div>
-  </div>
-  <h2 class="y-h2">媒体別の規模</h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <tr><th>媒体</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>直近の状況</th></tr>
-   <tr><td><b>YouTube</b>（@tenshokuzukan）</td><td class="n">97,500</td><td class="n">692本</td><td class="n">再生 約9,344万回</td><td class="wrap">1本あたりの再生中央値は2024年（約2.9万回）の約1/8（3,586回）</td></tr>
-   <tr><td><b>TikTok</b></td><td class="n">43,500</td><td class="n">352本</td><td class="n">いいね 約110万</td><td class="wrap">2025年以降は1本あたり再生が一桁〜二桁。配信が絞られている可能性（推測・要確認）</td></tr>
-   <tr><td><b>Instagram</b></td><td class="n">6,466</td><td class="n">99件</td><td class="n">リール再生 約1,522万回</td><td class="wrap">10月の14本で中央値9,627回と最も伸びている。火・水20時の配信を継続</td></tr>
-   <tr><td><b>Threads</b></td><td class="n">678</td><td class="n">55件</td><td class="n">いいね 約55</td><td class="wrap">2026/8開始。反応はまだ少ない</td></tr>
-   <tr><td><b>X</b>（@tenshokudotcom）</td><td class="n">6</td><td class="n">48件</td><td class="n">表示 2,559回</td><td class="wrap">2026/9開始。反応はまだ少ない</td></tr>
-  </table></div>
-  <h2 class="y-h2">転職.com LINE（@447euwke）の友だち追加<small>LINE公式アカウントの分析画面より・11/18まで</small></h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <tr><th>月</th><th>友だち追加</th><th>ブロック</th><th>月末のターゲットリーチ</th><th>主な追加経路</th></tr>
-   <tr><td>9月</td><td class="n">11人</td><td class="n">3人</td><td class="n">576人</td><td class="wrap">URL・QRコード 11人</td></tr>
-   <tr><td>10月</td><td class="n">16人</td><td class="n">4人</td><td class="n">588人</td><td class="wrap">URL・QRコード 16人</td></tr>
-   <tr><td>11月（1〜18日）</td><td class="n">6人</td><td class="n">2人</td><td class="n">592人</td><td class="wrap">URL・QRコード 5人・その他 1人</td></tr>
-   <tr><td><b>合計</b></td><td class="n"><b>33人</b></td><td class="n">9人</td><td class="n">+24人（9/1比）</td><td class="wrap">流入経路のパラメーターが未設定のため、SNS別の内訳は出せない</td></tr>
-  </table></div>
-  <p class="y-note" style="margin-top:8px">旧アカウント「転職.com｜旧：転職図鑑」（@318rnqap、1,612人）は9/1〜11/18の追加1人・ブロック17人で、新規の流入はほぼ止まっています。</p>
-  <h2 class="y-h2">次の打ち手</h2>
-  <div class="y-card"><ol style="margin:0;padding-left:20px;line-height:1.9">
-   <li>Instagramを主力にし、火・水20時のショート動画配信を続ける</li>
-   <li>YouTubeショートは2024年に伸びた型（企業名×驚き×数字1つ）を再現し、投稿頻度を戻す</li>
-   <li>TikTokはアカウントの状態を管理画面で確認する</li>
-   <li>媒体ごとにLINEの流入経路URLを分け、SNS別のLINE登録数を比べられるようにする</li>
-  </ol></div>
-  <div class="y-note">元データ：各SNSの公開ページ（11/18取得、Googleスプレッドシート「数値DB」のtc_weeklyタブに記録）、Notion分析レポート「転職.com SNS数値分析」。LINEは転職.com（@447euwke）の分析画面から11/19に取得。LINE登録数は媒体別の計測がまだできていません。</div>
- </div>
+ 
 
  <div class="y-panel" id="panel-pmf" role="tabpanel" aria-labelledby="tab-pmf" hidden>
-  <h2 class="y-h2" style="margin-top:4px">問い合わせの状況<small>11/24 14時時点</small></h2>
+<nav class="ytoc" aria-label="このページの目次"><a href="#s-pmf1"><b>01</b>問い合わせの状況</a><a href="#s-pmf2"><b>02</b>月別の問い合わせ</a><a href="#s-pmf3"><b>03</b>大手・上場系からの連絡</a><a href="#s-pmf4"><b>04</b>前回</a><a href="#s-pmf5"><b>05</b>YORISOIはいまPMFのどこにいるか</a><a href="#s-pmf6"><b>06</b>サービス別の段階</a><a href="#s-pmf7"><b>07</b>次にやること</a></nav>
+
+  <section class="ysec" id="s-pmf1"><div class="ysec-h"><span class="ysec-n">01</span><div><b>問い合わせの状況</b><small>11/24 14時時点</small></div></div><div class="ysec-b">
+
   <p class="y-lede">HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・新卒の送客・FCを使いたい問い合わせだけを「有効」として数えています（営業・売り込み、取材、求職者、重複は除く）。11月は1〜30日でフォーム送信170件のうち有効45件、そのうち大手・上場系からの連絡が6件です。</p>
   <div class="y-pks">
    <div class="y-pk t-blue"><div class="y-pk-l">お問い合わせ（フォーム送信）</div><div class="y-pk-v"><b>170</b><span>件</span></div><div class="y-sub">11/1〜11/24・HPフォーム</div></div>
@@ -247,32 +268,52 @@ html,body{margin:0;background:#fff}body{padding:16px}
    <div class="y-pk t-navy"><div class="y-pk-l">うち送客くん</div><div class="y-pk-v"><b>33</b><span>件</span></div><div class="y-sub">新卒の送客8・採用くん2・FC2</div></div>
    <div class="y-pk t-purple"><div class="y-pk-l">大手・上場系からの連絡</div><div class="y-pk-v"><b>6</b><span>社</span></div><div class="y-sub">すべて送客くんの問い合わせ</div></div>
   </div>
-  <h2 class="y-h2">月別の問い合わせ</h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf2"><div class="ysec-h"><span class="ysec-n">02</span><div><b>月別の問い合わせ</b></div></div><div class="ysec-b">
+
   <div class="y-tablewrap"><table class="y-table">
    <tr><th>月</th><th>フォーム送信</th><th>有効</th><th>送客くん</th><th>新卒の送客</th><th>採用くん</th><th>FC</th><th>大手・上場系</th><th>集計の範囲</th></tr>
    <tr><td><b>9月（15日〜）</b></td><td class='n'>57件</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='wrap'>GA4は9/15から計測。Gmail連携前のため有効は未集計（フォーム送信：GA4）</td></tr><tr><td><b>10月</b></td><td class='n'>174件</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='n'>—</td><td class='wrap'>Gmailの通知は10/23から。有効は未集計（フォーム送信：GA4）</td></tr><tr><td><b>11月（1〜30日）</b></td><td class='n'>170件</td><td class='n'>45件</td><td class='n'>33件</td><td class='n'>8件</td><td class='n'>2件</td><td class='n'>2件</td><td class='n'>6件</td><td class='wrap'>HPフォーム通知メールを1件ずつ分類（11/30 10時まで）（フォーム送信：Gmail）</td></tr>
   </table></div>
-  <h2 class="y-h2">大手・上場系からの連絡<small>上場企業・そのグループ会社・大手の非上場企業</small></h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf3"><div class="ysec-h"><span class="ysec-n">03</span><div><b>大手・上場系からの連絡</b><small>上場企業・そのグループ会社・大手の非上場企業</small></div></div><div class="ysec-b">
+
   <div class="y-tablewrap"><table class="y-table">
    <tr><th>受信日</th><th>会社</th><th>サービス</th><th>区分の根拠</th><th>状況</th></tr><tr><td>11/11</td><td><b>株式会社ワンキャリア</b></td><td>送客くん</td><td class='wrap'>東証グロース上場</td><td>要対応</td></tr><tr><td>11/13</td><td><b>株式会社マイナビ</b></td><td>送客くん</td><td class='wrap'>大手人材・メディア（非上場）</td><td>要対応</td></tr><tr><td>11/17</td><td><b>Eightキャリア株式会社</b></td><td>送客くん</td><td class='wrap'>Sansan（東証プライム）のグループ会社</td><td>12/2に商談予定</td></tr><tr><td>11/19</td><td><b>株式会社ROXX</b></td><td>送客くん</td><td class='wrap'>東証グロース上場（ベンチマーク先）</td><td>11/25に商談済み</td></tr><tr><td>11/19</td><td><b>株式会社明光キャリアパートナーズ</b></td><td>送客くん</td><td class='wrap'>明光ネットワークジャパン（上場）の子会社</td><td>要対応・電話希望</td></tr><tr><td>11/19</td><td><b>株式会社ナハト</b></td><td>送客くん</td><td class='wrap'>非上場の大手広告会社</td><td>要対応</td></tr>
   </table></div>
-  <h2 class="y-h2">前回（11/19）以降の新着（有効）<small>11/20〜11/24</small></h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf4"><div class="ysec-h"><span class="ysec-n">04</span><div><b>前回（11/19）以降の新着（有効）</b><small>11/20〜11/24</small></div></div><div class="ysec-b">
+
   <div class="y-tablewrap"><table class="y-table">
    <tr><th>受信</th><th>会社</th><th>サービス</th><th>内容</th></tr><tr><td>11/20 09:33</td><td><b>株式会社キャリアプランニング</b></td><td>送客くん</td><td class='wrap'>岡山・広島・愛媛が対象。11/30に商談予定</td></tr><tr><td>11/20 11:55</td><td><b>株式会社アーデントスタッフ</b></td><td>送客くん</td><td class='wrap'>正社員領域の人材紹介。11/24に商談予定</td></tr><tr><td>11/20 12:27</td><td><b>ママル株式会社</b></td><td>送客くん</td><td class='wrap'>岡山県北の地方特化型人材紹介。事業責任者から</td></tr><tr><td>11/20 16:26</td><td><b>シンクトワイス株式会社</b></td><td>新卒の送客</td><td class='wrap'>新卒向け就職支援サービス</td></tr><tr><td>11/23 17:09</td><td><b>NexusLink株式会社</b></td><td>新卒の送客</td><td class='wrap'>27・28卒の就活生支援「リクルバ」</td></tr>
   </table></div>
 
-  <h2 class="y-h2">YORISOIはいまPMFのどこにいるか<small>フィットジャーニー（6段階）で判定</small></h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf5"><div class="ysec-h"><span class="ysec-n">05</span><div><b>YORISOIはいまPMFのどこにいるか</b><small>フィットジャーニー（6段階）で判定</small></div></div><div class="ysec-b">
+
   <div class="p-verdict"><b>いまは「PMF（検証中）」。次のゴールは PMF の達成と GTM（売れる仕組みづくり）です。</b>
    <p>送客くん・採用くんはお金を払う顧客が複数いて、サービスとして提供もできている（PSF・SPFは通過）。大手からも自発的な問い合わせが来はじめています。一方で、PMFの判定に必要な「顧客の定着（継続率）」「満足度（NPS・ショーン・エリステスト）」をまだ測っていないため、PMF達成とは言い切れません。これはClaudeの判断で、数字は商談DB（11/11時点の登録分）・KPIシート（11月の成約7社）・HPフォームの実データです。</p></div>
   <div class="p-ladder"><div class='p-step done'><b>CPF</b><small>Customer Problem Fit</small><p>顧客に切実な課題があるか</p><div class='p-m'>指標：課題があり、解決する価値があること</div></div><div class='p-step done'><b>PSF</b><small>Problem Solution Fit</small><p>解決策にお金を払ってもらえるか</p><div class='p-m'>指標：熱心な顧客が数社いること</div></div><div class='p-step done'><b>SPF</b><small>Solution Product Fit</small><p>解決策をサービスとして提供できるか</p><div class='p-m'>指標：契約・継続提供ができること</div></div><div class='p-step now'><b>PMF</b><small>Product Market Fit</small><p>市場に受け入れられ、顧客が定着するか</p><div class='p-m'>指標：NPS・ショーン・エリステスト・継続率</div></div><div class='p-step goal'><b>GTM</b><small>Go-to-Market</small><p>売れる仕組みを再現・拡大できるか</p><div class='p-m'>指標：受注数の成長率・ユニットエコノミクス</div></div><div class='p-step '><b>Growth</b><small>Growth</small><p>計画どおりに事業を伸ばす</p><div class='p-m'>指標：顧客数・利益率</div></div></div>
   <div class="y-note">緑＝通過、紺＝いまここ、点線＝次のゴール（法人事業全体として）。各段階の指標は図「フィットジャーニーの6つのフェーズ」に沿っています。</div>
 
-  <h2 class="y-h2">サービス別の段階</h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf6"><div class="ysec-h"><span class="ysec-n">06</span><div><b>サービス別の段階</b></div></div><div class="ysec-b">
+
   <div class="p-svc"><div class='p-card'><h3>送客くん<span class='t-pill now'>PMF（検証中）</span></h3><div class='p-dots' aria-label='6段階のうち4段階目'><i class='on'></i><i class='on'></i><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>11月の有効な問い合わせ37件のうち25件。大手・上場系6社からも自分から問い合わせが来ている。11月は送客くんの成約が3社（KPIシート）</dd><dt>足りない</dt><dd>継続・リピートの記録がない。NPS・満足度を測っていない。面談（求職者）の供給量の上限が分からない</dd><dt>次の一手</dt><dd>成約企業に継続意向・NPSを聞く／大手6社を最優先で商談化／転職.comからの面談供給量を測る</dd><dt>次の段階</dt><dd>PMFの達成 → GTM</dd></dl></div><div class='p-card'><h3>採用くん<span class='t-pill now'>PMF（検証の入口）</span></h3><div class='p-dots' aria-label='6段階のうち4段階目'><i class='on'></i><i class='on'></i><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>商談DBの成約12件で最多。11月も4社と成約（KPIシート）。HPからの有効な問い合わせは11月2件と少ない</dd><dt>足りない</dt><dd>契約後の成果（集客数・採用数）と継続率を記録していない。HPからの需要がまだ小さい</dd><dt>次の一手</dt><dd>成果データを事例にする／採用くんLPで問い合わせを増やす／更新・継続を商談DBに記録する</dd><dt>次の段階</dt><dd>PMFの検証</dd></dl></div><div class='p-card'><h3>YORISOI FC<span class='t-pill now'>PSF（検証中）</span></h3><div class='p-dots' aria-label='6段階のうち2段階目'><i class='on'></i><i class='half'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>11月の有効な問い合わせ2件（立ち上げ検討・加盟状況の確認）。商談DBにFCの成約はない</dd><dt>足りない</dt><dd>お金を払う熱心な顧客がまだいない</dd><dt>次の一手</dt><dd>問い合わせ2社と商談し、加盟の判断材料（課題・懸念）を集める。仕込みは継続</dd><dt>次の段階</dt><dd>PSFの達成</dd></dl></div><div class='p-card'><h3>転職.com（求職者集客）<span class='t-pill now'>CPF〜PSF</span></h3><div class='p-dots' aria-label='6段階のうち1段階目'><i class='half'></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i><i class=''></i></div><dl><dt>事実</dt><dd>LINE（@447euwke）の友だち追加は9/1〜11/18で33人。SNSのフォロワーは5媒体で約14.8万人</dd><dt>足りない</dt><dd>SNSごとのLINE登録数と、送客くんの面談にどれだけつながったかが測れていない</dd><dt>次の一手</dt><dd>SNS別のLINE流入経路URLを作る／LINE登録→面談の数を毎週記録する</dd><dt>次の段階</dt><dd>送客くんの面談供給源として検証</dd></dl></div></div>
 
-  <h2 class="y-h2">次にやること（PMF達成 → GTM へ）<small>広報マーケで進める順</small></h2>
+  
+</div></section>
+<section class="ysec" id="s-pmf7"><div class="ysec-h"><span class="ysec-n">07</span><div><b>次にやること（PMF達成 → GTM へ）</b><small>広報マーケで進める順</small></div></div><div class="ysec-b">
+
   <ul class="p-next"><li><span class='p-pri'>高</span><b>1. 成約企業にPMFアンケートを取る</b><p>なぜ：PMFの判定に使う指標（ショーン・エリステスト・NPS・継続意向）が今はゼロ。これがないと次に進めない</p><p>やり方：成約企業（送客くん・採用くん）に「使えなくなったらどう感じるか」「人に勧めるか」「次も使うか」の3問を送る。40%以上が「とても残念」ならPMFの目安</p></li><li><span class='p-pri'>高</span><b>2. 大手・上場系6社を最優先で商談化する</b><p>なぜ：大手から自発的な問い合わせが来ているのは、市場に受け入れられ始めているサイン。決まれば事例と信用になる</p><p>やり方：48時間以内に返信・日程調整。商談後は事例化の可否も確認する</p></li><li><span class='p-pri'>高</span><b>3. 商談DBに「継続・追加発注」と「成果」の列を足す</b><p>なぜ：PMFの指標のうちリテンション（定着）が測れていない</p><p>やり方：成約後30日・60日で、継続したか・追加発注があったか・成果（面談数・採用数）を記録する</p></li><li><span class='p-pri m'>中</span><b>4. 価値の言い方（バリュープロポジション）を1つに絞る</b><p>なぜ：有効な問い合わせの約7割が送客くん。何が刺さっているかを言語化するとHP・LP・SNSの訴求がそろう</p><p>やり方：成約企業と大手の問い合わせ文から「困りごと」を集め、LP・HPの見出しに反映する</p></li><li><span class='p-pri m'>中</span><b>5. GTMの準備：チャネル別の商談化率を出す</b><p>なぜ：PMFの次は「売れる仕組みの再現」。どのチャネルが商談・成約につながるかを数字で持つ</p><p>やり方：問い合わせ→商談→成約をHP・X・PR TIMES・LINE別に毎月出す</p></li></ul>
-  <div class="y-note">事実：HPフォーム通知メール（Gmail）、GA4（9月・10月のフォーム送信）、Notion商談DB（法人商談194件・着座152件・成約26件、11/11時点の登録分）、広報マーケKPIシート（11月の成約7社）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。</div>
+  
+</div></section>
+<div class="y-note">事実：HPフォーム通知メール（Gmail）、GA4（9月・10月のフォーム送信）、Notion商談DB（法人商談194件・着座152件・成約26件、11/11時点の登録分）、広報マーケKPIシート（11月の成約7社）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。</div>
  </div>
 
 </div>
@@ -478,10 +519,10 @@ dash.draw('r-trend', (el) => {
   const items = T.items, done = items.filter(i => i.done).length, chk = items.filter(i => i.checked).length;
 
   // タブ
-  const tabs = [['tab-report','panel-report'],['tab-ov','panel-ov'],['tab-pmf','panel-pmf'],['tab-tc','panel-tc']];
+  const tabs = [['tab-report','panel-report'],['tab-ov','panel-ov'],['tab-pmf','panel-pmf']];
   const show = (id) => tabs.forEach(([t,p]) => { const on = t === id; $(t).setAttribute('aria-selected', on); $(p).hidden = !on; });
   tabs.forEach(([t]) => $(t).addEventListener('click', () => { show(t); history.replaceState(null,'', t === 'tab-training' ? '#training' : t === 'tab-tc' ? '#tenshoku' : t === 'tab-pmf' ? '#pmf' : t === 'tab-ov' ? '#overview' : '#'); }));
-  if (location.hash === '#tenshoku') show('tab-tc'); if (location.hash === '#pmf') show('tab-pmf'); if (location.hash === '#overview') show('tab-ov');
+  if (location.hash === '#tenshoku') location.replace('report_tenshoku.html'); if (location.hash === '#pmf') show('tab-pmf'); if (location.hash === '#overview') show('tab-ov');
   if (!$('panel-training')) return;
 
   $('t-asof').textContent = `${asof.getMonth()+1}/${asof.getDate()}時点`;
@@ -537,4 +578,6 @@ dash.draw('r-trend', (el) => {
   });
 })();
 </script>
+<script>(function(){var t=document.querySelectorAll('.ytoc');t.forEach(function(n){n.addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;var el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;ev.preventDefault();var p=el.closest('[hidden]');if(p&&p.id&&document.querySelector('[aria-controls="'+p.id+'"]'))document.querySelector('[aria-controls="'+p.id+'"]').click();el.scrollIntoView({behavior:'smooth',block:'start'});});});
+if('IntersectionObserver'in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var id=x.target.id;document.querySelectorAll('.ytoc a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});}})},{rootMargin:'-70px 0px -70% 0px'});document.querySelectorAll('.ysec[id]').forEach(function(s){io.observe(s)});}})();</script>
 </body></html>

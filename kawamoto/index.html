@@ -147,6 +147,8 @@ body{padding:16px}
 .y-r-pc .y-pk-v b{font-size:40px;line-height:1.1}
 </style>
 <link rel="stylesheet" href="mobile.css?v=1129f">
+
+
 <style id="wk-css">
 .wk{margin:0 0 22px}.wk .y-h2 small{display:block;font-size:12px;color:#8b909a;font-weight:400;margin-top:2px}
 .wk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
@@ -163,10 +165,12 @@ body{padding:16px}
 .wk .y-h3{font-size:14px;font-weight:800;margin:0 0 6px}
 .wk-foot{font-size:11px;color:#8b909a;margin-top:8px}
 @media (max-width:760px){.wk-cols{grid-template-columns:1fr}.wk-v{font-size:22px}.wk .stk thead{display:none}.wk .stk,.wk .stk tbody,.wk .stk tr,.wk .stk td{display:block;width:auto}.wk .stk tr{border-top:1px solid #eef0f3;padding:6px 0}.wk .stk td{border:0;padding:2px 4px;white-space:normal;text-align:left!important;min-width:0!important}.wk .cmp th,.wk .cmp td{white-space:normal;padding:6px 4px;font-size:12px}.wk .stk td::before{content:attr(data-l)'：';color:#8b909a;font-size:11px;margin-right:4px}}
-</style><style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
+</style>
+<style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
+<style id="ysw-css">.y-sw{display:flex;align-items:center;gap:6px;margin:2px 10px;padding:9px 12px;border-radius:10px;border:1px dashed #cbd5e1;color:#0f766e;font-weight:700;font-size:13.5px;text-decoration:none}.y-sw:hover{background:#f0fdfa;border-color:#0f766e}@media (max-width:760px){.y-sw{flex:0 0 auto;margin:0;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:13px}}</style>
 </head>
 <body>
-<div class="y-snap"><span data-snap-at>2026/11/30 10:17</span> 時点のデータです。商談・成約は【①広報・マーケKPI】シート、HP・検索はGA4・サーチコンソール、SNSはPostizから取得しています。公式LINE・PR TIMES・Wantedlyは11/14時点。Wantedlyの候補者名は伏せています。<a href="report.html" style="color:#b42318;font-weight:700;margin-left:6px">役員向け定例レポートを見る →</a></div>
+<div class="y-snap"><span data-snap-at>2026/11/30 10:17</span> 時点のデータです。商談・成約は【①広報・マーケKPI】シート、HP・検索はGA4・サーチコンソール、SNSはPostizから取得しています。公式LINE・PR TIMES・Wantedlyは11/14時点。Wantedlyの候補者名は伏せています。<a href="report.html" style="color:#b42318;font-weight:700;margin-left:6px">広報マーケ 定例レポートを見る →</a></div>
 <style>
 .y-app{display:flex;gap:var(--cds-gap-lg);align-items:flex-start;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
 .y-nav{flex:0 0 190px;position:sticky;top:0;display:flex;flex-direction:column;gap:2px;padding:var(--cds-pad-md);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
@@ -361,7 +365,7 @@ body{padding:16px}
 <div class="y-app">
  <nav class="y-nav" id="nav" aria-label="ページ">
   <div class="y-brand"><div class="y-logo">Y</div><div><b>YORISOI 広報マーケ</b><small>成果・施策・発信の管理</small></div></div>
-  <a class="y-exec" href="report.html">📊 役員向け定例レポート</a>
+  <a class="y-exec" href="report.html">📊 広報マーケ 定例レポート</a>
   <button data-tab="home" aria-current="page">🏠 ホーム（施策マップ）</button>
   <button data-tab="actions"><span>✅ ネクストアクション</span><span class="y-badge" data-draw="nb-na"></span></button>
   <button data-tab="report">📅 月別レポート</button>
@@ -379,7 +383,7 @@ body{padding:16px}
   <button data-tab="seo">🔍 検索・HPブログ</button>
   <button data-tab="wantedly"><span>💼 Wantedly・候補者</span><span class="y-badge" data-draw="nb-wantedly"></span></button>
   <div class="y-navlabel">④ 転職.com</div>
-  <button data-tab="tc">📱 転職.com SNS</button>
+  <a class="y-sw" href="tenshoku.html">📱 転職.com ダッシュボードへ ↗</a>
   <div class="y-navlabel">HP・LP管理</div>
   <button data-tab="hp">🖥️ HPダッシュボード</button>
   <button data-tab="lp">📄 LP管理（閲覧・編集）</button>
@@ -463,72 +467,7 @@ body{padding:16px}
 
  <!-- 月別レポート -->
  <!-- ④ 転職.com SNS -->
- <section id="tc" data-page hidden>
-  <div class="y-r-hero y-tc-hero">
-   <div class="y-r-kicker">④ 転職.com</div>
-   <h1 class="y-h1">転職.com SNS（数値分析）</h1>
-   <p>YouTube・TikTok・Instagram・Threads・Xの規模と、いまどれだけ見られているかの比較です。各SNSの公開ページから2026/11/18に取得した数字です。</p>
-  </div>
-  <section class="wk tk" id="tenshoku">
- <h2 class="y-h2">転職.com（求職者集客）<small>動画配信数・LINE登録者数・面談設定数｜12/3 12時時点・今週＝11/26〜12/2</small></h2>
- <div class="wk-g"><div class="wk-t"><div class="wk-k">動画配信数（今週）</div><div class="wk-v">0</div><span class="wk-d">▼1（前週 1）</span><div class="wk-n">YouTube・TikTok・Instagram</div></div><div class="wk-t"><div class="wk-k">LINE友だち数</div><div class="wk-v">592</div><div class="wk-n">11/18時点（いちばん新しい記録）</div></div><div class="wk-t"><div class="wk-k">LINE新規登録（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">Lステップ／公式LINE</div></div><div class="wk-t"><div class="wk-k">面談設定数（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">堀越さんのTimeRex</div></div></div>
- <div class="wk-cols">
-  <div class="y-card"><h3 class="y-h3">週別（木〜水）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>週</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="週">10/29〜11/4</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/5〜11/11</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/12〜11/18</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/19〜11/25</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/26〜12/2</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">12/3〜12/9（途中）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
-  <div class="y-card"><h3 class="y-h3">月別</h3><div class="wk-sc"><table class="stk"><thead><tr><th>月</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="月">2026年9月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年10月</td><td class="n" data-l="動画配信数">15</td><td class="n" data-l="YouTube">15</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年11月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">2</td><td class="n" data-l="Instagram">2</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年12月（1〜3日）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
- </div>
- <div class="wk-foot">動画配信数は同じ動画を3媒体に出しても1本と数えます（YouTubeショート・TikTok・Instagramリールの公開データ）。10月のInstagramは取得できた範囲が一部のため空欄。LINE友だち数は11/18時点（9/1〜11/18の追加33人）。LINE新規登録と面談設定数は、KPIシートの「④転職.com_週次KPI」タブに毎週水曜に入力すると反映されます（いまは未入力）。 入力シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7104" target="_blank" rel="noopener">④転職.com_週次KPI</a></div>
-</section>
-<h2 class="y-h2" id="tc-wow">1週間の伸び<small data-draw="tc-wow-note">—</small></h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>媒体</th><th>最新の記録</th><th>フォロワー</th><th>フォロワー増減</th><th>累計の増加</th><th>累計の中身</th><th>直近7日の投稿</th><th>直近7日の投稿の再生・表示</th><th>1本あたり中央値</th></tr></thead>
-   <tbody data-draw="tc-wow"></tbody></table></div>
-  <details class="y-card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">これまでの記録（数値DB tc_weekly）</summary>
-   <div class="y-tablewrap" style="margin-top:10px"><table class="y-table">
-    <thead><tr><th>取得日</th><th>媒体</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>直近7日の投稿</th><th>直近7日の再生・表示</th><th>メモ</th></tr></thead>
-    <tbody data-draw="tc-hist"></tbody></table></div>
-  </details>
-  <div class="y-note">記録は数値DB（スプレッドシート）の tc_weekly タブに毎週月曜に追加されます。</div>
-  <h2 class="y-h2">アカウントの規模<small>2026/11/18時点</small></h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>媒体</th><th>アカウント</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>累計の中身</th></tr></thead>
-   <tbody data-draw="tc-acc"></tbody></table></div>
-  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
-   <div class="y-card"><h3>同じ10月の動画の比較（1本あたりの中央値・バーは対数）</h3>
-    <div class="y-hbars" data-draw="tc-cmp"></div>
-    <div class="y-note">2026/10/7〜10/14にまとめて投稿した動画。同じ中身でも、いま一番見られているのはInstagram。</div></div>
-   <div class="y-card"><h3>YouTubeショート 再生上位5本</h3>
-    <div class="y-tablewrap" style="border:0"><table class="y-table">
-     <thead><tr><th>順位</th><th>タイトル</th><th>再生</th></tr></thead>
-     <tbody data-draw="tc-top"></tbody></table></div>
-    <div class="y-note">伸びた型：企業名＋「ヤバすぎた／ホワイトすぎた」＋休み・残業・初任給など数字1つ。</div></div>
-  </div>
-  <h2 class="y-h2">時期ごとの推移<small>1本あたりの再生の中央値</small></h2>
-  <div class="y-tablewrap"><table class="y-table">
-   <thead><tr><th>媒体</th><th>時期</th><th>本数</th><th>中央値</th><th>補足</th></tr></thead>
-   <tbody data-draw="tc-trend"></tbody></table></div>
-  <h2 class="y-h2">読み取りと次のアクション</h2>
-  <div class="y-tc-facts">
-   <div class="y-card"><h3>事実</h3><ul>
-    <li>同じ動画でも、Instagramの再生がYouTubeの約3倍。TikTokは1本あたり一桁。</li>
-    <li>YouTubeの再生は2024年の約1/8。投稿も月60本以上から、2026年は月0〜14本の不定期に。</li>
-    <li>TikTokは2025年以降、どの動画も一桁〜二桁で止まっている。</li>
-    <li>XとThreadsは2026年8〜9月に開始。フォロワー・反応はまだほぼない。</li>
-    <li>どのSNSからLINE登録が何件あるかは、まだ計測できていない。</li>
-   </ul></div>
-   <div class="y-card"><h3>推測（要確認）</h3><ul>
-    <li>TikTokは中身に関係なく再生が低いため、アカウント単位で配信が絞られている可能性。</li>
-    <li>YouTubeは投稿頻度の低下に加え、タイトルの型が2024年に伸びた型から変わったことも影響していそう。</li>
-   </ul></div>
-   <div class="y-card"><h3>次のアクション（優先順）</h3><ul>
-    <li>Instagramを主力に、火・水20時の配信を続ける。</li>
-    <li>YouTubeショートは2024年に伸びた型を再現し、頻度を戻す。</li>
-    <li>TikTokはアカウント状態を確認し、改善しなければ運用を見直す。</li>
-    <li>X・Threadsは優先度を下げる。</li>
-    <li>媒体ごとにLINEの流入経路URLを分け、SNS別のLINE登録数を比べる。</li>
-   </ul></div>
-  </div>
-  <div class="y-note">出典：各SNSの公開プロフィール（2026/11/18取得）。リーチ・保存・LINE遷移などの管理画面の数字は含みません。</div>
- </section>
+ 
 
  <!-- HPダッシュボード -->
  <section id="hp" data-page hidden>
@@ -871,15 +810,19 @@ body{padding:16px}
  <section id="weekly" data-page hidden>
   <h1 class="y-h1">週次定例</h1>
   <p class="y-lede">Notion「週次定例レポート」。件数のみ（金額は扱いません）。</p>
-  <section class="wk tk" id="tenshoku">
- <h2 class="y-h2">転職.com（求職者集客）<small>動画配信数・LINE登録者数・面談設定数｜12/3 12時時点・今週＝11/26〜12/2</small></h2>
- <div class="wk-g"><div class="wk-t"><div class="wk-k">動画配信数（今週）</div><div class="wk-v">0</div><span class="wk-d">▼1（前週 1）</span><div class="wk-n">YouTube・TikTok・Instagram</div></div><div class="wk-t"><div class="wk-k">LINE友だち数</div><div class="wk-v">592</div><div class="wk-n">11/18時点（いちばん新しい記録）</div></div><div class="wk-t"><div class="wk-k">LINE新規登録（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">Lステップ／公式LINE</div></div><div class="wk-t"><div class="wk-k">面談設定数（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">堀越さんのTimeRex</div></div></div>
+  <section class="wk" id="weekly">
+ <h2 class="y-h2">今週の定例（11/26〜12/2）<small>12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></h2>
+ <div class="wk-g"><div class="wk-t"><div class="wk-k">商談</div><div class="wk-v">7<small>件</small></div><span class="wk-d up">▲2（前週 5）</span><div class="wk-n">うちHP経由 5件</div></div><div class="wk-t"><div class="wk-k">着座</div><div class="wk-v">6<small>件</small></div><span class="wk-d up">▲2（前週 4）</span><div class="wk-n">当日リスケ1件を除く</div></div><div class="wk-t"><div class="wk-k">送客くん・採用くんの成約</div><div class="wk-v">0<small>件</small></div><span class="wk-d">前週と同じ</span><div class="wk-n"></div></div><div class="wk-t"><div class="wk-k">有効な問い合わせ</div><div class="wk-v">9<small>件</small></div><span class="wk-d dn">▼2（前週 11）</span><div class="wk-n">フォーム送信 34件のうち</div></div><div class="wk-t"><div class="wk-k">HPの流入</div><div class="wk-v">314<small></small></div><span class="wk-d up">▲28（前週 286）</span><div class="wk-n">セッション</div></div><div class="wk-t"><div class="wk-k">X経由（河本）</div><div class="wk-v">19<small></small></div><span class="wk-d up">▲15（前週 4）</span><div class="wk-n">11/26だけで13</div></div></div>
+ <div class="wk-alert"><b>一番の論点：</b>発注につながりそうな問い合わせのうち、KPIシートの商談一覧にない会社が <b>11社</b>（今週7社・前週4社）。12月の商談は実施3件＋予定2件＝5件／目標40件。</div>
  <div class="wk-cols">
-  <div class="y-card"><h3 class="y-h3">週別（木〜水）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>週</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="週">10/29〜11/4</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/5〜11/11</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/12〜11/18</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/19〜11/25</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/26〜12/2</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">12/3〜12/9（途中）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
-  <div class="y-card"><h3 class="y-h3">月別</h3><div class="wk-sc"><table class="stk"><thead><tr><th>月</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="月">2026年9月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年10月</td><td class="n" data-l="動画配信数">15</td><td class="n" data-l="YouTube">15</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年11月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">2</td><td class="n" data-l="Instagram">2</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年12月（1〜3日）</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">前週との比較</h3><div class="wk-sc"><table class="cmp"><thead><tr><th>指標</th><th>前週<br>11/19〜25</th><th>今週<br>11/26〜12/2</th><th>差</th></tr></thead><tbody><tr><td data-l="指標">商談（その週に行ったもの）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>7</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">うち広報マーケ経由（HP）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>5</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">着座</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>6</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">送客くん・採用くんの成約</td><td class="n" data-l="前週">0</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">HPフォーム送信</td><td class="n" data-l="前週">47</td><td class="n" data-l="今週"><b>34</b></td><td class="n" data-l="差">-13</td></tr><tr><td data-l="指標">有効な問い合わせ</td><td class="n" data-l="前週">11</td><td class="n" data-l="今週"><b>9</b></td><td class="n" data-l="差">-2</td></tr><tr><td data-l="指標">HPの流入（セッション）</td><td class="n" data-l="前週">286</td><td class="n" data-l="今週"><b>314</b></td><td class="n" data-l="差">+28</td></tr><tr><td data-l="指標">検索経由</td><td class="n" data-l="前週">107</td><td class="n" data-l="今週"><b>112</b></td><td class="n" data-l="差">+5</td></tr><tr><td data-l="指標">X経由（河本プロフィール）</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>19</b></td><td class="n" data-l="差">+15</td></tr><tr><td data-l="指標">PR TIMES経由</td><td class="n" data-l="前週">39</td><td class="n" data-l="今週"><b>22</b></td><td class="n" data-l="差">-17</td></tr><tr><td data-l="指標">転職.com 動画配信数</td><td class="n" data-l="前週">1</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">-1</td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">今週の商談（7件）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>日付</th><th>会社</th><th>経路</th><th>状態</th></tr></thead><tbody><tr><td data-l="日付">11/26</td><td data-l="会社">株式会社Xedge</td><td data-l="経路">サーカス経由（再商談）</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社NODE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社キャリアプランニング</td><td data-l="経路">HP</td><td data-l="状態">当日リスケ</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社Structured.</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社FAM</td><td data-l="経路">導入企業</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社LINKGATE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/2</td><td data-l="会社">Eightキャリア株式会社</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr></tbody></table></div></div>
  </div>
- <div class="wk-foot">動画配信数は同じ動画を3媒体に出しても1本と数えます（YouTubeショート・TikTok・Instagramリールの公開データ）。10月のInstagramは取得できた範囲が一部のため空欄。LINE友だち数は11/18時点（9/1〜11/18の追加33人）。LINE新規登録と面談設定数は、KPIシートの「④転職.com_週次KPI」タブに毎週水曜に入力すると反映されます（いまは未入力）。 入力シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7104" target="_blank" rel="noopener">④転職.com_週次KPI</a></div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">商談一覧にない有効な問い合わせ（11社）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>問い合わせ日</th><th>会社</th><th>内容</th><th>優先</th></tr></thead><tbody><tr><td data-l="問い合わせ日">11/19・11/30</td><td data-l="会社"><b>Asset Business</b></td><td class="wrap" data-l="内容">送客くん。2回目の問い合わせで、12/1の商談を希望していた</td><td data-l="優先"><span class="wk-p hi">最優先</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>株式会社ZEKA</b></td><td class="wrap" data-l="内容">送客くん。料金がわかる資料の希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>オールイン株式会社</b></td><td class="wrap" data-l="内容">送客くん。支援先への提案を検討</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/27</td><td data-l="会社"><b>医療法人社団Plexus</b></td><td class="wrap" data-l="内容">送客くん。2027年の事業立ち上げに向けて</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/30</td><td data-l="会社"><b>株式会社A-Doc</b></td><td class="wrap" data-l="内容">送客くん。ターゲットと料金を聞きたい</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>アイビーメディカル株式会社</b></td><td class="wrap" data-l="内容">医療・介護の人材紹介。資料請求</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>株式会社KoKoKaRa</b></td><td class="wrap" data-l="内容">送客くん。少数からの導入を検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社明光キャリアパートナーズ</b></td><td class="wrap" data-l="内容">送客くん。導入検討・電話希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社ナハト</b></td><td class="wrap" data-l="内容">送客くん。利用希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/20</td><td data-l="会社"><b>ママル株式会社</b></td><td class="wrap" data-l="内容">送客くん。岡山県北での対応可否</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/25</td><td data-l="会社"><b>株式会社ハンズグローバル</b></td><td class="wrap" data-l="内容">送客くん。前向きに検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr></tbody></table></div></div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">次の一手（目標に効く順）</h3><ol><li>商談一覧にない有効な問い合わせ11社の対応状況を確認し、追いかける（Asset Businessを最優先）</li><li>有効な問い合わせは届いた日にKPIシートへ「対応中」で記入し、返信・日程調整の漏れを止める</li><li>Xの11/26の流入（13セッション）の元になった投稿をGrokで確認し、伸びた型を続ける</li><li>PR TIMES経由の減少分は、問い合わせにつながりやすい送客くん・採用くんのサービス発表で補う</li></ol></div>
+ <div class="wk-foot">商談・着座はKPIシートの商談一覧で、商談日がその週のもの（キャンセル・リスケは着座に含めない）。有効な問い合わせは、HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・FCを利用したい問い合わせを数えたもの（営業・売り込み・取材・求職者は除く）。「商談一覧にない」はKPIシートに行がないという意味で、対応中で未記入の可能性もあります。流入はGA4。</div>
 </section>
+
 <div class="y-tablewrap"><table class="y-table">
    <thead><tr><th>定例日</th><th>タイトル</th><th>対象期間</th><th>商談設定</th><th>着座</th><th>今月の着座累計</th><th>成約</th><th>ステータス</th></tr></thead>
    <tbody data-draw="weekly-body"></tbody></table></div>

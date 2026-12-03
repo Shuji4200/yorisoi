@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>転職.com ダッシュボード｜YORISOI</title>
+<meta name="robots" content="noindex, nofollow">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--cds-gap-sm:8px;--cds-gap-md:16px;--cds-gap-lg:24px;--cds-pad-md:12px;--cds-pad-lg:20px;--cds-radius:14px;
+ --cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:18px;--cds-font-size-title:28px;
+ --cds-chart-reference:#9aa0aa;--cds-shadow-popover:0 6px 18px rgba(16,24,40,.12);
+ --color-ok:#1f8a4c;--color-warn:#b25e09;--color-bad:#c4302b;
+ --font-anthropic-sans:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--font-anthropic-serif:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+html,body{margin:0;background:#f4f5f7}
+body{padding:16px}
+.dash-select{font:inherit;font-size:14px;padding:8px 12px;border:1px solid #e7e9ee;border-radius:10px;background:#fff;color:#16181d}
+.dash-skeleton{display:inline-block;min-width:2em;min-height:1em;border-radius:6px;background:#eceef2}
+.y-snap{max-width:100%;margin:0 0 12px;padding:10px 16px;border-radius:12px;background:#fff7e6;border:1px solid #f3d9a6;color:#6b4d12;font:13px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+@media (max-width:760px){body{padding:6px}}
+/* 月別レポート */
+.y-main:has(#report:not([hidden])) .y-pbar{display:none}
+.y-r-hero{background:linear-gradient(135deg,#22a06b,#3fbf86);color:#fff;border-radius:22px;padding:24px 30px;margin-bottom:16px}
+.y-r-hero .y-h1{color:#fff;margin:4px 0 6px}
+.y-r-hero p{margin:0;opacity:.9;font-size:14px}
+.y-r-kicker{font-size:11px;letter-spacing:.12em;opacity:.8;font-weight:700}
+.y-r-months{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;padding:12px 14px;background:#fff;border:1px solid #e7e9ee;border-radius:16px}
+.y-r-months button{border:1px solid #e1e4ea;background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;color:#16181d}
+.y-r-months button[aria-pressed=true]{background:#22a06b;border-color:#22a06b;color:#fff;font-weight:700}
+.y-r-year{font-weight:800;margin:0 4px 0 2px;color:#5b606a}
+.y-r-ph{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.y-r-ph b{font-size:18px;color:#16181d}
+.y-r-days{flex:0 1 360px;min-width:240px;font-size:13px;color:#5b606a}
+.y-r-days .y-bar{margin:6px 0 0}.y-r-days .y-bar>i{background:#9aa0aa}
+.y-r-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.y-r-pc{border:1px solid #e7e9ee;border-radius:16px;padding:16px}
+.y-r-pc .y-bar{position:relative;overflow:visible;margin:12px 0}
+.y-r-pc .y-bar>i{background:#22a06b}
+.y-r-pc .y-bar>em{position:absolute;top:-5px;bottom:-5px;width:2px;background:#16181d;border-radius:1px}
+.y-r-tags,.y-r-dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.y-r-dl{margin:6px 0 4px}
+.y-r-tag,.y-r-delta{font-size:12px;border-radius:999px;padding:3px 10px;background:#f1f3f6;color:#5b606a;font-weight:700}
+.y-r-tag.t-ok,.y-r-delta.t-up{background:#e6f6ee;color:#167a4f}
+.y-r-tag.t-warn,.y-r-delta.t-down{background:#fdecec;color:#c0392b}
+.y-r-cards{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.y-table tr.y-go{cursor:pointer}
+.y-table tr.y-r-sel td{background:#eef7f2;font-weight:700}
+@media (max-width:900px){.y-r-pgrid{grid-template-columns:1fr}}
+
+.y-t-hero{background:linear-gradient(135deg,#5b4bd6,#8b7cf6)}
+.y-t-program{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.y-t-phase{padding:18px 20px}
+.y-t-ptop{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.y-t-ptop b{font-size:15px;color:#16181d;margin-right:4px}
+.y-t-pc{font-size:14px;line-height:1.7;color:#16181d;margin-bottom:6px}
+.y-t-links{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:1100px){.y-t-program{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.y-t-program{grid-template-columns:1fr}}
+</style>
+<style>
+.y-r-hero{background:linear-gradient(135deg,#22a06b,#3fbf86);color:#fff;border-radius:22px;padding:24px 30px;margin-bottom:16px}
+.y-r-hero .y-h1{color:#fff;margin:4px 0 6px}.y-r-hero .y-h1::before{display:none}
+.y-r-hero p{margin:0;opacity:.9;font-size:14px}
+.y-r-kicker{font-size:11px;letter-spacing:.12em;opacity:.8;font-weight:700}
+.y-main:has(#hp:not([hidden])) .y-pbar,.y-main:has(#lp:not([hidden])) .y-pbar,.y-main:has(#tc:not([hidden])) .y-pbar{display:none}
+.y-tc-hero{background:linear-gradient(135deg,#c81e3a,#e5484d)}
+.y-tc-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.y-tc-facts ul{margin:0;padding-left:1.2em;line-height:1.8;font-size:14px;color:#16181d}
+.y-hp-hero{background:linear-gradient(135deg,#2f3a5f,#4b5d96)}
+.y-lp-hero{background:linear-gradient(135deg,#1a6be0,#4b8ff0)}
+.y-hp-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:18px}
+.y-hp-side{display:flex;flex-direction:column;gap:18px}
+.y-hp-site{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:0}
+.y-hp-site dt{font-size:12px;color:#8b909a;margin-bottom:2px}
+.y-hp-site dd{margin:0;font-size:16px;font-weight:600;color:#16181d}
+.y-hp-site dd a{color:#2752b8}
+.y-hp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.y-hp-status{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.y-hp-status li{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.y-hp-menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.6}
+.y-hp-menu li{padding:10px 12px;border-radius:12px;background:#f7f8fa}
+.y-hp-menu b{display:block;color:#16181d}
+.y-lp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.y-lp-frame{height:760px;overflow:auto;border:1px solid #e7e9ee;border-radius:16px;background:#fff;margin:0 auto}
+.y-lp-out{width:100%;box-sizing:border-box;height:220px;margin-top:12px;border:1px solid #e7e9ee;border-radius:12px;padding:10px;font-family:ui-monospace,monospace;font-size:12px}
+#tc{--acc:#e5484d}#hp{--acc:#2f3a5f}#lp{--acc:#1a6be0}
+.y-exec{display:inline-flex;align-items:center;gap:6px;margin:0 10px 6px;padding:10px 14px;border-radius:12px;background:#fff1f1;border:1px solid #f6c9c6;color:#b42318;font-weight:700;font-size:14px;text-decoration:none}
+@media (max-width:1000px){.y-hp-top{grid-template-columns:1fr}.y-hp-site{grid-template-columns:1fr}}
+</style>
+<style>
+/* 問い合わせ・PMF */
+.y-main:has(#pmf:not([hidden])) .y-pbar{display:none}
+.y-pmf-hero{background:linear-gradient(135deg,#2f3a5f,#4b5d96)}
+#pmf{--acc:#2f3a5f}
+.y-pmf-verdict{border-radius:18px;padding:18px 22px;background:#eef3ff;border:1px solid #cddcfb;margin-bottom:14px}
+.y-pmf-verdict b{font-size:18px;color:#16181d}.y-pmf-verdict p{margin:6px 0 0;font-size:14px;color:#3a3f48;line-height:1.7}
+.y-pmf-ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.y-pmf-step{position:relative;border:1px solid #e7e9ee;border-radius:16px;padding:14px 12px;background:#fff;min-width:0}
+.y-pmf-step b{display:block;font-size:17px;color:#16181d}.y-pmf-step small{display:block;font-size:11px;color:#8b909a;margin-bottom:6px}
+.y-pmf-step p{margin:0 0 6px;font-size:13px;line-height:1.55;color:#3a3f48}
+.y-pmf-step.done{background:#f3fbf7;border-color:#c5ead6}
+.y-pmf-step.now{background:#eef3ff;border-color:#2f3a5f;box-shadow:0 0 0 2px #2f3a5f inset}
+.y-pmf-step.goal{border-style:dashed;border-color:#22a06b}
+.y-pmf-flag{position:absolute;top:-10px;right:10px;background:#2f3a5f;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.y-pmf-flag.g{background:#22a06b}
+.y-pmf-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.y-pmf-card h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#16181d;font-weight:800;font-size:16px}
+.y-pmf-card dl{margin:8px 0 0;display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:14px;line-height:1.6}
+.y-pmf-card dt{color:#8b909a;font-weight:700}.y-pmf-card dd{margin:0;color:#16181d}
+.y-pmf-dots{display:flex;gap:4px;margin:4px 0}
+.y-pmf-dots i{width:24px;height:6px;border-radius:3px;background:#e7e9ee}
+.y-pmf-dots i.on{background:#2f3a5f}.y-pmf-dots i.half{background:linear-gradient(90deg,#2f3a5f 50%,#e7e9ee 50%)}
+@media (max-width:1000px){.y-pmf-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}.y-pmf-svc{grid-template-columns:1fr}}
+@media (max-width:520px){.y-pmf-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.y-main:has(#pmf:not([hidden])) .y-pbar{display:none}#pmf{--acc:#e5484d}
+</style><style>
+/* 定例レポートと同じ見た目（今月の進捗・チャネル別） */
+.y-r-ph{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.y-r-ph b{font-size:18px}
+.y-r-days{flex:0 1 360px;min-width:220px;font-size:13px;color:#5b606a}
+.y-r-pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.y-r-pc{border:1px solid #e7e9ee;border-radius:16px;padding:16px}
+.y-r-pc .y-bar{margin:12px 0}
+.y-r-pc .y-bar>i{background:#22a06b}
+.y-r-pc .y-bar>em{position:absolute;top:-5px;bottom:-5px;width:2px;background:#16181d;border-radius:1px}
+.y-r-tags,.y-r-dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.y-r-dl{margin:6px 0 4px}
+.y-r-tag,.y-r-delta{font-size:12px;border-radius:999px;padding:3px 10px;background:#f1f3f6;color:#5b606a;font-weight:700}
+.y-r-tag.t-ok,.y-r-delta.t-up{background:#e6f6ee;color:#167a4f}
+.y-r-tag.t-warn,.y-r-delta.t-down{background:#fdecec;color:#c0392b}
+.y-won li{display:block!important;padding:4px 0}
+.y-won li b{display:block}
+.y-won li span{display:block;text-align:left!important;color:#5b606a;font-size:12px}
+.y-won{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px solid #eef0f3;font-size:13px}
+.y-won li{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.y-won li span{color:#5b606a;white-space:nowrap}
+.y-amt{display:inline-flex;flex-direction:column;align-items:flex-start;margin-left:14px;padding:4px 12px;border-left:3px solid #22a06b;background:#f3fbf7;border-radius:8px;vertical-align:bottom;line-height:1.2}
+.y-amt small{font-size:11px;font-weight:700;color:#167a4f}
+.y-amt b{font-size:22px!important;font-weight:800;color:#167a4f}
+.y-pk.y-key,.y-r-pc{background:#fff1f1!important;border-color:#f6c9c6!important}
+.y-pk.y-key{border-left-color:#e5484d!important}
+.y-pk.y-key .y-pk-l{color:#b42318}
+.y-r-pc .y-pk-l{color:#b42318}
+.y-r-pc .y-bar{position:relative;overflow:visible}
+@media (max-width:900px){.y-r-pgrid{grid-template-columns:1fr}}
+.y-r-pc .y-pk-v b{font-size:40px;line-height:1.1}
+</style>
+<link rel="stylesheet" href="mobile.css?v=1129f">
+
+
+<style id="wk-css">
+.wk{margin:0 0 22px}.wk .y-h2 small{display:block;font-size:12px;color:#8b909a;font-weight:400;margin-top:2px}
+.wk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
+.wk-t{background:#fff;border:1px solid #e7e9ee;border-radius:12px;padding:12px}
+.wk-k{font-size:12px;color:#5b606a;font-weight:700}.wk-v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.wk-v small{font-size:13px;margin-left:2px}
+.wk-d{font-size:12px;color:#5b606a}.wk-d.up{color:#167a4f}.wk-d.dn{color:#c0392b}.wk-n{font-size:11px;color:#8b909a;margin-top:2px}
+.wk-alert{background:#fff7ed;border:1px solid #fbd38d;border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px}
+.wk-alert b{color:#b45309}
+.wk-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wk-sc{overflow-x:auto}.wk table{width:100%;border-collapse:collapse;font-size:13px}.wk th,.wk td{padding:6px 8px;border-top:1px solid #eef0f3;text-align:left;white-space:nowrap}
+.wk th{font-size:12px;color:#5b606a}.wk td.n{text-align:right;font-variant-numeric:tabular-nums}.wk td.wrap{white-space:normal;min-width:200px}
+.wk-p{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;background:#f1f3f6;font-weight:700}.wk-p.hi{background:#fdecec;color:#c0392b}
+.wk ol{margin:6px 0 0 18px;padding:0;font-size:14px}.wk ol li{margin:4px 0}
+.wk .y-h3{font-size:14px;font-weight:800;margin:0 0 6px}
+.wk-foot{font-size:11px;color:#8b909a;margin-top:8px}
+@media (max-width:760px){.wk-cols{grid-template-columns:1fr}.wk-v{font-size:22px}.wk .stk thead{display:none}.wk .stk,.wk .stk tbody,.wk .stk tr,.wk .stk td{display:block;width:auto}.wk .stk tr{border-top:1px solid #eef0f3;padding:6px 0}.wk .stk td{border:0;padding:2px 4px;white-space:normal;text-align:left!important;min-width:0!important}.wk .cmp th,.wk .cmp td{white-space:normal;padding:6px 4px;font-size:12px}.wk .stk td::before{content:attr(data-l)'：';color:#8b909a;font-size:11px;margin-right:4px}}
+</style>
+<style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
+<style id="ysw-css">.y-sw{display:flex;align-items:center;gap:6px;margin:2px 10px;padding:9px 12px;border-radius:10px;border:1px dashed #cbd5e1;color:#0f766e;font-weight:700;font-size:13.5px;text-decoration:none}.y-sw:hover{background:#f0fdfa;border-color:#0f766e}@media (max-width:760px){.y-sw{flex:0 0 auto;margin:0;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:13px}}</style><style id="ysec-css">
+.yswitch{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.yswitch a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid #d8dde6;background:#fff;color:#334155;font-weight:700;font-size:13.5px;text-decoration:none}
+.yswitch a.on{background:var(--ys,#1e3a8a);border-color:var(--ys,#1e3a8a);color:#fff}
+.yswitch a:not(.on):hover{border-color:var(--ys,#1e3a8a);color:var(--ys,#1e3a8a)}
+.ytoc{position:sticky;top:0;z-index:30;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:0 0 16px;background:rgba(246,247,249,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid #e5e7eb;scrollbar-width:none}
+.ytoc::-webkit-scrollbar{display:none}
+.ytoc a{flex:0 0 auto;font-size:12.5px;font-weight:600;color:#334155;text-decoration:none;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #e2e8f0;white-space:nowrap}
+.ytoc a b{color:var(--ys,#1e3a8a);margin-right:5px;font-weight:800}
+.ytoc a:hover,.ytoc a.on{border-color:var(--ys,#1e3a8a);color:var(--ys,#1e3a8a)}
+.ysec{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:18px 20px 20px;margin:0 0 22px;scroll-margin-top:62px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.ysec-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin:0 0 16px;border-bottom:2px solid #eef2f7}
+.ysec-n{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--ys,#1e3a8a);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.ysec-h b{display:block;font-size:19px;line-height:1.35;color:#0f172a}
+.ysec-h small{display:block;margin-top:2px;color:#64748b;font-size:12px;font-weight:400}
+.ysec-b>:first-child{margin-top:0!important}
+.ysec .y-h2{font-size:15.5px;margin-top:18px}
+.ysec section.wk{margin:0;padding:0;border:0;background:none;box-shadow:none}
+.ysec section.wk>.y-h2:first-child{display:none}
+.ysec .y-r-months{margin-top:0}
+.ysec .y-hire-head b,.ysec .y-aio-head b{display:none}.ysec .y-hire-head,.ysec .y-aio-head{justify-content:flex-end}
+.ysec-k{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#eef2ff;color:var(--ys,#1e3a8a);font-size:11px;font-weight:700;vertical-align:middle}
+.yplan-bar{height:10px;border-radius:999px;background:#eef2f7;overflow:hidden;margin:6px 0 4px}
+.yplan-bar i{display:block;height:100%;background:var(--ys,#0f766e)}
+.yplan-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.yplan-c{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px}
+.yplan-c h4{margin:0 0 6px;font-size:13px;color:#0f172a}
+.yplan-c ul{list-style:none;margin:0;padding:0}
+.yplan-c li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #eef2f7;font-size:12.5px}
+.yplan-c li:first-child{border-top:0}
+.yplan-c li span{color:#64748b;white-space:nowrap}
+.yplan-c li.done{color:#15803d;font-weight:700}
+.yplan-c li.done span{color:#15803d}
+@media (max-width:760px){.ysec{padding:14px 12px 16px;border-radius:14px}.ysec-h b{font-size:17px}.yplan-g{grid-template-columns:1fr 1fr}}
+</style><style>:root{--ys:#0f766e}.y-pbar{display:none}</style>
+</head>
+<body>
+<div class="y-snap"><span>12/3 12時</span> 時点のデータです。動画配信数は各SNSの公開データ、LINE・面談はKPIシートの「④転職.com_週次KPI」タブ、SNSの規模は各SNSの公開ページ（11/18取得）から取っています。<a href="report_tenshoku.html" style="color:#0f766e;font-weight:700;margin-left:6px">転職.com 定例レポートを見る →</a></div>
+<style>
+.y-app{display:flex;gap:var(--cds-gap-lg);align-items:flex-start;font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.y-nav{flex:0 0 190px;position:sticky;top:0;display:flex;flex-direction:column;gap:2px;padding:var(--cds-pad-md);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.y-brand{display:flex;gap:10px;align-items:center;margin-bottom:var(--cds-gap-md)}
+.y-logo{width:34px;height:34px;border-radius:9px;background:var(--color-fg);color:var(--color-bg);display:grid;place-items:center;font-weight:700}
+.y-brand b{display:block;font-size:var(--cds-font-size-body)}
+.y-brand small{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.y-navlabel{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 6px 2px}
+.y-nav button{all:unset;cursor:pointer;padding:7px 10px;border-radius:8px;font-size:var(--cds-font-size-body);white-space:nowrap}
+.y-nav button:hover{background:var(--color-bg)}
+.y-nav button[aria-current="page"]{background:var(--color-bg);font-weight:600}
+.y-main{flex:1;min-width:0}
+.y-date{color:var(--color-fg-muted);letter-spacing:.08em;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.y-h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:2px 0 6px}
+.y-lede{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);max-width:70ch;line-height:1.7}
+.y-lede b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.y-h2{font-size:var(--cds-font-size-heading);font-weight:600;margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
+.y-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--cds-gap-md)}
+.y-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.y-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.y-card h3{margin:0 0 6px;font-size:var(--cds-font-size-body);font-weight:500;color:var(--color-fg-muted)}
+.y-big{font-family:var(--font-anthropic-serif);font-size:2.4rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.y-unit{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin-left:4px}
+.y-bar{height:6px;border-radius:3px;background:var(--color-border-line);margin:10px 0 8px;overflow:hidden}
+.y-bar>i{display:block;height:100%;background:var(--cds-chart-reference,var(--color-fg))}
+.y-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.y-ok{color:var(--color-ok)}.y-warn{color:var(--color-warn)}.y-bad{color:var(--color-bad)}
+.y-funnel{display:grid;grid-template-columns:minmax(110px,auto) 1fr 52px 64px;gap:10px 12px;align-items:center;font-size:var(--cds-font-size-body)}
+.y-ftrack{height:26px;border-radius:6px;background:var(--color-bg);overflow:hidden}
+.y-ftrack>i{display:block;height:100%;border-radius:6px}
+.y-fnum{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.y-frate{text-align:right;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.y-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-sm);line-height:1.6}
+.y-todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.y-todo li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;background:var(--color-bg);font-size:var(--cds-font-size-body)}
+.y-todo li span:last-child{color:var(--color-fg-muted);white-space:nowrap;font-size:var(--cds-font-size-caption)}
+.y-empty{padding:18px;border-radius:8px;background:var(--color-bg);text-align:center;color:var(--color-fg-muted)}
+.y-chart{position:relative;min-height:240px}
+.y-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 9px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.y-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.y-chart .domain,.y-chart .tick line{stroke:var(--cds-chart-axis)}
+.y-legend{display:flex;gap:14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:6px}
+.y-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.y-hbars{display:flex;flex-direction:column;gap:8px}
+.y-hrow{display:grid;grid-template-columns:90px 1fr 70px;gap:10px;align-items:center;font-size:var(--cds-font-size-body)}
+.y-hrow .y-ftrack{height:18px}
+.y-tablewrap{overflow-x:auto;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel)}
+.y-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.y-table th{text-align:left;font-weight:500;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:9px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap;background:var(--color-panel);position:sticky;top:0}
+.y-table td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.y-table td.n{text-align:right;font-variant-numeric:tabular-nums}
+.y-table td.w{min-width:240px}
+.y-table a{color:inherit}
+.y-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:var(--cds-font-size-caption);border:1px solid var(--color-border-line);white-space:nowrap}
+.y-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:var(--cds-gap-sm)}
+.y-count{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.y-axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--cds-gap-md);align-items:start}
+.y-axis h3{color:var(--color-fg);font-weight:600}
+.y-ilist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.y-ilist li{padding:8px 10px;border-radius:8px;background:var(--color-bg)}
+.y-ilist li.y-go{cursor:pointer}
+.y-ilist li.y-go:hover,.y-ilist li.y-go:focus-visible{outline:1px solid var(--color-border-line)}
+.y-irow{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:var(--cds-font-size-body)}
+.y-ival{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.y-ival b{font-size:var(--cds-font-size-body);color:var(--color-fg)}
+/* ===== 白テーマ ===== */
+.y-app{--color-fg:#16181d;--color-fg-muted:#8b909a;--color-bg:#f4f5f7;--color-panel:#ffffff;--color-border-line:#e7e9ee;--cds-radius:22px;--cds-text-secondary:#8b909a;--cds-chart-axis:#d9dce3;--cds-chart-grid:#eceef2;--cds-surface-popover:#fff;--cds-border:#e7e9ee;
+  background:#f4f5f7;color:#16181d;gap:0;align-items:stretch;border-radius:18px;overflow:hidden;min-height:720px;font-family:"Hiragino Sans","Noto Sans JP",var(--font-anthropic-sans),sans-serif}
+.y-nav{flex:0 0 250px;background:#fff;border:0;border-right:1px solid #e7e9ee;border-radius:0;padding:0 0 24px;gap:4px;top:0;align-self:stretch}
+.y-brand{padding:22px 20px 18px;margin:0 0 10px;border-bottom:1px solid #e7e9ee;gap:12px}
+.y-logo{width:46px;height:46px;border-radius:12px;background:#16181d;color:#fff;font-size:22px;position:relative}
+.y-logo::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:#e5484d}
+.y-brand b{font-size:18px;font-weight:800;letter-spacing:.01em;color:#16181d}
+.y-brand small{font-size:12px;color:#8b909a}
+.y-navlabel{margin:14px 22px 4px;font-size:11px;color:#a3a8b1;letter-spacing:.04em}
+.y-nav button{margin:0 10px;padding:11px 14px;border-radius:12px;font-size:15px;color:#3a3f48;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.y-nav button:hover{background:#f4f5f7}
+.y-nav button[aria-current="page"]{background:#eef0f6;color:#2b3557;font-weight:700}
+.y-badge{font-size:13px;color:#8b909a;font-weight:500;font-variant-numeric:tabular-nums}
+.y-main{padding:28px 34px 40px}
+.y-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.y-date{font-size:13px;letter-spacing:.14em;color:#8b909a;font-weight:600}
+.y-h1{font-family:inherit;font-weight:800;font-size:36px;letter-spacing:.02em;margin:4px 0 0;color:#16181d}
+.y-actions{display:flex;gap:12px;flex-wrap:wrap}
+.y-btn{display:inline-flex;align-items:center;gap:6px;padding:13px 22px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid #e7e9ee;background:#fff;color:#16181d;cursor:pointer}
+.y-btn.primary{background:#2f3a5f;border-color:#2f3a5f;color:#fff}
+.y-lede{color:#5b606a;margin:10px 0 20px}
+.y-lede b{color:#16181d}
+.y-h2{font-size:19px;font-weight:800;margin:26px 0 12px;color:#16181d}
+.y-h2 small{font-size:13px;font-weight:500;color:#8b909a;margin-left:10px}
+.y-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.y-grid2{gap:22px}
+.y-grid2:has(#funnel){grid-template-columns:1fr}
+.y-card{background:#fff;border:1px solid #e7e9ee;border-radius:22px;padding:26px 28px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.y-card h3{font-size:15px;font-weight:500;color:#8b909a;margin:0 0 10px}
+.y-big{font-family:inherit;font-weight:800;font-size:44px;letter-spacing:.01em;color:#16181d}
+.y-unit{font-size:15px;color:#8b909a;margin-left:6px}
+.y-bar{height:7px;border-radius:4px;background:#eceef2;margin:16px 0 14px}
+.y-bar>i{background:#2f3a5f;border-radius:4px}
+.y-sub{font-size:13px;color:#8b909a}
+.y-cardhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.y-cardhead h3{margin:0;font-size:20px;font-weight:800;color:#16181d}
+.y-cardhead h3 small{font-size:14px;font-weight:500;color:#8b909a;margin-left:10px}
+.y-seg{display:inline-flex;border:1px solid #e7e9ee;border-radius:14px;padding:4px;gap:4px;background:#fff}
+.y-seg button{all:unset;cursor:pointer;padding:9px 18px;border-radius:10px;font-size:15px;color:#3a3f48}
+.y-seg button[aria-pressed="true"]{background:#16181d;color:#fff;font-weight:600}
+.y-funnel{grid-template-columns:minmax(120px,auto) 1fr 70px 70px;gap:16px 18px;font-size:16px}
+.y-ftrack{height:40px;border-radius:10px;background:#f4f5f7}
+.y-ftrack>i{border-radius:10px;min-width:4px}
+.y-fnum{font-size:22px;font-weight:800;color:#16181d}
+.y-frate{font-size:14px}
+.y-tablewrap{border-radius:18px;border-color:#e7e9ee;background:#fff}
+.y-table th{background:#fff;color:#8b909a}
+.y-ilist li,.y-todo li{background:#f7f8fa;border-radius:12px}
+.y-axis h3{font-size:16px;font-weight:800;color:#16181d}
+.y-pill{background:#f4f5f7;border-color:#e7e9ee;color:#5b606a}
+@media (max-width:760px){
+ .y-main{padding:18px 14px 28px}
+ .y-nav{flex:none;border-right:0;border-bottom:1px solid #e7e9ee;padding:6px}
+ .y-nav button{margin:0;white-space:nowrap}
+ .y-h1{font-size:28px}
+ .y-big{font-size:36px}
+ .y-app{flex-direction:column}
+ .y-nav{position:static;width:100%;box-sizing:border-box;flex-direction:row;overflow-x:auto}
+ .y-brand,.y-navlabel{display:none}
+ .y-funnel{grid-template-columns:90px 1fr 40px 52px}
+}
+.y-nalist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.y-na{padding:12px 14px;border-radius:12px;background:#f7f8fa;display:flex;flex-direction:column;gap:4px}
+.y-na.y-go{cursor:pointer}.y-na.y-go:hover{outline:1px solid #e7e9ee}
+.y-na-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;line-height:1.6}
+.y-na-top b{font-weight:600;color:#16181d;flex:1;min-width:200px}
+.y-na-pri{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.y-na-3{background:#fde8e8;color:#b42318}.y-na-2{background:#fef3e2;color:#a15c07}.y-na-1{background:#eef0f6;color:#4a5578}
+/* ===== 見やすさ改善 ===== */
+.y-main{max-width:1280px}
+.y-nav button[aria-current="page"]{box-shadow:inset 3px 0 0 #2f3a5f}
+.y-h2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.y-h2 small{margin-left:0}
+.y-goal{grid-template-columns:repeat(3,minmax(0,1fr))}
+.y-goal .y-card{position:relative;overflow:hidden}
+.y-goal .y-card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:#2f3a5f}
+.y-goal .y-card:nth-child(2)::before{background:#22a06b}
+.y-goal .y-card:nth-child(3)::before{background:#8b5cf6}
+.y-chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.y-ch{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;border:1px solid #e7e9ee;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,box-shadow .15s}
+.y-ch:hover,.y-ch:focus-visible{border-color:#c9cedb;box-shadow:0 4px 14px rgba(16,24,40,.06)}
+.y-ch-head{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#3a3f48}
+.y-ch-tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:#eef0f6;color:#4a5578;white-space:nowrap}
+.y-ch-tag.hot{background:#fde8e8;color:#b42318}
+.y-ch-label{font-size:12px;color:#8b909a;margin-top:6px}
+.y-ch-val b{font-size:28px;font-weight:800;color:#16181d;font-variant-numeric:tabular-nums}
+.y-ch-val span{font-size:13px;color:#8b909a;margin-left:4px}
+.y-linkbtn{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:#2f3a5f;padding:6px 12px;border-radius:10px;border:1px solid #e7e9ee;background:#fff}
+.y-linkbtn:hover{background:#f4f5f7}
+.y-pill.p-ok{background:#e7f6ee;border-color:#c5ead6;color:#1f7a4c}
+.y-pill.p-info{background:#eaf1fe;border-color:#cddcfb;color:#2752b8}
+.y-pill.p-warn{background:#fef3e2;border-color:#f7dcb0;color:#a15c07}
+.y-pill.p-bad{background:#fde8e8;border-color:#f6c9c6;color:#b42318}
+.y-pill.p-mute{background:#f1f2f4;border-color:#e2e4e8;color:#8b909a}
+.y-pill.p-plain{background:#f4f5f7;border-color:#e7e9ee;color:#5b606a}
+.y-table tbody tr:hover td{background:#fafbfc}
+.y-table td{line-height:1.6}
+.y-tablewrap{max-height:640px;overflow:auto}
+.y-section-gap{height:8px}
+@media (max-width:900px){.y-goal{grid-template-columns:1fr}}
+/* ===== 期間バー・色 ===== */
+.y-pbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-8px 0 18px;padding:10px 14px;background:rgba(244,245,247,.92);backdrop-filter:blur(6px);border:1px solid #e7e9ee;border-radius:16px}
+.y-pbar-l{font-weight:800;font-size:14px;color:#2f3a5f}
+.y-pseg button{padding:7px 14px;font-size:14px}
+.y-pseg button[aria-pressed="true"]{background:#2f3a5f}
+.y-pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:var(--cds-gap-md)}
+.y-pk{border-radius:16px;padding:14px 16px;background:#fff;border:1px solid #e7e9ee;border-left:5px solid #9aa0aa}
+.y-pk-l{font-size:12px;font-weight:700;color:#5b606a}
+.y-pk-v b{font-size:28px;font-weight:800;color:#16181d;font-variant-numeric:tabular-nums}
+.y-pk-v span{font-size:13px;color:#8b909a;margin-left:4px}
+.y-pk.t-blue{border-left-color:#3b82f6;background:#f5f9ff}.y-pk.t-purple{border-left-color:#8b5cf6;background:#f8f6ff}
+.y-pk.t-orange{border-left-color:#f59e0b;background:#fffaf1}.y-pk.t-green{border-left-color:#22a06b;background:#f3fbf7}
+.y-pk.t-teal{border-left-color:#0ea5a4;background:#f1fbfb}.y-pk.t-navy{border-left-color:#2f3a5f;background:#f5f6fa}.y-pk.t-gray{border-left-color:#b6bac3}
+.y-ch{border-top:5px solid #9aa0aa}
+.y-ch.c-traffic{border-top-color:#3b82f6}.y-ch.c-sns{border-top-color:#8b5cf6}.y-ch.c-pr{border-top-color:#f59e0b}
+.y-ch.c-line{border-top-color:#22a06b}.y-ch.c-seo{border-top-color:#0ea5a4}.y-ch.c-wantedly{border-top-color:#ec4899}
+.y-goal .y-card:nth-child(1){background:linear-gradient(180deg,#f5f6fa 0,#fff 60%)}
+.y-goal .y-card:nth-child(2){background:linear-gradient(180deg,#f0faf5 0,#fff 60%)}
+.y-goal .y-card:nth-child(3){background:linear-gradient(180deg,#f7f4ff 0,#fff 60%)}
+.y-goal .y-card:nth-child(2) .y-bar>i{background:#22a06b}.y-goal .y-card:nth-child(3) .y-bar>i{background:#8b5cf6}
+.y-nav button[data-tab="traffic"] span:first-child,.y-nav button[data-tab="traffic"]{--dot:#3b82f6}
+.y-h1{display:flex;align-items:center;gap:10px}
+.y-h1::before{content:"";width:10px;height:28px;border-radius:4px;background:var(--acc,#2f3a5f)}
+#traffic{--acc:#3b82f6}#sns{--acc:#8b5cf6}#pr{--acc:#f59e0b}#line{--acc:#22a06b}#seo{--acc:#0ea5a4}#wantedly{--acc:#ec4899}#deals,#follow{--acc:#2f3a5f}#actions{--acc:#e5484d}
+</style>
+<div class="y-app">
+ <nav class="y-nav" id="nav" aria-label="ページ">
+  <div class="y-brand"><div class="y-logo" style="background:#0f766e">転</div><div><b>転職.com</b><small>求職者集客の数字</small></div></div>
+  <a class="y-exec" href="report_tenshoku.html">📊 転職.com 定例レポート</a>
+  <button data-tab="tw" aria-current="page">📊 週次KPI</button>
+  <button data-tab="tplan">📅 12月の配信計画</button>
+  <button data-tab="tc">📱 SNS（規模・伸び）</button>
+  <div class="y-navlabel">ほかのダッシュボード</div>
+  <a class="y-sw" href="index.html">🏢 広報マーケ ダッシュボードへ ↗</a>
+ </nav>
+
+ <div class="y-main">
+<section id="tw" data-page>
+  <div class="y-r-hero y-tc-hero">
+   <div class="y-r-kicker">転職.com</div>
+   <h1 class="y-h1">週次KPI</h1>
+   <p>動画配信数・LINE登録者数・面談設定数。元データはKPIシートの「④転職.com_週次KPI」タブ（毎週水曜に入力）です。</p>
+  </div>
+<section class="wk tk" id="tenshoku">
+ <h2 class="y-h2">転職.com（求職者集客）<small>動画配信数・LINE登録者数・面談設定数｜12/3 12時時点・今週＝11/26〜12/2</small></h2>
+ <div class="wk-g"><div class="wk-t"><div class="wk-k">動画配信数（今週）</div><div class="wk-v">0</div><span class="wk-d">▼1（前週 1）</span><div class="wk-n">YouTube・TikTok・Instagram</div></div><div class="wk-t"><div class="wk-k">LINE友だち数</div><div class="wk-v">592</div><div class="wk-n">11/18時点（いちばん新しい記録）</div></div><div class="wk-t"><div class="wk-k">LINE新規登録（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">Lステップ／公式LINE</div></div><div class="wk-t"><div class="wk-k">面談設定数（今週）</div><div class="wk-v"><span class="tk-na">未入力</span></div><div class="wk-n">堀越さんのTimeRex</div></div></div>
+ <div class="wk-cols">
+  <div class="y-card"><h3 class="y-h3">週別（木〜水）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>週</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="週">10/29〜11/4</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/5〜11/11</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/12〜11/18</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/19〜11/25</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube">1</td><td class="n" data-l="TikTok">1</td><td class="n" data-l="Instagram">1</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">11/26〜12/2</td><td class="n" data-l="動画配信数">0</td><td class="n" data-l="YouTube">0</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram">0</td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="週">12/3〜12/9（途中）</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube"><span class="tk-na">未入力</span></td><td class="n" data-l="TikTok"><span class="tk-na">未入力</span></td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">月別</h3><div class="wk-sc"><table class="stk"><thead><tr><th>月</th><th>動画配信数</th><th>YouTube</th><th>TikTok</th><th>Instagram</th><th>LINE友だち数</th><th>LINE新規登録</th><th>面談設定</th><th>面談着座</th></tr></thead><tbody><tr><td data-l="月">2026年9月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年10月</td><td class="n" data-l="動画配信数">15</td><td class="n" data-l="YouTube">15</td><td class="n" data-l="TikTok">0</td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年11月</td><td class="n" data-l="動画配信数">2</td><td class="n" data-l="YouTube">2</td><td class="n" data-l="TikTok">2</td><td class="n" data-l="Instagram">2</td><td class="n" data-l="LINE友だち数">592</td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr><tr><td data-l="月">2026年12月（1〜3日）</td><td class="n" data-l="動画配信数">1</td><td class="n" data-l="YouTube"><span class="tk-na">未入力</span></td><td class="n" data-l="TikTok"><span class="tk-na">未入力</span></td><td class="n" data-l="Instagram"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE友だち数"><span class="tk-na">未入力</span></td><td class="n" data-l="LINE新規登録"><span class="tk-na">未入力</span></td><td class="n" data-l="面談設定"><span class="tk-na">未入力</span></td><td class="n" data-l="面談着座"><span class="tk-na">未入力</span></td></tr></tbody></table></div></div>
+ </div>
+ <div class="wk-foot">12/3にESFJ（領事）を配信（媒体別の内訳は未確認）。動画配信数は同じ動画を3媒体に出しても1本と数えます（YouTubeショート・TikTok・Instagramリールの公開データ）。10月のInstagramは取得できた範囲が一部のため空欄。LINE友だち数は11/18時点（9/1〜11/18の追加33人）。LINE新規登録と面談設定数は、KPIシートの「④転職.com_週次KPI」タブに毎週水曜に入力すると反映されます（いまは未入力）。 入力シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7104" target="_blank" rel="noopener">④転職.com_週次KPI</a></div>
+</section>
+ </section>
+<section id="tplan" data-page hidden>
+  <div class="y-r-hero y-tc-hero">
+   <div class="y-r-kicker">転職.com</div>
+   <h1 class="y-h1">12月の配信計画（MBTI「向いてる仕事のリアル」）</h1>
+   <p>12月中に残り13タイプを配信し、16タイプをそろえます。</p>
+  </div>
+  <section class="wk tk"><div class="wk-g"><div class="wk-t"><div class="wk-k">配信済み</div><div class="wk-v">3<small>／16タイプ</small></div><div class="wk-n">残り13本を12/30までに</div></div><div class="wk-t"><div class="wk-k">次の配信</div><div class="wk-v" style="font-size:20px">INTP（論理学者）</div><div class="wk-n">12/6(日)</div></div></div><div class="yplan-bar" aria-label="進捗"><i style="width:19%"></i></div><div class="yplan-g"><div class="yplan-c"><h4>分析家（NT）</h4><ul><li class="done">INTJ（建築家）<span>✓ 11/19(木)</span></li><li class="">INTP（論理学者）<span>12/6(日)</span></li><li class="">ENTJ（指揮官）<span>12/8(火)</span></li><li class="">ENTP（討論者）<span>12/10(木)</span></li></ul></div><div class="yplan-c"><h4>外交官（NF）</h4><ul><li class="">INFJ（提唱者）<span>12/12(土)</span></li><li class="done">INFP（仲介者）<span>✓ 11/17(火)</span></li><li class="">ENFJ（主人公）<span>12/14(月)</span></li><li class="">ENFP（運動家）<span>12/16(水)</span></li></ul></div><div class="yplan-c"><h4>番人（SJ）</h4><ul><li class="">ISTJ（管理者）<span>12/18(金)</span></li><li class="">ISFJ（擁護者）<span>12/20(日)</span></li><li class="">ESTJ（幹部）<span>12/22(火)</span></li><li class="done">ESFJ（領事）<span>✓ 12/3(木)</span></li></ul></div><div class="yplan-c"><h4>探検家（SP）</h4><ul><li class="">ISTP（巨匠）<span>12/24(木)</span></li><li class="">ISFP（冒険家）<span>12/26(土)</span></li><li class="">ESTP（起業家）<span>12/28(月)</span></li><li class="">ESFP（エンターテイナー）<span>12/30(水)</span></li></ul></div></div><div class="wk-foot">2日に1本（12/6〜12/30）、12/31は予備日。同じ動画をYouTubeショート・TikTok・Instagramリールに出す。状態はKPIシートの「⑥転職.com_12月配信WBS」タブと同じ。 管理シート：<a href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7106" target="_blank" rel="noopener">⑥転職.com_12月配信WBS</a></div></section>
+ </section>
+<section id="tc" data-page hidden>
+  <div class="y-r-hero y-tc-hero">
+   <div class="y-r-kicker">転職.com</div>
+   <h1 class="y-h1">転職.com SNS（数値分析）</h1>
+   <p>YouTube・TikTok・Instagram・Threads・Xの規模と、いまどれだけ見られているかの比較です。各SNSの公開ページから2026/11/18に取得した数字です。</p>
+  </div>
+  
+<h2 class="y-h2" id="tc-wow">1週間の伸び<small data-draw="tc-wow-note">—</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>媒体</th><th>最新の記録</th><th>フォロワー</th><th>フォロワー増減</th><th>累計の増加</th><th>累計の中身</th><th>直近7日の投稿</th><th>直近7日の投稿の再生・表示</th><th>1本あたり中央値</th></tr></thead>
+   <tbody data-draw="tc-wow"></tbody></table></div>
+  <details class="y-card" style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">これまでの記録（数値DB tc_weekly）</summary>
+   <div class="y-tablewrap" style="margin-top:10px"><table class="y-table">
+    <thead><tr><th>取得日</th><th>媒体</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>直近7日の投稿</th><th>直近7日の再生・表示</th><th>メモ</th></tr></thead>
+    <tbody data-draw="tc-hist"></tbody></table></div>
+  </details>
+  <div class="y-note">記録は数値DB（スプレッドシート）の tc_weekly タブに毎週月曜に追加されます。</div>
+  <h2 class="y-h2">アカウントの規模<small>2026/11/18時点</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>媒体</th><th>アカウント</th><th>フォロワー</th><th>投稿数</th><th>累計</th><th>累計の中身</th></tr></thead>
+   <tbody data-draw="tc-acc"></tbody></table></div>
+  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
+   <div class="y-card"><h3>同じ10月の動画の比較（1本あたりの中央値・バーは対数）</h3>
+    <div class="y-hbars" data-draw="tc-cmp"></div>
+    <div class="y-note">2026/10/7〜10/14にまとめて投稿した動画。同じ中身でも、いま一番見られているのはInstagram。</div></div>
+   <div class="y-card"><h3>YouTubeショート 再生上位5本</h3>
+    <div class="y-tablewrap" style="border:0"><table class="y-table">
+     <thead><tr><th>順位</th><th>タイトル</th><th>再生</th></tr></thead>
+     <tbody data-draw="tc-top"></tbody></table></div>
+    <div class="y-note">伸びた型：企業名＋「ヤバすぎた／ホワイトすぎた」＋休み・残業・初任給など数字1つ。</div></div>
+  </div>
+  <h2 class="y-h2">時期ごとの推移<small>1本あたりの再生の中央値</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>媒体</th><th>時期</th><th>本数</th><th>中央値</th><th>補足</th></tr></thead>
+   <tbody data-draw="tc-trend"></tbody></table></div>
+  <h2 class="y-h2">読み取りと次のアクション</h2>
+  <div class="y-tc-facts">
+   <div class="y-card"><h3>事実</h3><ul>
+    <li>同じ動画でも、Instagramの再生がYouTubeの約3倍。TikTokは1本あたり一桁。</li>
+    <li>YouTubeの再生は2024年の約1/8。投稿も月60本以上から、2026年は月0〜14本の不定期に。</li>
+    <li>TikTokは2025年以降、どの動画も一桁〜二桁で止まっている。</li>
+    <li>XとThreadsは2026年8〜9月に開始。フォロワー・反応はまだほぼない。</li>
+    <li>どのSNSからLINE登録が何件あるかは、まだ計測できていない。</li>
+   </ul></div>
+   <div class="y-card"><h3>推測（要確認）</h3><ul>
+    <li>TikTokは中身に関係なく再生が低いため、アカウント単位で配信が絞られている可能性。</li>
+    <li>YouTubeは投稿頻度の低下に加え、タイトルの型が2024年に伸びた型から変わったことも影響していそう。</li>
+   </ul></div>
+   <div class="y-card"><h3>次のアクション（優先順）</h3><ul>
+    <li>Instagramを主力に、火・水20時の配信を続ける。</li>
+    <li>YouTubeショートは2024年に伸びた型を再現し、頻度を戻す。</li>
+    <li>TikTokはアカウント状態を確認し、改善しなければ運用を見直す。</li>
+    <li>X・Threadsは優先度を下げる。</li>
+    <li>媒体ごとにLINEの流入経路URLを分け、SNS別のLINE登録数を比べる。</li>
+   </ul></div>
+  </div>
+  <div class="y-note">出典：各SNSの公開プロフィール（2026/11/18取得）。リーチ・保存・LINE遷移などの管理画面の数字は含みません。</div>
+ </section>
+<div style="display:none" aria-hidden="true">
+  <div class="y-pbar"><span class="y-pbar-l">📅 期間</span><div class="y-seg y-pseg" role="group" aria-label="期間" data-draw="p-seg"></div><span class="y-sub" data-draw="p-label"></span></div>
+
+ <!-- ホーム -->
+ <section id="home" data-page hidden>
+  <div class="y-head">
+   <div><div class="y-date" data-draw="today">—</div><h1 class="y-h1">ホーム</h1></div>
+   <div class="y-actions">
+    <a class="y-btn" href="#map">🎯 施策マップを見る</a>
+    <a class="y-btn primary" href="https://app.notion.com/p/2b51a43c68ea4b758057553064a5f2bf" target="_blank" rel="noopener">＋ 商談を登録</a>
+   </div>
+  </div>
+  <p class="y-lede" data-draw="p-lede"></p>
+
+  <div data-summary></div>
+  <div class="y-card" id="home-progress" data-draw="r-progress" style="margin-bottom:var(--cds-gap-md)"></div>
+  <div data-hire style="margin:0 0 var(--cds-gap-md,16px)"></div>
+  <div data-aio style="margin:0 0 var(--cds-gap-md,16px)"></div>
+  <h2 class="y-h2" id="goal">ゴールと現在地<small>選んだ期間の数字（目標：月 着座40・成約8／週 着座10・成約2）</small></h2>
+  <div class="y-grid y-goal">
+   <div class="y-card"><h3>② 商談：着座</h3>
+    <div><span class="y-big" data-draw="p-seated">—</span><span class="y-unit">件</span></div>
+    <div class="y-bar"><i data-draw="p-bar-seated" style="width:0"></i></div>
+    <div class="y-sub" data-draw="p-seated-sub"></div></div>
+   <div class="y-card"><h3>② 商談：送客くん・採用くんの成約獲得</h3>
+    <div><span class="y-big" data-draw="p-won25">—</span><span class="y-unit">件</span></div>
+    <div class="y-bar"><i data-draw="p-bar-won25" style="width:0"></i></div>
+    <div class="y-sub" data-draw="p-won25-sub"></div></div>
+   <div class="y-card"><h3>② 商談：商談設定</h3>
+    <div><span class="y-big" data-draw="p-meet">—</span><span class="y-unit">件</span></div>
+    <div class="y-bar"><i data-draw="p-bar-meet" style="width:0"></i></div>
+    <div class="y-sub" data-draw="p-meet-sub"></div></div>
+  </div>
+
+  <h2 class="y-h2" id="channels">チャネル別<small>選んだ期間・クリックで詳細タブへ</small></h2>
+  <div class="y-chs" data-draw="chstrip"></div>
+
+  <h2 class="y-h2" id="next"><span>ネクストアクション <small>優先度順・上位5件</small></span><button class="y-linkbtn" data-go="actions">すべて見る →</button></h2>
+  <div class="y-card"><ul class="y-nalist" data-draw="na-home" data-limit="5"></ul><div class="y-note">事実欄はGA4・Notion・Postiz・PR TIMES・LINE・Wantedlyの実データ、アクション欄はルールによる提案です。高＝今月の着座・成約に直結／中＝来月以降のリード／低＝計測・整備。</div></div>
+
+
+  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
+   <div class="y-card" id="funnel">
+    <div class="y-cardhead"><h3>ファネル<small data-draw="f-summary"></small></h3>
+     <div class="y-seg" role="group" aria-label="期間"><button data-fseg="all" aria-pressed="false">全期間</button><button data-fseg="month" aria-pressed="true">選択期間</button></div></div>
+    <div class="y-funnel" data-draw="funnel"></div>
+    <div class="y-note">右の%は、ひとつ前の段階からの移行率。フォーム送信はGA4のキーイベントで、営業・求職者も含むため商談設定より大きくなります。商談以降はNotion商談DB（問い合わせ区分＝法人）。成約と「送客くん・採用くん」は成約日の月（未入力なら商談日の月）で数えます。</div>
+   </div>
+   <div class="y-card" id="todo"><h3>今日やること（要フォロー） <span class="y-count" data-draw="todo-count">—</span></h3>
+    <ul class="y-todo" data-draw="todo"></ul>
+    <div class="y-note">ルール：着座・提案中は3日・7日・14日後にフォロー。商談日を過ぎて「設定済」のままの行は結果の更新待ち。</div>
+   </div>
+  </div>
+
+  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
+   <div class="y-card"><h3>週ごとの商談（月曜はじまり・法人）</h3>
+    <div class="y-legend"><span><i data-draw="lg0"></i>商談設定</span><span><i data-draw="lg1"></i>着座</span><span>点線＝週の目安10件</span></div>
+    <div class="y-chart" data-draw="weekchart"></div>
+   </div>
+   <div class="y-card"><h3>流入経路別の商談（今月・法人）</h3>
+    <div class="y-hbars" data-draw="channels"></div>
+    <div class="y-note">流入経路＝最後にHPへ来た経路。「何で知ったか」（認知経路）はまだ未記入の行が多いです。</div>
+   </div>
+  </div>
+
+  <h2 class="y-h2" id="map">施策マップ<small>5軸・24施策の今月の数字（クリックで詳細タブへ・「未計測」はデータ未接続）</small></h2>
+  <div class="y-axes" data-draw="imap"></div>
+ </section>
+
+
+ 
+
+ <!-- 月別レポート -->
+ <!-- ④ 転職.com SNS -->
+ 
+
+ <!-- HPダッシュボード -->
+ <section id="hp" data-page hidden>
+  <div class="y-r-hero y-hp-hero">
+   <div class="y-r-kicker">HP・LP管理</div>
+   <h1 class="y-h1">HPダッシュボード</h1>
+   <p>yorisoi-hr.com の今の状態をまとめて確認し、修正・LPの管理に進むページです。数字はGA4・サーチコンソールから取得しています。</p>
+  </div>
+  <div class="y-hp-top">
+   <div class="y-card">
+    <div class="y-cardhead"><h3>サイト情報</h3></div>
+    <dl class="y-hp-site">
+     <div><dt>サイトURL</dt><dd><a href="https://yorisoi-hr.com/" target="_blank" rel="noopener">https://yorisoi-hr.com/ ↗</a></dd></div>
+     <div><dt>ステータス</dt><dd><span class="y-pill p-ok">● 公開中</span></dd></div>
+     <div><dt>管理ツール・契約プラン</dt><dd>HomuPa!（BE FREE）Careプラン</dd></div>
+     <div><dt>最終更新日（HomuPa!の表示）</dt><dd>2026/08/27</dd></div>
+     <div><dt>編集権限</dt><dd>大井さんにヒアリング中</dd></div>
+     <div><dt>計測</dt><dd>GA4・サーチコンソール・GTM（GTM-NMZVCZ8X）</dd></div>
+    </dl>
+    <div class="y-hp-btns">
+     <a class="y-linkbtn" href="https://yorisoi-hr.com/" target="_blank" rel="noopener">サイトを見る ↗</a>
+     <button class="y-linkbtn" data-go="lp">📄 LP管理へ</button>
+     <button class="y-linkbtn" data-go="traffic">📈 流入の詳細へ</button>
+     <button class="y-linkbtn" data-go="seo">🔍 検索の詳細へ</button>
+    </div>
+   </div>
+   <div class="y-hp-side">
+    <div class="y-card"><div class="y-cardhead"><h3>修正依頼のステータス</h3></div><ul class="y-hp-status" data-draw="hp-req-status"></ul></div>
+    <div class="y-card"><div class="y-cardhead"><h3>最近の修正依頼</h3></div><ul class="y-ilist" data-draw="hp-req-recent"></ul></div>
+   </div>
+  </div>
+  <h2 class="y-h2">今月の数字<small data-draw="hp-month">—</small></h2>
+  <div class="y-pks">
+   <div class="y-pk t-blue"><div class="y-pk-l">PV</div><div class="y-pk-v"><b data-draw="hp-k" data-m="pv">—</b><span>回</span></div><div class="y-sub" data-draw="hp-kd" data-m="pv">—</div></div>
+   <div class="y-pk t-blue"><div class="y-pk-l">セッション</div><div class="y-pk-v"><b data-draw="hp-k" data-m="sessions">—</b><span>回</span></div><div class="y-sub" data-draw="hp-kd" data-m="sessions">—</div></div>
+   <div class="y-pk t-navy"><div class="y-pk-l">ユーザー</div><div class="y-pk-v"><b data-draw="hp-k" data-m="users">—</b><span>人</span></div><div class="y-sub" data-draw="hp-kd" data-m="users">—</div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">フォーム送信</div><div class="y-pk-v"><b data-draw="hp-k" data-m="cv">—</b><span>件</span></div><div class="y-sub" data-draw="hp-kd" data-m="cv">—</div></div>
+   <div class="y-pk t-purple"><div class="y-pk-l">エンゲージメント率</div><div class="y-pk-v"><b data-draw="hp-k" data-m="eng">—</b><span>%</span></div><div class="y-sub" data-draw="hp-kd" data-m="eng">—</div></div>
+   <div class="y-pk t-orange"><div class="y-pk-l">平均滞在</div><div class="y-pk-v"><b data-draw="hp-k" data-m="dur">—</b><span>分:秒</span></div><div class="y-sub" data-draw="hp-kd" data-m="dur">—</div></div>
+   <div class="y-pk t-teal"><div class="y-pk-l">検索クリック</div><div class="y-pk-v"><b data-draw="seo-c">—</b><span>回</span></div><div class="y-sub">サーチコンソール・2〜3日遅れ</div></div>
+  </div>
+  <div class="y-grid2">
+   <div class="y-card"><h3>アクセス推移（直近60日・セッション）</h3><div class="y-chart" data-draw="hp-trend"></div></div>
+   <div class="y-card"><h3>流入経路（今月・セッション）</h3><div class="y-hbars" data-draw="hp-ch"></div></div>
+  </div>
+  <h2 class="y-h2">ページ別（直近28日・PV上位20）<small>フォーム送信＝そのページを含むセッションでの送信</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>ページ</th><th>PV</th><th>セッション</th><th>フォーム送信</th></tr></thead>
+   <tbody data-draw="hp-pages-body"></tbody></table></div>
+  <h2 class="y-h2">修正依頼の一覧<small>追加・更新はClaudeに「HP修正依頼に○○を追加」と頼んでください</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>起票日</th><th>依頼</th><th>詳細</th><th>状態</th><th>担当</th></tr></thead>
+   <tbody data-draw="hp-req-body"></tbody></table></div>
+  <h2 class="y-h2">HPの編集・管理のしかた</h2>
+  <div class="y-card"><ul class="y-hp-menu">
+   <li><b>文言・画像の変更</b>今はHomuPa!の「修正依頼」からBE FREEに依頼します。自社で直接編集できるかは大井さんに確認中です。</li>
+   <li><b>コラム・NEWS・プレスリリースの追加</b>HomuPa!の記事管理から行います。</li>
+   <li><b>LPの作成・修正</b>「📄 LP管理」でプレビューし、文字を直接編集してHTMLをコピーできます。設置は編集権限の確認後です。</li>
+   <li><b>このページの修正依頼リスト</b>Claudeに頼むと追加・状態の更新をします。</li>
+  </ul></div>
+  <div class="y-note">数字：GA4（株式会社YORISOIのプロパティのみ）とサーチコンソール。今月の数字は月の途中です。</div>
+ </section>
+
+ <!-- LP管理 -->
+ <section id="lp" data-page hidden>
+  <div class="y-r-hero y-lp-hero">
+   <div class="y-r-kicker">HP・LP管理</div>
+   <h1 class="y-h1">LP管理（閲覧・編集）</h1>
+   <p>採用くんLP（5つの訴求軸）の状態と数字の一覧、プレビュー、文字の直接編集ができます。LPのLINEボタンのクリックはGA4の line_click で数えます。</p>
+  </div>
+  <div class="y-pks">
+   <div class="y-pk t-navy"><div class="y-pk-l">LP（予定を含む）</div><div class="y-pk-v"><b data-draw="lp-k" data-k="all">—</b><span>本</span></div></div>
+   <div class="y-pk t-blue"><div class="y-pk-l">作成済み</div><div class="y-pk-v"><b data-draw="lp-k" data-k="made">—</b><span>本</span></div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">配信中</div><div class="y-pk-v"><b data-draw="lp-k" data-k="live">—</b><span>本</span></div></div>
+   <div class="y-pk t-gray"><div class="y-pk-l">未作成</div><div class="y-pk-v"><b data-draw="lp-k" data-k="todo">—</b><span>本</span></div></div>
+  </div>
+  <h2 class="y-h2">LP一覧<small>PV・LINEクリックは直近90日のGA4（設置後に入ります）</small></h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>軸</th><th>訴求</th><th>ペルソナ</th><th>状態</th><th>設置予定パス</th><th>utm_campaign</th><th>PV</th><th>LINEクリック</th><th>更新日</th><th>プレビュー</th></tr></thead>
+   <tbody data-draw="lp-body"></tbody></table></div>
+  <h2 class="y-h2">プレビュー・編集：A軸「着座単価を下げる」<small>編集モードで文字をクリックすると直接書き換えられます</small></h2>
+  <div class="y-card">
+   <div data-draw="lp-editor"></div>
+   <div class="y-note">編集した内容はこのページには保存されません。「編集後のHTMLをコピー」で書き出して使うか、Claudeに「LP Aの○○を△△に変えて」と頼むと保存版を更新します。</div>
+  </div>
+ </section>
+
+ <!-- 全体総括 -->
+ <section id="overview" data-page hidden>
+  <div data-overview></div>
+ </section>
+
+ <!-- 問い合わせ・PMF -->
+ <section id="pmf" data-page hidden>
+  <div class="y-r-hero y-pmf-hero">
+   <div class="y-r-kicker">法人リード・事業の段階</div>
+   <h1 class="y-h1">問い合わせ・PMF</h1>
+   <p>HPフォームのお問い合わせ・有効な問い合わせ・大手からの連絡と、YORISOIのサービスがPMFのどの段階にいて、次にどこを目指すかをまとめています。</p>
+  </div>
+
+  <h2 class="y-h2" id="pmf-now">今月のお問い合わせ<small>11/1〜11/24 14時・HPフォーム通知メールを1件ずつ分類</small></h2>
+  <div class="y-pks">
+   <div class="y-pk t-blue"><div class="y-pk-l">お問い合わせ（フォーム送信）</div><div class="y-pk-v"><b data-draw="pmf-k" data-f="mail_form" data-source="inq_month" data-field="mail_form" data-where="month=2026-11">—</b><span>件</span></div><div class="y-sub">営業・求職者なども含む全件</div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">有効な問い合わせ</div><div class="y-pk-v"><b data-draw="pmf-k" data-f="valid" data-source="inq_month" data-field="valid" data-where="month=2026-11">—</b><span>件</span></div><div class="y-sub">送信のうち <span data-draw="pmf-k" data-f="valid_rate" data-source="inq_month" data-field="valid_rate" data-where="month=2026-11">—</span>%・要確認は除く</div></div>
+   <div class="y-pk t-navy"><div class="y-pk-l">うち送客くん</div><div class="y-pk-v"><b data-draw="pmf-k" data-f="soukyaku" data-source="inq_month" data-field="soukyaku" data-where="month=2026-11">—</b><span>件</span></div><div class="y-sub">新卒の送客・採用くん・FCの内訳は下の表</div></div>
+   <div class="y-pk t-purple"><div class="y-pk-l">大手・上場系からの連絡</div><div class="y-pk-v"><b data-draw="pmf-k" data-f="big" data-source="inq_month" data-field="big" data-where="month=2026-11">—</b><span>社</span></div><div class="y-sub">上場企業・そのグループ会社・大手の非上場企業</div></div>
+  </div>
+
+  <h2 class="y-h2" id="pmf-months">月別の問い合わせ<small>フォーム送信はGA4（9/15〜）と通知メール（10/23〜）の両方</small></h2>
+  <div class="y-tablewrap"><table class="y-table" data-source="inq_month" data-row-key="month">
+   <thead><tr><th data-field="label">月</th><th data-field="ga_form">フォーム送信（GA4）</th><th data-field="mail_form">フォーム送信（通知メール）</th><th data-field="valid">有効</th><th data-field="soukyaku">送客くん</th><th data-field="shinsotsu">新卒の送客</th><th data-field="saiyo">採用くん</th><th data-field="fc">FC</th><th data-field="big">大手・上場系</th><th data-field="note">集計の範囲</th></tr></thead>
+   <tbody data-draw="pmf-month-body"></tbody></table></div>
+
+  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
+   <div class="y-card" id="pmf-big-card"><h3>大手・上場系からの連絡</h3>
+    <div class="y-tablewrap" style="border:0"><table class="y-table" data-source="pmf_big" data-row-key="company">
+     <thead><tr><th data-field="date">受信日</th><th data-field="company">会社</th><th data-field="service">サービス</th><th data-field="basis">区分の根拠</th><th data-field="status">状況</th></tr></thead>
+     <tbody data-draw="pmf-big-body"></tbody></table></div></div>
+   <div class="y-card" id="pmf-new-card"><h3>直近の新着（有効）</h3>
+    <div class="y-tablewrap" style="border:0"><table class="y-table" data-source="pmf_new" data-row-key="company">
+     <thead><tr><th data-field="date">受信</th><th data-field="company">会社</th><th data-field="service">サービス</th><th data-field="memo">内容</th></tr></thead>
+     <tbody data-draw="pmf-new-body"></tbody></table></div></div>
+  </div>
+
+  <h2 class="y-h2" id="pmf-stage">YORISOIはいまPMFのどこにいるか<small>フィットジャーニー（6段階）で判定</small></h2>
+  <div class="y-pmf-verdict"><b>いまは「PMF（検証中）」。次のゴールは PMF の達成と GTM（売れる仕組みづくり）です。</b>
+   <p>送客くん・採用くんはお金を払う顧客が複数いて、サービスとして提供もできている（PSF・SPFは通過）。大手からも自発的な問い合わせが来はじめています。一方で、PMFの判定に必要な「顧客の定着（継続率）」「満足度（NPS・ショーン・エリステスト）」をまだ測っていないため、PMF達成とは言い切れません。段階の判定はClaudeの推測です。</p></div>
+  <div class="y-pmf-ladder" data-draw="pmf-ladder" data-source="pmf_stages"></div>
+  <div class="y-pks" style="margin-top:var(--cds-gap-md)">
+   <div class="y-pk t-navy"><div class="y-pk-l">法人の商談設定（全期間）</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="meetings" data-source="pmf_deals" data-field="meetings" data-row="0">—</b><span>件</span></div><div class="y-sub">Notion商談DB</div></div>
+   <div class="y-pk t-navy"><div class="y-pk-l">着座</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="seated" data-source="pmf_deals" data-field="seated" data-row="0">—</b><span>件</span></div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">成約</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="won" data-source="pmf_deals" data-field="won" data-row="0">—</b><span>件</span></div><div class="y-sub">採用くん <span data-draw="pmf-d" data-f="won_saiyo" data-source="pmf_deals" data-field="won_saiyo" data-row="0">—</span>・送客くん <span data-draw="pmf-d" data-f="won_soukyaku" data-source="pmf_deals" data-field="won_soukyaku" data-row="0">—</span></div></div>
+   <div class="y-pk t-green"><div class="y-pk-l">着座→成約率</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="rate" data-source="pmf_deals" data-field="rate" data-row="0">—</b><span>%</span></div></div>
+   <div class="y-pk t-orange"><div class="y-pk-l">2回以上成約した会社（定着の目安）</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="repeat" data-source="pmf_deals" data-field="repeat" data-row="0">—</b><span>社</span></div><div class="y-sub">継続・追加発注はまだ記録していない</div></div>
+  </div>
+
+  <h2 class="y-h2" id="pmf-svc-h">サービス別の段階</h2>
+  <div class="y-pmf-svc" data-draw="pmf-svc" data-source="pmf_services"></div>
+
+  <h2 class="y-h2" id="pmf-next-h">次にやること（PMF達成 → GTM へ）<small>広報マーケで進める順</small></h2>
+  <div class="y-card"><ul class="y-nalist" data-draw="pmf-next" data-source="pmf_next"></ul></div>
+  <div class="y-note">出典：HPフォーム通知メール（Gmail・HomuPa!）を1件ずつ分類、GA4のフォーム送信（月別）、Notion商談DB（法人）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。問い合わせの分類はClaudeに「問い合わせを更新」と頼むと最新にします。</div>
+ </section>
+
+
+ <section id="report" data-page hidden>
+  <div class="y-r-hero">
+   <div class="y-r-kicker">YORISOI 広報・マーケ</div>
+   <h1 class="y-h1">月別レポート</h1>
+   <p>商談・HP・検索・SNS・PR TIMES・公式LINEの数字を月ごとにまとめています。月を選ぶと切り替わります。</p>
+  </div>
+  <div class="y-r-months" role="group" aria-label="月" data-draw="r-months"></div>
+  <h2 class="y-h2" data-draw="r-title">月別レポート</h2>
+  <p class="y-lede" data-draw="r-lede"></p>
+  <div class="y-card" data-draw="r-progress"></div>
+  <h2 class="y-h2">チャネル別の数字<small>▲▼は前月比（今月は先月の同じ日までと比較）</small></h2>
+  <div class="y-pks y-r-cards" data-draw="r-cards"></div>
+  <h2 class="y-h2">月別の推移<small>行をクリックするとその月に切り替わります</small></h2>
+  <div data-draw="r-trend"></div>
+  <div class="y-note">商談・成約はNotion商談DB（法人）。着座と商談設定は商談日の月、成約と送客くん・採用くんは成約日の月で数えます。HP・SNS・PR TIMESの流入はGA4、検索はサーチコンソール、公式LINEは管理画面から取得した日別データです。PR TIMESの配信本数は配信日の月で数えます。</div>
+ </section>
+
+ <!-- ネクストアクション -->
+ <section id="actions" data-page hidden>
+  <h1 class="y-h1">ネクストアクション</h1>
+  <p class="y-lede">HP・SNS・PR TIMES・公式LINE・商談・検索・Wantedlyの実データをルールに当てはめて、次にやることを優先度順に並べています。事実欄は実データ、アクション欄は提案です。</p>
+  <div class="y-card"><ul class="y-nalist" data-draw="na-all"></ul></div>
+ </section>
+
+ <!-- 施策の実施履歴 -->
+ <section id="activities" data-page hidden>
+  <h1 class="y-h1">施策の実施履歴</h1>
+  <p class="y-lede">「いつ・何をやったか」を日付順に並べた履歴です（施策ごとの数字はホームの施策マップ）。Notionの施策ログ、PR TIMESの配信、法人向けSNSの公開投稿（日×アカウントでまとめ）、分析レポートが入ります。</p>
+  <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
+   <div class="y-card"><h3>今月のPR配信</h3><span class="y-big" data-draw="am-pr">—</span><span class="y-unit">本</span></div>
+   <div class="y-card"><h3>今月のSNS投稿（公開済）</h3><span class="y-big" data-draw="am-sns">—</span><span class="y-unit">件</span></div>
+   <div class="y-card"><h3>今月の施策ログ</h3><span class="y-big" data-draw="am-log">—</span><span class="y-unit">件</span></div>
+   <div class="y-card"><h3>今月の分析レポート</h3><span class="y-big" data-draw="am-an">—</span><span class="y-unit">件</span></div>
+  </div>
+  <div class="y-tools">
+   <select class="dash-select" data-draw="act-purpose" aria-label="目的"></select>
+   <select class="dash-select" data-draw="act-kind" aria-label="種類"></select>
+   <span class="y-count" data-draw="act-count">—</span>
+  </div>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>日付</th><th>種類</th><th>目的</th><th>チャネル</th><th>内容</th><th>詳細・結果</th></tr></thead>
+   <tbody data-draw="act-body"></tbody></table></div>
+ </section>
+
+ <!-- 公式LINE -->
+ <section id="line" data-page hidden>
+  <h1 class="y-h1">公式LINE</h1>
+  <p class="y-lede">【公式】株式会社YORISOI。見るのは選んだ期間の「友だち増加」です（合計は参考）。</p>
+  <div class="y-pks" data-draw="p-line"></div>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（公式LINE）</h3><ul class="y-nalist" data-draw="na-3" data-ch="公式LINE"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-card"><h3>友だち数の推移と日ごとの増加</h3>
+   <div class="y-legend"><span><i data-draw="lg6"></i>友だち数（左軸）</span><span><i data-draw="lg7"></i>前日からの増加（右軸）</span></div>
+   <div class="y-chart" data-draw="linechart"></div></div>
+  <h2 class="y-h2">月別</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>月</th><th>月末の友だち数</th><th>増加</th><th>ターゲットリーチ</th><th>リーチ増加</th><th>ブロック増加</th></tr></thead>
+   <tbody data-draw="line-month-body"></tbody></table></div>
+  <div class="y-note">LINE Official Account Manager（分析＞友だち）から2026/11/14に取得したファイルです（2026/8/1〜11/14）。友だち追加＝これまでの友だち数の累計、ターゲットリーチ＝ブロック等を除いた配信できる人数。</div>
+ </section>
+
+ <!-- 商談一覧 -->
+ <section id="deals" data-page hidden>
+  <h1 class="y-h1">商談一覧</h1>
+  <p class="y-lede">Notion商談DBのうち、商談日が選んだ期間内の行。金額の列は表示していません。</p>
+  <div class="y-pks" data-draw="p-deals"></div>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（商談）</h3><ul class="y-nalist" data-draw="na-4" data-ch="商談"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-tools">
+   <select class="dash-select" data-draw="deal-status" aria-label="ステータス"></select>
+   <select class="dash-select" data-draw="deal-kind" aria-label="問い合わせ区分"></select>
+   <span class="y-count" data-draw="deal-count">—</span>
+  </div>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>商談日時</th><th>会社名</th><th>ステータス</th><th>区分</th><th>流入経路</th><th>検討サービス</th><th>担当</th><th>失注理由</th><th>次回アクション</th></tr></thead>
+   <tbody data-draw="deals-body"></tbody></table></div>
+ </section>
+
+ <!-- 要フォロー -->
+ <section id="follow" data-page hidden>
+  <h1 class="y-h1">要フォロー</h1>
+  <p class="y-lede">着座・提案中で商談から3日以上たった行と、商談日を過ぎても「設定済」のままの行。追客ルールの目安（3・7・14日）を表示します。</p>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>商談日時</th><th>会社名</th><th>ステータス</th><th>経過日数</th><th>やること</th><th>担当</th><th>次回期限</th></tr></thead>
+   <tbody data-draw="follow-body"></tbody></table></div>
+ </section>
+
+ <!-- PR TIMES -->
+ <section id="pr" data-page hidden>
+  <h1 class="y-h1">PR TIMES</h1>
+  <p class="y-lede">PR TIMES管理画面のリリース別レポート（<b data-draw="pr-total">—</b> 本）。記事のPV・訪問者・転載サイト数は 2026/9/1〜11/14 の値、HP流入は今月のGA4（utm_source=prtimes）を記事番号で突き合わせています。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（PR TIMES）</h3><ul class="y-nalist" data-draw="na-2" data-ch="PR TIMES"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-pks" data-draw="p-pr"></div>
+  <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
+   <div class="y-card"><h3>記事PV合計（9/1〜11/14・管理画面）</h3><span class="y-big" data-draw="pr-pv">—</span></div>
+   <div class="y-card"><h3>転載サイト数の合計（9/1〜11/14）</h3><span class="y-big" data-draw="pr-rep">—</span></div>
+   <div class="y-card"><h3>PR TIMES経由のセッション（今月）</h3><span class="y-big" data-draw="pr-s">—</span></div>
+   <div class="y-card"><h3>PR TIMES経由のフォーム送信（今月）</h3><span class="y-big" data-draw="pr-c">—</span></div>
+  </div>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>掲載日時</th><th>No.</th><th>タイトル</th><th>PV</th><th>訪問者</th><th>転載</th><th>今月HP流入</th><th>今月フォーム送信</th></tr></thead>
+   <tbody data-draw="pr-body"></tbody></table></div>
+  <div class="y-note">PR TIMES管理画面（分析データ＞レポート＞プレスリリース別レポート）から2026/11/14に取得したファイルです。9月より前の配信もこの期間に見られた分だけ数えます。HP流入・送信は utm_campaign＝p＋記事番号 とみなして集計した推定です。UTM一覧と番号がずれている記事（例：p63⇔p64）があります。</div>
+ </section>
+
+ <!-- SNS -->
+ <section id="sns" data-page hidden>
+  <h1 class="y-h1">SNS投稿</h1>
+  <p class="y-lede">Postizに登録された法人向けアカウントの投稿（2026/11/1〜12/31）。公開済 <b data-draw="sns-pub">—</b> 件・予約 <b data-draw="sns-q">—</b> 件・下書き <b data-draw="sns-d">—</b> 件。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（SNS）</h3><ul class="y-nalist" data-draw="na-1" data-ch="SNS"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-pks" data-draw="p-sns"></div>
+  <div class="y-grid2" style="margin-bottom:var(--cds-gap-md)">
+   <div class="y-card"><h3>アカウント別の投稿数（選んだ期間）</h3>
+    <div class="y-tablewrap" style="border:0"><table class="y-table">
+     <thead><tr><th>アカウント</th><th>公開済</th><th>予約</th><th>下書き</th></tr></thead>
+     <tbody data-draw="sns-acc-body"></tbody></table></div></div>
+   <div class="y-card"><h3>プロフィールUTM経由のHP流入（今月・GA4）</h3>
+    <div class="y-tablewrap" style="border:0"><table class="y-table">
+     <thead><tr><th>utm_source</th><th>セッション</th><th>フォーム送信</th></tr></thead>
+     <tbody data-draw="sns-utm-body"></tbody></table></div>
+    <div class="y-note">計測ルール：SNSは投稿ごとではなくプロフィール欄のUTMでアカウント単位に計測。Xの閲覧数（インプレッション）は未接続です。</div></div>
+  </div>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>投稿日時</th><th>アカウント</th><th>状態</th><th>冒頭</th></tr></thead>
+   <tbody data-draw="sns-body"></tbody></table></div>
+ </section>
+
+ <!-- 流入 -->
+ <section id="traffic" data-page hidden>
+  <h1 class="y-h1">流入（GA4）</h1>
+  <p class="y-lede">yorisoi-hr.com の直近60日のセッションとフォーム送信（キーイベント）。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（HP）</h3><ul class="y-nalist" data-draw="na-0" data-ch="HP"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-pks" data-draw="p-ga"></div>
+  <div class="y-card"><h3>日別セッションとフォーム送信</h3>
+   <div class="y-legend"><span><i data-draw="lg2"></i>セッション</span><span><i data-draw="lg3"></i>フォーム送信</span></div>
+   <div class="y-chart" data-draw="gachart"></div></div>
+  <h2 class="y-h2">チャネル別（今月）</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>チャネル</th><th>セッション</th><th>フォーム送信</th></tr></thead>
+   <tbody data-draw="ga-ch-body"></tbody></table></div>
+ </section>
+
+ <!-- 検索 -->
+ <section id="seo" data-page hidden>
+  <h1 class="y-h1">検索（SEO）</h1>
+  <p class="y-lede">Googleサーチコンソール（yorisoi-hr.com）。今月のクリック <b data-draw="seo-c">—</b> 回・表示 <b data-draw="seo-i">—</b> 回。サーチコンソールは2〜3日遅れて反映されます。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（検索）</h3><ul class="y-nalist" data-draw="na-5" data-ch="検索"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-pks" data-draw="p-seo"></div>
+  <div class="y-card"><h3>日別のクリックと表示（直近60日）</h3>
+   <div class="y-legend"><span><i data-draw="lg4"></i>表示回数</span><span><i data-draw="lg5"></i>クリック</span></div>
+   <div class="y-chart" data-draw="scchart"></div></div>
+  <h2 class="y-h2">検索キーワード（直近28日・表示5回以上）</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>キーワード</th><th>種類</th><th>クリック</th><th>表示</th><th>平均順位</th></tr></thead>
+   <tbody data-draw="sc-body"></tbody></table></div>
+  <div class="y-note">種類は、社名・サービス名を含むものを「指名」、それ以外を「一般」として自動で分けています（送客・採用代行などの一般キーワードが、新しい法人リードの入口です）。</div>
+ </section>
+
+ <!-- Wantedly -->
+ <section id="wantedly" data-page hidden>
+  <h1 class="y-h1">Wantedly・候補者</h1>
+  <p class="y-lede">Wantedly管理画面（株式会社YORISOI）の直近30日。応募 <b data-draw="w-applies">—</b> 件・スカウト <b data-draw="w-scouts">—</b> 件。候補者は未対応 <b data-draw="w-unhandled">—</b> 人・対応中 <b data-draw="w-progress">—</b> 人です。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（Wantedly）</h3><ul class="y-nalist" data-draw="na-6" data-ch="Wantedly"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
+  <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
+   <div class="y-card"><h3>募集のPV（直近30日）</h3><span class="y-big" data-draw="w-pv">—</span></div>
+   <div class="y-card"><h3>会社ランキング</h3><span class="y-big" data-draw="w-rank">—</span><span class="y-unit">位</span>
+    <div class="y-sub">全 <span data-draw="w-rank-total">—</span> 社中</div></div>
+   <div class="y-card"><h3>公開中のストーリー</h3><span class="y-big" data-draw="w-st-count">—</span><span class="y-unit">本</span>
+    <div class="y-sub">PV合計 <span data-draw="w-st-pv">—</span></div></div>
+  </div>
+  <h2 class="y-h2">候補者</h2>
+  <div class="y-tools"><select class="dash-select" data-draw="cand-status" aria-label="状態"></select></div>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>応募日</th><th>候補者</th><th>年齢</th><th>現職種</th><th>応募した募集</th><th>状態</th><th>メモ</th></tr></thead>
+   <tbody data-draw="cand-body"></tbody></table></div>
+  <div class="y-note">公開ページのため、候補者名は番号に置き換えています。応募日は一覧の「n日前」から2026/11/14を基準に計算した日付です。対応はWantedlyの管理画面で行ってください。</div>
+  <h2 class="y-h2">募集</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>職種</th><th>募集タイトル</th><th>状態</th><th>最終編集</th><th>PV</th><th>応援</th><th>応募</th></tr></thead>
+   <tbody data-draw="wproj-body"></tbody></table></div>
+  <h2 class="y-h2">ストーリー</h2>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>公開日</th><th>タイトル</th><th>著者</th><th>PV</th><th>いいね</th></tr></thead>
+   <tbody data-draw="wstory-body"></tbody></table></div>
+ </section>
+
+ <!-- 分析 -->
+ <section id="analysis" data-page hidden>
+  <h1 class="y-h1">分析レポート</h1>
+  <p class="y-lede">Notion「分析レポート」。結論と次のアクション。</p>
+  <div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>分析日</th><th>タイトル</th><th>目的</th><th>ステータス</th><th>結論</th><th>次のアクション</th></tr></thead>
+   <tbody data-draw="analysis-body"></tbody></table></div>
+ </section>
+
+ <!-- 週次 -->
+ <section id="weekly" data-page hidden>
+  <h1 class="y-h1">週次定例</h1>
+  <p class="y-lede">Notion「週次定例レポート」。件数のみ（金額は扱いません）。</p>
+  <section class="wk" id="weekly">
+ <h2 class="y-h2">今週の定例（11/26〜12/2）<small>12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></h2>
+ <div class="wk-g"><div class="wk-t"><div class="wk-k">商談</div><div class="wk-v">7<small>件</small></div><span class="wk-d up">▲2（前週 5）</span><div class="wk-n">うちHP経由 5件</div></div><div class="wk-t"><div class="wk-k">着座</div><div class="wk-v">6<small>件</small></div><span class="wk-d up">▲2（前週 4）</span><div class="wk-n">当日リスケ1件を除く</div></div><div class="wk-t"><div class="wk-k">送客くん・採用くんの成約</div><div class="wk-v">0<small>件</small></div><span class="wk-d">前週と同じ</span><div class="wk-n"></div></div><div class="wk-t"><div class="wk-k">有効な問い合わせ</div><div class="wk-v">9<small>件</small></div><span class="wk-d dn">▼2（前週 11）</span><div class="wk-n">フォーム送信 34件のうち</div></div><div class="wk-t"><div class="wk-k">HPの流入</div><div class="wk-v">314<small></small></div><span class="wk-d up">▲28（前週 286）</span><div class="wk-n">セッション</div></div><div class="wk-t"><div class="wk-k">X経由（河本）</div><div class="wk-v">19<small></small></div><span class="wk-d up">▲15（前週 4）</span><div class="wk-n">11/26だけで13</div></div></div>
+ <div class="wk-alert"><b>一番の論点：</b>発注につながりそうな問い合わせのうち、KPIシートの商談一覧にない会社が <b>11社</b>（今週7社・前週4社）。12月の商談は実施3件＋予定2件＝5件／目標40件。</div>
+ <div class="wk-cols">
+  <div class="y-card"><h3 class="y-h3">前週との比較</h3><div class="wk-sc"><table class="cmp"><thead><tr><th>指標</th><th>前週<br>11/19〜25</th><th>今週<br>11/26〜12/2</th><th>差</th></tr></thead><tbody><tr><td data-l="指標">商談（その週に行ったもの）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>7</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">うち広報マーケ経由（HP）</td><td class="n" data-l="前週">5</td><td class="n" data-l="今週"><b>5</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">着座</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>6</b></td><td class="n" data-l="差">+2</td></tr><tr><td data-l="指標">送客くん・採用くんの成約</td><td class="n" data-l="前週">0</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">0</td></tr><tr><td data-l="指標">HPフォーム送信</td><td class="n" data-l="前週">47</td><td class="n" data-l="今週"><b>34</b></td><td class="n" data-l="差">-13</td></tr><tr><td data-l="指標">有効な問い合わせ</td><td class="n" data-l="前週">11</td><td class="n" data-l="今週"><b>9</b></td><td class="n" data-l="差">-2</td></tr><tr><td data-l="指標">HPの流入（セッション）</td><td class="n" data-l="前週">286</td><td class="n" data-l="今週"><b>314</b></td><td class="n" data-l="差">+28</td></tr><tr><td data-l="指標">検索経由</td><td class="n" data-l="前週">107</td><td class="n" data-l="今週"><b>112</b></td><td class="n" data-l="差">+5</td></tr><tr><td data-l="指標">X経由（河本プロフィール）</td><td class="n" data-l="前週">4</td><td class="n" data-l="今週"><b>19</b></td><td class="n" data-l="差">+15</td></tr><tr><td data-l="指標">PR TIMES経由</td><td class="n" data-l="前週">39</td><td class="n" data-l="今週"><b>22</b></td><td class="n" data-l="差">-17</td></tr><tr><td data-l="指標">転職.com 動画配信数</td><td class="n" data-l="前週">1</td><td class="n" data-l="今週"><b>0</b></td><td class="n" data-l="差">-1</td></tr></tbody></table></div></div>
+  <div class="y-card"><h3 class="y-h3">今週の商談（7件）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>日付</th><th>会社</th><th>経路</th><th>状態</th></tr></thead><tbody><tr><td data-l="日付">11/26</td><td data-l="会社">株式会社Xedge</td><td data-l="経路">サーカス経由（再商談）</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社NODE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社キャリアプランニング</td><td data-l="経路">HP</td><td data-l="状態">当日リスケ</td></tr><tr><td data-l="日付">11/30</td><td data-l="会社">株式会社Structured.</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社FAM</td><td data-l="経路">導入企業</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/1</td><td data-l="会社">株式会社LINKGATE</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr><tr><td data-l="日付">12/2</td><td data-l="会社">Eightキャリア株式会社</td><td data-l="経路">HP</td><td data-l="状態">着座</td></tr></tbody></table></div></div>
+ </div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">商談一覧にない有効な問い合わせ（11社）</h3><div class="wk-sc"><table class="stk"><thead><tr><th>問い合わせ日</th><th>会社</th><th>内容</th><th>優先</th></tr></thead><tbody><tr><td data-l="問い合わせ日">11/19・11/30</td><td data-l="会社"><b>Asset Business</b></td><td class="wrap" data-l="内容">送客くん。2回目の問い合わせで、12/1の商談を希望していた</td><td data-l="優先"><span class="wk-p hi">最優先</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>株式会社ZEKA</b></td><td class="wrap" data-l="内容">送客くん。料金がわかる資料の希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/26</td><td data-l="会社"><b>オールイン株式会社</b></td><td class="wrap" data-l="内容">送客くん。支援先への提案を検討</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/27</td><td data-l="会社"><b>医療法人社団Plexus</b></td><td class="wrap" data-l="内容">送客くん。2027年の事業立ち上げに向けて</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/30</td><td data-l="会社"><b>株式会社A-Doc</b></td><td class="wrap" data-l="内容">送客くん。ターゲットと料金を聞きたい</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>アイビーメディカル株式会社</b></td><td class="wrap" data-l="内容">医療・介護の人材紹介。資料請求</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">12/1</td><td data-l="会社"><b>株式会社KoKoKaRa</b></td><td class="wrap" data-l="内容">送客くん。少数からの導入を検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社明光キャリアパートナーズ</b></td><td class="wrap" data-l="内容">送客くん。導入検討・電話希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/19</td><td data-l="会社"><b>株式会社ナハト</b></td><td class="wrap" data-l="内容">送客くん。利用希望</td><td data-l="優先"><span class="wk-p ">高</span></td></tr><tr><td data-l="問い合わせ日">11/20</td><td data-l="会社"><b>ママル株式会社</b></td><td class="wrap" data-l="内容">送客くん。岡山県北での対応可否</td><td data-l="優先"><span class="wk-p ">中</span></td></tr><tr><td data-l="問い合わせ日">11/25</td><td data-l="会社"><b>株式会社ハンズグローバル</b></td><td class="wrap" data-l="内容">送客くん。前向きに検討</td><td data-l="優先"><span class="wk-p ">高</span></td></tr></tbody></table></div></div>
+ <div class="y-card" style="margin-top:12px"><h3 class="y-h3">次の一手（目標に効く順）</h3><ol><li>商談一覧にない有効な問い合わせ11社の対応状況を確認し、追いかける（Asset Businessを最優先）</li><li>有効な問い合わせは届いた日にKPIシートへ「対応中」で記入し、返信・日程調整の漏れを止める</li><li>Xの11/26の流入（13セッション）の元になった投稿をGrokで確認し、伸びた型を続ける</li><li>PR TIMES経由の減少分は、問い合わせにつながりやすい送客くん・採用くんのサービス発表で補う</li></ol></div>
+ <div class="wk-foot">商談・着座はKPIシートの商談一覧で、商談日がその週のもの（キャンセル・リスケは着座に含めない）。有効な問い合わせは、HPフォームの通知メールを1件ずつ読み、送客くん・採用くん・FCを利用したい問い合わせを数えたもの（営業・売り込み・取材・求職者は除く）。「商談一覧にない」はKPIシートに行がないという意味で、対応中で未記入の可能性もあります。流入はGA4。</div>
+</section>
+
+<div class="y-tablewrap"><table class="y-table">
+   <thead><tr><th>定例日</th><th>タイトル</th><th>対象期間</th><th>商談設定</th><th>着座</th><th>今月の着座累計</th><th>成約</th><th>ステータス</th></tr></thead>
+   <tbody data-draw="weekly-body"></tbody></table></div>
+ </section>
+
+ </div>
+</div>
+</div>
+
+<script src="data.js?v=1126f"></script>
+<script src="runtime.js?v=1126f"></script>
+<script src="base.js?v=1126f"></script>
+<script src="notion.js?v=1126f"></script>
+<script src="calc.js?v=1126f"></script>
+<script src="nav.js?v=1126f"></script>
+<script src="home.js?v=1126f"></script>
+<script src="lists.js?v=1126f"></script>
+<script src="extra.js?v=1126f"></script>
+<script src="wantedly.js?v=1126f"></script>
+<script src="map.js?v=1126f"></script>
+<script src="ui.js?v=1126f"></script>
+<script src="actions.js?v=1126f"></script>
+<script src="ux.js?v=1126f"></script>
+<script src="period.js?v=1126f"></script>
+<script src="report.js?v=1126f"></script>
+<script src="hp.js?v=1126f"></script>
+<script src="tc.js?v=1126f"></script>
+<script src="pmf.js?v=1126f"></script>
+<script>dash.drawAll();</script>
+<script src="hiring.js?v=1129d"></script>
+<script src="aio.js?v=1130a"></script>
+<script src="summary.js?v=1129d"></script>
+<script src="overview_data.js?v=1129e"></script>
+<script src="overview.js?v=1129f"></script>
+<script>(function(){try{var a=window.YSNAP&&window.YSNAP.at;if(!a)return;var e=document.querySelector("[data-snap-at]");if(e)e.textContent=a.slice(0,10).replace(/-/g,"/")+" "+a.slice(11,16);}catch(_){}})();</script>
+</body>
+</html>
