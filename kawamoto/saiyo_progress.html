@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>採用（CA）の進捗｜YORISOI</title>
+<style>
+html,body{margin:0;background:#f6f7f9}body{padding:16px}
+.w{font:14px/1.7 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color:#16181d;max-width:1040px;margin:0 auto}
+.hero{background:#fff;border:1px solid #e7e9ee;border-top:4px solid #e5484d;border-radius:18px;padding:20px 24px;margin-bottom:14px}
+.kick{font-size:11px;letter-spacing:.12em;color:#e5484d;font-weight:700}
+.hero h1{margin:2px 0 4px;font-size:24px;font-weight:800}
+.hero p{margin:0;color:#5b606a;font-size:13px}
+.big{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:20px;align-items:center;margin-top:16px}
+.goal .num{font-size:52px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.goal .num small{font-size:16px;color:#8b909a;font-weight:600;margin-left:6px}
+.goal .lab{font-size:12px;font-weight:700;color:#b42318;margin-bottom:6px}
+.goal .sub{font-size:12px;color:#5b606a;margin-top:6px}
+.seats{display:flex;gap:8px;margin-top:10px}.seats i{flex:1;height:12px;border-radius:6px;background:#f1d6d4}.seats i.on{background:#e5484d}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wk{border:1px solid #e7e9ee;border-radius:12px;padding:10px 12px;font-size:12px;background:#fff}
+.wk b{display:block;font-size:13px}
+.wk .t{color:#8b909a}
+.wk .s{margin-top:6px;font-weight:700}
+.wk.now{border-color:#e5484d;background:#fff6f6}
+.wk .s.ng{color:#c0392b}.wk .s.mut{color:#9aa0aa}
+section{background:#fff;border:1px solid #e7e9ee;border-radius:18px;padding:18px 22px;margin-bottom:14px}
+h2{font-size:17px;font-weight:800;margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{font-size:12px;font-weight:400;color:#8b909a}
+.lede{margin:0 0 14px;color:#5b606a;font-size:13px}
+/* funnel */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+.st{position:relative;padding:12px 14px 12px 22px;background:#f6f7f9;border-top:1px solid #e7e9ee;border-bottom:1px solid #e7e9ee}
+.st:first-child{border-left:1px solid #e7e9ee;border-radius:14px 0 0 14px;padding-left:14px}
+.st:last-child{border-right:1px solid #e7e9ee;border-radius:0 14px 14px 0}
+.st:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;transform:translateY(-50%);border:11px solid transparent;border-left-color:#f6f7f9;z-index:2}
+.st .h{font-size:12px;font-weight:700;color:#5b606a}
+.st .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+.st .v small{font-size:12px;color:#8b909a;font-weight:500;margin-left:3px}
+.st .d{font-size:11.5px;color:#5b606a;line-height:1.5}
+.st .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.ok{background:#e6f6ee;color:#167a4f}.ng{background:#fdecec;color:#c0392b}.wa{background:#fff4e0;color:#9a5b00}.gr{background:#eef0f3;color:#5b606a}
+.st.stop{background:#fff6f6}.st.stop:not(:last-child)::after{border-left-color:#fff6f6}
+/* channels */
+.chs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ch{border:1px solid #e7e9ee;border-radius:14px;padding:14px 16px}
+.ch-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ch-h b{font-size:15px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.kv div{background:#f6f7f9;border-radius:10px;padding:8px 10px}
+.kv span{display:block;font-size:11px;color:#8b909a}
+.kv b{font-size:18px;font-variant-numeric:tabular-nums}
+.ch h4{margin:8px 0 4px;font-size:12px;color:#5b606a}
+.ch ul{margin:0;padding-left:1.15em;font-size:13px}
+.ch ul li{margin:2px 0}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid #eef0f3;margin-left:8px}
+.tl li{position:relative;padding:0 0 14px 18px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #9aa0aa}
+.tl li.hot::before{border-color:#e5484d;background:#e5484d}
+.tl .dt{font-size:12px;font-weight:700;color:#8b909a;margin-right:8px}
+.tl .ch2{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:#eef0f3;color:#5b606a;margin-right:6px}
+.tl p{margin:2px 0 0;font-size:12.5px;color:#5b606a}
+/* todo */
+.todo{width:100%;border-collapse:collapse;font-size:13px}
+.todo th{background:#f6f7f9;text-align:left;padding:8px 10px;font-size:12px;color:#5b606a;white-space:nowrap}
+.todo td{padding:9px 10px;border-top:1px solid #eef0f3;vertical-align:top}
+.sc{overflow-x:auto;border:1px solid #e7e9ee;border-radius:14px}
+.note{font-size:12px;color:#8b909a;line-height:1.7;margin-top:10px}
+.guess{color:#9a5b00;font-weight:700}
+@media (max-width:760px){
+ body{padding:10px}.hero,section{padding:16px}
+ .big{grid-template-columns:1fr}.weeks{grid-template-columns:repeat(2,1fr)}
+ .flow{grid-template-columns:1fr;gap:6px}
+ .st,.st:first-child,.st:last-child{border:1px solid #e7e9ee;border-radius:12px;padding:10px 14px}
+ .st::after{display:none}
+ .chs{grid-template-columns:1fr}
+}
+</style></head>
+<body><div class="w">
+
+<header class="hero">
+ <div class="kick">役員向け｜採用の進み具合</div>
+ <h1>CA（キャリアアドバイザー）採用の進捗</h1>
+ <p>目標：2026年12月末までに累計4名。窓口：Indeed・Wantedly・スレッド・採用LINE。2026/12/04 12時時点。</p>
+ <div class="big">
+  <div class="goal">
+   <div class="lab">採用決定</div>
+   <div class="num">0<small>／ 4名</small></div>
+   <div class="seats"><i></i><i></i><i></i><i></i></div>
+   <div class="sub">12/31まで残り27日。毎週1名ずつ決めるペースが必要</div>
+  </div>
+  <div class="weeks">
+   <div class="wk now"><b>12/3〜12/9</b><span class="t">今週</span><div class="s ng">目安 1名 → 0名</div></div>
+   <div class="wk"><b>12/10〜12/16</b><span class="t">来週</span><div class="s mut">目安 累計2名</div></div>
+   <div class="wk"><b>12/17〜12/23</b><span class="t"></span><div class="s mut">目安 累計3名</div></div>
+   <div class="wk"><b>12/24〜12/31</b><span class="t">期限</span><div class="s mut">目安 累計4名</div></div>
+  </div>
+ </div>
+</header>
+
+<section>
+ <h2>どこまで進んでいるか<small>CAの選考の流れ・全窓口の合計</small></h2>
+ <p class="lede">知ってもらう → 応募 → 面接 → 内定 → 採用決定 の順に、いまの数を並べています。<b>止まっているのは「面接」より先</b>で、面接・内定の記録がまだありません。</p>
+ <div class="flow">
+  <div class="st"><div class="h">① 知ってもらう</div><div class="v">7,383<small>閲覧</small></div><div class="d">スレッド30日の閲覧数。Wantedly CA募集のPVは30日で112</div><span class="tag ok">動いている</span></div>
+  <div class="st"><div class="h">② 応募・問い合わせ</div><div class="v">5<small>件/30日</small></div><div class="d">Indeed 3・Wantedly 2。採用LINEの友だちは27人</div><span class="tag wa">少ない</span></div>
+  <div class="st stop"><div class="h">③ 面接</div><div class="v">1<small>件</small></div><div class="d">今日12/4にIndeed応募者1名と面接予定。それ以前は記録なし</div><span class="tag ng">記録なし</span></div>
+  <div class="st stop"><div class="h">④ 内定</div><div class="v">—</div><div class="d">記録なし</div><span class="tag ng">記録なし</span></div>
+  <div class="st stop"><div class="h">⑤ 採用決定</div><div class="v">0<small>／4名</small></div><div class="d">Indeedの「入社決定」も0名</div><span class="tag ng">未達</span></div>
+ </div>
+ <div class="note">①はスレッドのアカウント全体の閲覧数で、採用以外の投稿の分も含みます。③の面接1件は、応募者からのIndeedのメッセージで確認したものです。8〜9月のIndeed応募者（累計60名）の面接・内定の結果はまだ集計していません。</div>
+</section>
+
+<section>
+ <h2>窓口ごとの進み具合と、やっていること</h2>
+ <p class="lede">数字は各管理画面から12/4に取ったものです。</p>
+ <div class="chs">
+
+  <div class="ch">
+   <div class="ch-h"><b>Indeed</b><span class="pill ok">応募の中心</span></div>
+   <div class="kv"><div><span>応募（30日）</span><b>3</b></div><div><span>応募（累計）</span><b>60</b></div><div><span>入社決定</span><b>0</b></div></div>
+   <h4>やっていること</h4>
+   <ul><li>8/28からCA求人を掲載中（スポンサー求人）</li><li>応募者には全員連絡済み（連絡済29・見送り31）</li><li>11/27・11/28・12/3に新しい応募。今日1名と面接予定</li></ul>
+   <h4>止まっていること</h4>
+   <ul><li>応募は8〜9月に集中し、11月以降は月数件</li><li>原稿は8月のまま</li></ul>
+  </div>
+
+  <div class="ch">
+   <div class="ch-h"><b>Wantedly</b><span class="pill wa">返信待ち</span></div>
+   <div class="kv"><div><span>CA応募（30日）</span><b>2</b></div><div><span>CA募集PV（30日）</span><b>112</b></div><div><span>未対応の候補者</span><b>13</b></div></div>
+   <h4>やっていること</h4>
+   <ul><li>11/26にCA募集を書き換え（「キャリアアドバイザー募集」）</li><li>CA育成などのストーリーを11本公開</li></ul>
+   <h4>止まっていること</h4>
+   <ul><li>候補者13人が全員未対応（CA以外の募集への応募）</li><li>CAの応募2件が候補者一覧に出ていない</li><li>スカウトは30日で0件</li></ul>
+  </div>
+
+  <div class="ch">
+   <div class="ch-h"><b>スレッド（@yorisoi_hr.jp）</b><span class="pill ok">発信中</span></div>
+   <div class="kv"><div><span>閲覧（30日）</span><b>7,383</b></div><div><span>フォロワー</span><b>404</b></div><div><span>CA募集投稿</span><b>2本</b></div></div>
+   <h4>やっていること</h4>
+   <ul><li>11/26 CA募集を投稿して固定表示：閲覧977・プロフィールへのアクセス170・いいね18</li><li>12/4 CA募集を再投稿（Indeedも案内）：閲覧19（投稿から45分）</li><li>どちらの投稿も、コメント欄から採用LINEへ案内</li><li>12/2 広報・マーケ担当の募集も投稿</li></ul>
+   <h4>止まっていること</h4>
+   <ul><li>スレッドから応募・LINE登録した人数がまだ測れていない</li></ul>
+  </div>
+
+  <div class="ch">
+   <div class="ch-h"><b>採用LINE（(株)YORISOI_採用チーム）</b><span class="pill gr">受け皿</span></div>
+   <div class="kv"><div><span>友だち（有効）</span><b>27</b></div><div><span>友だち追加（累計）</span><b>34</b></div><div><span>ブロック</span><b>7</b></div></div>
+   <h4>やっていること</h4>
+   <ul><li>スレッドの募集投稿から誘導中（@102tscgx）</li><li>個別チャットで対応（今日もチャットあり）</li></ul>
+   <h4>止まっていること</h4>
+   <ul><li>友だちは11/27〜12/3で増えていない（34→34）</li><li>一斉配信は今月まだ使っていない</li></ul>
+  </div>
+
+ </div>
+</section>
+
+<section>
+ <h2>これまでにやったこと<small>新しい順</small></h2>
+ <ul class="tl">
+  <li class="hot"><span class="dt">12/4</span><span class="ch2">Indeed</span>応募者1名と面接（予定）</li>
+  <li class="hot"><span class="dt">12/4</span><span class="ch2">スレッド</span>CA募集を再投稿。Indeed・Wantedly・採用LINEへの導線を追加</li>
+  <li><span class="dt">12/3</span><span class="ch2">Indeed</span>CAの新規応募1件</li>
+  <li><span class="dt">12/2</span><span class="ch2">スレッド</span>広報・マーケ担当の募集を投稿</li>
+  <li><span class="dt">11/27〜28</span><span class="ch2">Indeed</span>CAの新規応募2件</li>
+  <li><span class="dt">11/26</span><span class="ch2">スレッド</span>CA募集を投稿して固定表示。採用LINEへ誘導<p>閲覧977・プロフィールへのアクセス170</p></li>
+  <li><span class="dt">11/26</span><span class="ch2">Wantedly</span>CA募集を「キャリアアドバイザー募集」に書き換え<p>その日にPVが一時的に伸びた</p></li>
+  <li><span class="dt">10/23</span><span class="ch2">Wantedly</span>ストーリー「入社2週間で内定承諾を支援。CA育成とは」を公開</li>
+  <li><span class="dt">10/21〜</span><span class="ch2">Wantedly</span>CA・広報・事務などの募集を作成</li>
+  <li><span class="dt">8/28</span><span class="ch2">Indeed</span>CA求人の掲載を開始<p>8〜9月に応募が集中（累計60名）</p></li>
+ </ul>
+</section>
+
+<section>
+ <h2>これからやること<small>12月末に4名に効く順</small></h2>
+ <div class="sc"><table class="todo"><thead><tr><th>いつまで</th><th>やること</th><th>窓口</th><th>状態</th></tr></thead><tbody>
+  <tr><td>今日</td><td>12/4の面接の結果を記録し、次の選考を決める</td><td>Indeed</td><td><span class="pill wa">進行中</span></td></tr>
+  <tr><td>今週</td><td>直近の応募2名（11/27・11/28）の面接日程を確定する</td><td>Indeed</td><td><span class="pill wa">進行中</span></td></tr>
+  <tr><td>今週</td><td>8〜9月の応募60名の結果（面接・内定・辞退）を集計し、もう一度声をかけられる人を洗い出す</td><td>Indeed</td><td><span class="pill gr">未着手</span></td></tr>
+  <tr><td>今週</td><td>CA応募2件の状況を確認し、未対応13人に一次返信する</td><td>Wantedly</td><td><span class="pill gr">未着手</span></td></tr>
+  <tr><td>今週</td><td>採用LINEの友だち27人に、CA募集と面談の案内を送る（送る前に内容を確認）</td><td>採用LINE</td><td><span class="pill gr">未着手</span></td></tr>
+  <tr><td>来週まで</td><td>スレッドのCA募集を週2本続け、採用LINEの増えた人数を毎週数える</td><td>スレッド</td><td><span class="pill wa">進行中</span></td></tr>
+  <tr><td>来週まで</td><td>IndeedのCA求人の原稿を「谷脇さんのような人」に合わせて書き直す</td><td>Indeed</td><td><span class="pill gr">未着手</span></td></tr>
+  <tr><td>毎週水曜</td><td>面接・内定・採用決定の数をKPIシート「⑤CA採用_週次KPI」に記録し、このページを更新する</td><td>全体</td><td><span class="pill gr">未着手</span></td></tr>
+ </tbody></table></div>
+ <div class="note"><span class="guess">推測</span> いまの新しい応募は30日で5件のため、新規だけで4名は厳しい可能性があります。8〜9月のIndeed応募者への声かけと、採用LINEの友だちへの案内を優先しています。</div>
+</section>
+
+<div class="note">データの出どころ（2026/12/04取得）：Indeed管理画面（株式会社YORISOI）の求人一覧・応募者一覧／Wantedly管理画面（株式会社YORISOI）のホーム・募集・候補者・アナリティクス／スレッド（@yorisoi_hr.jp）のインサイトと投稿ごとのインサイト／LINE公式アカウント「(株)YORISOI_採用チーム」（@102tscgx）のホーム。面接・内定・採用決定はKPIシート「⑤CA採用_週次KPI」に記録していく予定です（まだ記入なし）。候補者名は載せていません。<a href="saiyo.html">採用ダッシュボード</a></div>
+</div></body></html>

@@ -1,8 +1,8 @@
 // ---------- 採用目標（CA）：広報マーケのダッシュボードと役員向け定例レポートで共通 ----------
 window.YHIRE = {
-  asof: '2026/11/26',
+  asof: '2026/12/04',
   goal: 4, deadline: '2026年12月末', role: 'CA（キャリアアドバイザー）',
-  persona: '谷脇さんのような人', channels: ['Wantedly', 'Indeed'],
+  persona: '谷脇さんのような人', channels: ['Indeed', 'Wantedly', 'スレッド', '採用LINE'],
   months: [
     {month: '11月', target: '12月末までに累計4名（採用活動を開始）'},
     {month: '12月', target: '累計4名の採用決定'}
@@ -11,13 +11,18 @@ window.YHIRE = {
   hires: [],
   // 採用の進み具合（記録が始まったら更新）
   funnel: [
-    {channel: 'Wantedly', item: 'CA/キャリアコンサルタントの募集', value: '直近30日 PV172・応募1', note: '11/14時点・管理画面'},
-    {channel: 'Indeed', item: 'CAの求人', value: '—', note: 'データ未接続'}
+    {channel: 'Wantedly', item: 'CA募集（キャリアアドバイザー、11/26に改訂）', value: '直近30日 PV112・応募2（累計 PV266・応募3）', note: '12/4時点・管理画面'},
+    {channel: 'Wantedly', item: '会社全体', value: '直近30日 募集PV494・応募9・スカウト0', note: '12/4時点・管理画面'},
+    {channel: 'スレッド', item: 'CA募集投稿（11/26固定・12/4）', value: '11/26投稿 閲覧977・プロフィールへのアクセス170', note: '12/4時点・投稿のインサイト'},
+    {channel: '採用LINE', item: '(株)YORISOI_採用チーム', value: '友だち27人（追加34・ブロック7）', note: '12/3時点・管理画面'},
+    {channel: 'Indeed', item: 'キャリアアドバイザー（8/28〜掲載）', value: '直近30日 応募3・累計 応募60（入社決定0・見送り31）', note: '12/4時点・管理画面'}
   ],
   next: [
-    'Wantedlyの「CA/キャリアコンサルタント」募集を、谷脇さんのような人に届く内容（仕事内容・育成・働き方）に書き換える',
-    'IndeedにCAの求人を掲載し、応募の窓口をそろえる',
-    '応募・面接・内定・採用決定の件数を週ごとに記録する'
+    'Indeedの直近の応募3名の選考を進める（12/4に面接1件の予定）',
+    'Indeedの累計60名の選考結果（面接・内定・辞退）を⑤タブに記録する',
+    'WantedlyのCA応募2件の状況を確かめ、未対応13人に一次返信する',
+    'IndeedのCA求人（8/28掲載のまま）の原稿と予算を見直す',
+    'CA向けにWantedlyのスカウトを再開する（直近30日0件）'
   ]
 };
 
@@ -58,7 +63,7 @@ window.YHIRE = {
     const ol = el('ol'); H.next.forEach((n) => ol.append(el('li', null, n)));
     right.append(t1, t2, el('div', 'note', '次にやること'), ol);
     const grid = el('div', 'y-hire-grid'); grid.append(goal, right);
-    box.append(head, grid, el('div', 'note', '採用決定の数は、決まった人を記録した分だけ数えます（いまは記録なし）。Indeedの応募数はまだ取り込めていません。'));
+    box.append(head, grid, el('div', 'note', '採用決定の数は、決まった人を記録した分だけ数えます（いまは記録なし）。Indeedの応募は掲載開始（8/28）からの累計です。'));
   };
   const go = () => document.querySelectorAll('[data-hire]').forEach(render);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
