@@ -1,0 +1,68 @@
+/* ---------- 見た目の仕上げ（2026/12/5）：PC・スマホ共通。ダッシュボードと定例レポートの両方で読み込む ---------- */
+:root{--u-bg:#f5f6f8;--u-line:#e6e8ec;--u-ink:#14161a;--u-sub:#5b616b;--u-mute:#8b909a;--u-navy:#1e3a8a;--u-head:#f7f8fa}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,select,input{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif}
+
+/* 見出しと本文 */
+.y-h1{letter-spacing:.01em}
+.y-h2{letter-spacing:.01em}
+.y-lede{color:var(--u-sub);line-height:1.75}
+.y-note{color:var(--u-mute);font-size:12px;line-height:1.7}
+
+/* カード：影と角を控えめにそろえる */
+.y-card{border-radius:16px!important;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;border-color:var(--u-line)!important}
+.y-sum-c{border-radius:14px!important;border-top-width:3px!important;transition:box-shadow .15s,transform .15s}
+.y-sum-c:hover{transform:translateY(-1px)}
+.y-sum-c.warn{background:#fff!important}
+.y-pk{border-radius:14px!important}
+.y-pk.y-key,.y-r-pc{background:#fff!important}
+
+/* 表：見出しを固定・短い項目は折り返さない・縞模様で読みやすく */
+.y-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--u-line);border-radius:12px;background:#fff}
+.y-tablewrap>.y-table{margin:0}
+.y-table th{background:var(--u-head)!important;color:var(--u-sub)!important;font-weight:700!important;font-size:12px!important;padding:10px 12px!important;white-space:nowrap}
+.y-table td{padding:10px 12px!important;font-size:13.5px;line-height:1.55!important}
+.y-table td.u-nw{white-space:nowrap}
+.y-table tbody tr:nth-child(even) td{background:#fbfbfc}
+.y-table tbody tr:hover td{background:#f3f5fa!important}
+.y-table tbody tr:last-child td{border-bottom:0}
+
+/* 上の「何時点のデータか」の帯 */
+.y-snap{font-size:12.5px!important;line-height:1.65!important;border-radius:12px!important}
+
+/* ボタン・バッジ */
+.y-btn{border-radius:12px!important;transition:background .15s,box-shadow .15s}
+.y-btn:focus-visible,.y-nav button:focus-visible,.y-sum-c:focus-visible{outline:2px solid var(--u-navy);outline-offset:2px}
+
+/* 期間の切り替え */
+.y-pbar{border-radius:14px!important}
+
+/* ---------- スマホ ---------- */
+@media (max-width:760px){
+  .y-main{padding:14px 12px 32px!important}
+  .y-h1{font-size:24px!important;line-height:1.3!important}
+  .y-h2{font-size:17px!important}
+  .y-card{padding:16px 14px!important;border-radius:14px!important}
+  .y-lede{font-size:14px!important}
+  /* 帯は2行に畳み、タップで全文 */
+  .y-snap{position:relative;max-height:calc(12.5px * 1.65 * 2);overflow:hidden;cursor:pointer;padding:9px 12px 0!important;border-bottom-width:9px!important;border-bottom-color:#fff7e6!important;box-shadow:0 1px 0 #f3d9a6;margin:0 0 8px!important}
+  .y-snap::after{content:"▼ 全文";position:absolute;right:8px;bottom:6px;padding:0 4px 0 18px;font-size:11px;font-weight:700;color:#8a6d2a;background:linear-gradient(90deg,rgba(255,247,230,0),#fff7e6 14px)}
+  .y-snap.u-open{max-height:none;padding-bottom:9px!important;border-bottom-width:1px!important;border-bottom-color:#f3d9a6!important;box-shadow:none}
+  .y-snap.u-open::after{content:none}
+  /* 数字のカードは2列 */
+  .y-sum-g{grid-template-columns:1fr 1fr!important;gap:8px!important}
+  .y-sum-c{padding:12px!important}
+  .y-sum-c .v b{font-size:24px!important}
+  /* 表：1列目を左に固定して横にスクロール */
+  .y-table td,.y-table th{font-size:12.5px!important;padding:8px 10px!important}
+  .y-table th:first-child,.y-table td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--u-line)}
+  .y-table th:first-child{background:var(--u-head)!important;z-index:2}
+  .y-table tbody tr:nth-child(even) td:first-child{background:#fbfbfc}
+  .y-tablewrap{border-radius:10px;margin-left:-2px;margin-right:-2px}
+  /* 横並びのボタンは押しやすい大きさに */
+  .y-actions{gap:8px!important;flex-wrap:wrap}
+  .y-actions .y-btn{flex:1 1 auto;justify-content:center;text-align:center;padding:11px 12px!important}
+  .y-pbar{padding:8px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.y-sum-c{transition:none}.y-sum-c:hover{transform:none}}

@@ -87,9 +87,9 @@
 <td class="${m.won === bestW && m.won ? 'best' : ''}">${n(m.won)}</td><td>${n(m.won25)}</td><td>${pct(m.won, m.seated)}</td><td class="${m.amount === bestA && m.amount ? 'best' : ''}">${man(m.amount)}${m.won && m.amount_n < m.won ? `<span class="m" style="margin-left:4px">（${m.amount_n}/${m.won}件）</span>` : ''}</td></tr>`;
     });
     h += `<tr class="tot"><td>合計</td><td>${n(Tt.meetings)}</td><td>${val(Tt.meetings, V)}</td><td>${n(Tt.seated)}</td><td>${val(Tt.seated, V)}</td><td>${n(Tt.won)}</td><td>${n(Tt.won25)}</td><td>${pct(Tt.won, Tt.seated)}</td><td>${man(Tt.amount)}</td></tr></tbody></table></div>
-<div class="y-ov-note">商談設定の価値・着座の価値＝件数 × 1件${V[0]}〜${V[1]}万円（月次レポートの「着座の価値」と同じ単価）。契約金額はNotion商談DB（11月はKPIシートの契約法人一覧）で金額が記録されている成約のみの合計で、送客くんの多くは未記録のため実際より少なく出ています。（ ）内は「金額の記録がある件数／成約件数」。</div></div>
+<div class="y-ov-note">商談設定の価値・着座の価値＝件数 × 1件${V[0]}〜${V[1]}万円（月次レポートの「着座の価値」と同じ単価）。契約金額は商談DB（データシート）（11月はKPIシートの契約法人一覧）で金額が記録されている成約のみの合計で、送客くんの多くは未記録のため実際より少なく出ています。（ ）内は「金額の記録がある件数／成約件数」。</div></div>
 <div class="y-ov-box"><h3>これまでの流れ</h3><div class="y-ov-ph">${D.phases.map((p) => `<div class="y-ov-p"><small>${esc(p.when)}</small><b>${esc(p.title)}</b><p>${esc(p.text)}</p></div>`).join('')}</div></div>
-<div class="y-ov-box"><h3>経路別の成績<small>Notion商談DB（法人）・3月〜</small></h3><div class="y-ov-tw"><table class="y-ov-t"><thead><tr><th>経路</th><th>商談</th><th>着座</th><th>成約</th><th>着座→成約</th></tr></thead><tbody>
+<div class="y-ov-box"><h3>経路別の成績<small>商談DB（データシート）（法人）・3月〜</small></h3><div class="y-ov-tw"><table class="y-ov-t"><thead><tr><th>経路</th><th>商談</th><th>着座</th><th>成約</th><th>着座→成約</th></tr></thead><tbody>
 ${D.channels.slice().sort((a, b) => b.won - a.won).map((c) => `<tr><td>${esc(c.name)}</td><td>${n(c.meetings)}</td><td>${n(c.seated)}</td><td>${n(c.won)}</td><td class="${c.seated && c.won / c.seated >= 0.3 ? 'best' : ''}">${pct(c.won, c.seated)}</td></tr>`).join('')}
 </tbody></table></div>
 <h3 style="margin-top:16px">月別の商談の経路<small>商談日の月で集計（11月はKPIシート）</small></h3><div class="y-ov-tw"><table class="y-ov-t"><thead><tr><th>月</th>${D.channels.map((c) => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>

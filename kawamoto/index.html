@@ -149,6 +149,8 @@ body{padding:16px}
 <link rel="stylesheet" href="mobile.css?v=1129f">
 
 
+
+
 <style id="wk-css">
 .wk{margin:0 0 22px}.wk .y-h2 small{display:block;font-size:12px;color:#8b909a;font-weight:400;margin-top:2px}
 .wk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 14px}
@@ -168,6 +170,8 @@ body{padding:16px}
 </style>
 <style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
 <style id="ysw-css">.y-sw{display:flex;align-items:center;gap:6px;margin:2px 10px;padding:9px 12px;border-radius:10px;border:1px dashed #cbd5e1;color:#0f766e;font-weight:700;font-size:13.5px;text-decoration:none}.y-sw:hover{background:#f0fdfa;border-color:#0f766e}@media (max-width:760px){.y-sw{flex:0 0 auto;margin:0;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:13px}}</style>
+<link rel="stylesheet" href="ui2.css?v=1205a">
+<script defer src="ui2.js?v=1205a"></script>
 </head>
 <body>
 <div class="y-snap"><span data-snap-at>2026/11/30 10:17</span> 時点のデータです。商談・成約は【①広報・マーケKPI】シート、HP・検索はGA4・サーチコンソール、SNSはPostizから取得しています。公式LINE・PR TIMES・Wantedlyは11/14時点。Wantedlyの候補者名は伏せています。<a href="report.html" style="color:#b42318;font-weight:700;margin-left:6px">広報マーケ 定例レポートを見る →</a></div>
@@ -402,7 +406,7 @@ body{padding:16px}
    <div><div class="y-date" data-draw="today">—</div><h1 class="y-h1">ホーム</h1></div>
    <div class="y-actions">
     <a class="y-btn" href="#map">🎯 施策マップを見る</a>
-    <a class="y-btn primary" href="https://app.notion.com/p/2b51a43c68ea4b758057553064a5f2bf" target="_blank" rel="noopener">＋ 商談を登録</a>
+    <a class="y-btn primary" href="https://docs.google.com/spreadsheets/d/10idx57IE6GjOlY2KGsp8nuHLK3e0jmMkjrOeRrn5nXM/edit#gid=1471313298" target="_blank" rel="noopener">＋ 商談を登録</a>
    </div>
   </div>
   <p class="y-lede" data-draw="p-lede"></p>
@@ -431,7 +435,7 @@ body{padding:16px}
   <div class="y-chs" data-draw="chstrip"></div>
 
   <h2 class="y-h2" id="next"><span>ネクストアクション <small>優先度順・上位5件</small></span><button class="y-linkbtn" data-go="actions">すべて見る →</button></h2>
-  <div class="y-card"><ul class="y-nalist" data-draw="na-home" data-limit="5"></ul><div class="y-note">事実欄はGA4・Notion・Postiz・PR TIMES・LINE・Wantedlyの実データ、アクション欄はルールによる提案です。高＝今月の着座・成約に直結／中＝来月以降のリード／低＝計測・整備。</div></div>
+  <div class="y-card"><ul class="y-nalist" data-draw="na-home" data-limit="5"></ul><div class="y-note">事実欄はGA4・データシート・Postiz・PR TIMES・LINE・Wantedlyの実データ、アクション欄はルールによる提案です。高＝今月の着座・成約に直結／中＝来月以降のリード／低＝計測・整備。</div></div>
 
 
   <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
@@ -439,7 +443,7 @@ body{padding:16px}
     <div class="y-cardhead"><h3>ファネル<small data-draw="f-summary"></small></h3>
      <div class="y-seg" role="group" aria-label="期間"><button data-fseg="all" aria-pressed="false">全期間</button><button data-fseg="month" aria-pressed="true">選択期間</button></div></div>
     <div class="y-funnel" data-draw="funnel"></div>
-    <div class="y-note">右の%は、ひとつ前の段階からの移行率。フォーム送信はGA4のキーイベントで、営業・求職者も含むため商談設定より大きくなります。商談以降はNotion商談DB（問い合わせ区分＝法人）。成約と「送客くん・採用くん」は成約日の月（未入力なら商談日の月）で数えます。</div>
+    <div class="y-note">右の%は、ひとつ前の段階からの移行率。フォーム送信はGA4のキーイベントで、営業・求職者も含むため商談設定より大きくなります。商談以降は商談DB（データシート）（問い合わせ区分＝法人）。成約と「送客くん・採用くん」は成約日の月（未入力なら商談日の月）で数えます。</div>
    </div>
    <div class="y-card" id="todo"><h3>今日やること（要フォロー） <span class="y-count" data-draw="todo-count">—</span></h3>
     <ul class="y-todo" data-draw="todo"></ul>
@@ -597,7 +601,7 @@ body{padding:16px}
    <p>送客くん・採用くんはお金を払う顧客が複数いて、サービスとして提供もできている（PSF・SPFは通過）。大手からも自発的な問い合わせが来はじめています。一方で、PMFの判定に必要な「顧客の定着（継続率）」「満足度（NPS・ショーン・エリステスト）」をまだ測っていないため、PMF達成とは言い切れません。段階の判定はClaudeの推測です。</p></div>
   <div class="y-pmf-ladder" data-draw="pmf-ladder" data-source="pmf_stages"></div>
   <div class="y-pks" style="margin-top:var(--cds-gap-md)">
-   <div class="y-pk t-navy"><div class="y-pk-l">法人の商談設定（全期間）</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="meetings" data-source="pmf_deals" data-field="meetings" data-row="0">—</b><span>件</span></div><div class="y-sub">Notion商談DB</div></div>
+   <div class="y-pk t-navy"><div class="y-pk-l">法人の商談設定（全期間）</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="meetings" data-source="pmf_deals" data-field="meetings" data-row="0">—</b><span>件</span></div><div class="y-sub">商談DB（データシート）</div></div>
    <div class="y-pk t-navy"><div class="y-pk-l">着座</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="seated" data-source="pmf_deals" data-field="seated" data-row="0">—</b><span>件</span></div></div>
    <div class="y-pk t-green"><div class="y-pk-l">成約</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="won" data-source="pmf_deals" data-field="won" data-row="0">—</b><span>件</span></div><div class="y-sub">採用くん <span data-draw="pmf-d" data-f="won_saiyo" data-source="pmf_deals" data-field="won_saiyo" data-row="0">—</span>・送客くん <span data-draw="pmf-d" data-f="won_soukyaku" data-source="pmf_deals" data-field="won_soukyaku" data-row="0">—</span></div></div>
    <div class="y-pk t-green"><div class="y-pk-l">着座→成約率</div><div class="y-pk-v"><b data-draw="pmf-d" data-f="rate" data-source="pmf_deals" data-field="rate" data-row="0">—</b><span>%</span></div></div>
@@ -609,7 +613,7 @@ body{padding:16px}
 
   <h2 class="y-h2" id="pmf-next-h">次にやること（PMF達成 → GTM へ）<small>広報マーケで進める順</small></h2>
   <div class="y-card"><ul class="y-nalist" data-draw="pmf-next" data-source="pmf_next"></ul></div>
-  <div class="y-note">出典：HPフォーム通知メール（Gmail・HomuPa!）を1件ずつ分類、GA4のフォーム送信（月別）、Notion商談DB（法人）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。問い合わせの分類はClaudeに「問い合わせを更新」と頼むと最新にします。</div>
+  <div class="y-note">出典：HPフォーム通知メール（Gmail・HomuPa!）を1件ずつ分類、GA4のフォーム送信（月別）、商談DB（データシート）（法人）。大手・上場系の区分は各社の公開情報で確認。段階の判定と次にやることはClaudeの推測・提案です。問い合わせの分類はClaudeに「問い合わせを更新」と頼むと最新にします。</div>
  </section>
 
 
@@ -627,7 +631,7 @@ body{padding:16px}
   <div class="y-pks y-r-cards" data-draw="r-cards"></div>
   <h2 class="y-h2">月別の推移<small>行をクリックするとその月に切り替わります</small></h2>
   <div data-draw="r-trend"></div>
-  <div class="y-note">商談・成約はNotion商談DB（法人）。着座と商談設定は商談日の月、成約と送客くん・採用くんは成約日の月で数えます。HP・SNS・PR TIMESの流入はGA4、検索はサーチコンソール、公式LINEは管理画面から取得した日別データです。PR TIMESの配信本数は配信日の月で数えます。</div>
+  <div class="y-note">商談・成約は商談DB（データシート）（法人）。着座と商談設定は商談日の月、成約と送客くん・採用くんは成約日の月で数えます。HP・SNS・PR TIMESの流入はGA4、検索はサーチコンソール、公式LINEは管理画面から取得した日別データです。PR TIMESの配信本数は配信日の月で数えます。</div>
  </section>
 
  <!-- ネクストアクション -->
@@ -640,7 +644,7 @@ body{padding:16px}
  <!-- 施策の実施履歴 -->
  <section id="activities" data-page hidden>
   <h1 class="y-h1">施策の実施履歴</h1>
-  <p class="y-lede">「いつ・何をやったか」を日付順に並べた履歴です（施策ごとの数字はホームの施策マップ）。Notionの施策ログ、PR TIMESの配信、法人向けSNSの公開投稿（日×アカウントでまとめ）、分析レポートが入ります。</p>
+  <p class="y-lede">「いつ・何をやったか」を日付順に並べた履歴です（施策ごとの数字はホームの施策マップ）。データシートの施策ログ、PR TIMESの配信、法人向けSNSの公開投稿（日×アカウントでまとめ）、分析レポートが入ります。</p>
   <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
    <div class="y-card"><h3>今月のPR配信</h3><span class="y-big" data-draw="am-pr">—</span><span class="y-unit">本</span></div>
    <div class="y-card"><h3>今月のSNS投稿（公開済）</h3><span class="y-big" data-draw="am-sns">—</span><span class="y-unit">件</span></div>
@@ -676,7 +680,7 @@ body{padding:16px}
  <!-- 商談一覧 -->
  <section id="deals" data-page hidden>
   <h1 class="y-h1">商談一覧</h1>
-  <p class="y-lede">Notion商談DBのうち、商談日が選んだ期間内の行。金額の列は表示していません。</p>
+  <p class="y-lede">商談DB（データシート）のうち、商談日が選んだ期間内の行。金額の列は表示していません。</p>
   <div class="y-pks" data-draw="p-deals"></div>
   <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（商談）</h3><ul class="y-nalist" data-draw="na-4" data-ch="商談"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
   <div class="y-tools">
@@ -775,7 +779,7 @@ body{padding:16px}
  <!-- 分析 -->
  <section id="analysis" data-page hidden>
   <h1 class="y-h1">分析レポート</h1>
-  <p class="y-lede">Notion「分析レポート」。結論と次のアクション。</p>
+  <p class="y-lede">データシート「分析レポート」。結論と次のアクション。</p>
   <div class="y-tablewrap"><table class="y-table">
    <thead><tr><th>分析日</th><th>タイトル</th><th>目的</th><th>ステータス</th><th>結論</th><th>次のアクション</th></tr></thead>
    <tbody data-draw="analysis-body"></tbody></table></div>
@@ -784,7 +788,7 @@ body{padding:16px}
  <!-- 週次 -->
  <section id="weekly" data-page hidden>
   <h1 class="y-h1">週次定例</h1>
-  <p class="y-lede">Notion「週次定例レポート」。件数のみ（金額は扱いません）。</p>
+  <p class="y-lede">データシート「週次定例レポート」。件数のみ（金額は扱いません）。</p>
   <section class="wk" id="weekly">
  <h2 class="y-h2">今週の定例（11/26〜12/2）<small>12/3 定例・KPIシート／GA4／HPフォームの通知メールから集計（12/2 19時時点）</small></h2>
  <div class="wk-g"><div class="wk-t"><div class="wk-k">商談</div><div class="wk-v">7<small>件</small></div><span class="wk-d up">▲2（前週 5）</span><div class="wk-n">うちHP経由 5件</div></div><div class="wk-t"><div class="wk-k">着座</div><div class="wk-v">6<small>件</small></div><span class="wk-d up">▲2（前週 4）</span><div class="wk-n">当日リスケ1件を除く</div></div><div class="wk-t"><div class="wk-k">送客くん・採用くんの成約</div><div class="wk-v">0<small>件</small></div><span class="wk-d">前週と同じ</span><div class="wk-n"></div></div><div class="wk-t"><div class="wk-k">有効な問い合わせ</div><div class="wk-v">9<small>件</small></div><span class="wk-d dn">▼2（前週 11）</span><div class="wk-n">フォーム送信 34件のうち</div></div><div class="wk-t"><div class="wk-k">HPの流入</div><div class="wk-v">314<small></small></div><span class="wk-d up">▲28（前週 286）</span><div class="wk-n">セッション</div></div><div class="wk-t"><div class="wk-k">X経由（河本）</div><div class="wk-v">19<small></small></div><span class="wk-d up">▲15（前週 4）</span><div class="wk-n">11/26だけで13</div></div></div>
