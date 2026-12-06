@@ -107,140 +107,337 @@ h2 small{font-size:12px;font-weight:400;color:var(--mut)}
  .flow{grid-template-columns:1fr;gap:8px}
  .step::after{display:none}
 }
+.grp{font-size:12px;font-weight:800;color:var(--ac);padding:10px 12px 2px;letter-spacing:.04em}
+.nav.tree{margin-top:2px}
+.nav.tree a{padding:8px 12px;font-size:13.5px}
+.nav.tree a span{display:flex;align-items:center;gap:6px}
+.nav .br{font-style:normal;color:#b8bcc4;width:14px;text-align:center}
+.nav .ar{font-style:normal;color:var(--ac);font-weight:800;width:14px;text-align:center}
+.nav li.step1 a{padding-left:20px}.nav li.step2 a{padding-left:32px}
+.nav a em.red{background:var(--ng-l);color:var(--ng);border-radius:999px;padding:0 7px;font-weight:700}
+.tab[hidden]{display:none}
+.tab{scroll-margin-top:80px}
+.tbl td:not(:last-child){white-space:nowrap}
+.card .v.mut{color:#b8bcc4}
+.pipe2{display:grid;grid-template-columns:minmax(0,1.3fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);align-items:center;gap:6px}
+.srcs{display:grid;gap:6px}
+.src,.stage{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;color:var(--ink)}
+.src:hover,.stage:hover{border-color:var(--ac)}
+.src b,.stage b{display:block;font-size:13.5px}
+.src span,.stage span{display:inline-block;font-size:11.5px;color:var(--sub);margin-right:8px}
+.src.hot{border-color:var(--ac);background:var(--ac-l)}
+.src.mute{opacity:.75}
+.stage{padding:14px}.stage .tag{display:inline-block;margin-top:6px}
+.stage.warn{border-color:#f2c3bd;background:#fffafa}
+.arw{text-align:center;color:var(--mut);font-weight:800;font-size:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.panel h3{margin:0 0 6px;font-size:14px}
+.bl{margin:0;padding-left:1.2em;font-size:13.5px}.bl li{margin:3px 0}
+.todo a.who{text-decoration:none;color:var(--ac);font-weight:700}
+@media (max-width:900px){
+ .pipe2{grid-template-columns:1fr}.arw{transform:rotate(90deg);line-height:1}
+ .two{grid-template-columns:1fr}
+}
 </style></head>
 <body>
-<nav class="mtop"><a href="#top">ダッシュボード</a><a href="#flow">選考の流れ</a><a href="#ch">窓口別</a><a href="#todo">今週やること</a><a href="#log">これまでの動き</a></nav>
+<nav class="mtop" aria-label="メニュー">
+ <a href="#home">全体</a><a href="#threads">Threads</a><a href="#wantedly">Wantedly</a><a href="#indeed">Indeed</a><a href="#youtrust">YOUTRUST</a><a href="#line">LINE</a><a href="#taio">求職者対応</a><a href="#mensetsu">面談設定</a><a href="#log">動き</a>
+</nav>
 <div class="app">
 <aside class="side">
  <div class="brand"><div class="logo">Y</div><div><b>株式会社YORISOI<br>採用（CA）</b><span>採用ダッシュボード</span></div></div>
  <ul class="nav">
-  <li><a href="#top" class="on">ダッシュボード</a></li>
-  <li><a href="#flow">選考の流れ</a></li>
-  <li><a href="#ch">窓口別の数字<em>4</em></a></li>
-  <li><a href="#todo">今週やること<em>6</em></a></li>
-  <li><a href="#log">これまでの動き</a></li>
-  <li><a href="#src">データの出どころ</a></li>
+  <li><a href="#home">ダッシュボード</a></li>
  </ul>
+ <div class="grp">②採用</div>
+ <ul class="nav tree">
+  <li><a href="#threads"><span><i class="br">└</i>Threads運用</span></a></li>
+  <li><a href="#wantedly"><span><i class="br">└</i>Wantedly運用</span></a></li>
+  <li><a href="#indeed"><span><i class="br">└</i>Indeed運用</span><em class="red">4</em></a></li>
+  <li><a href="#youtrust"><span><i class="br">└</i>YOUTRUST運用</span></a></li>
+  <li class="step1"><a href="#line"><span><i class="ar">→</i>LINE運用</span></a></li>
+  <li class="step1"><a href="#taio"><span><i class="ar">→</i>求職者対応</span><em class="red">7</em></a></li>
+  <li class="step2"><a href="#mensetsu"><span><i class="ar">→</i>人事部との面談設定</span><em>3</em></a></li>
+ </ul>
+ <ul class="nav"><li><a href="#log">これまでの動き</a></li></ul>
  <hr>
- <a class="ext" href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7105" target="_blank" rel="noopener">KPIシートを開く<span>↗</span></a>
+ <a class="ext" href="https://docs.google.com/spreadsheets/d/1rh3b42n3kPteTdYJ3v5nlCsNprKHY_KYPjLPiMiMjK0/edit" target="_blank" rel="noopener">応募・面接管理シート<span>↗</span></a>
+ <a class="ext" href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7105" target="_blank" rel="noopener">KPIシート（⑤CA採用）<span>↗</span></a>
  <a class="ext" href="saiyo.html">採用の詳しい数字<span>↗</span></a>
- <div class="foot">数字はIndeed・Wantedly・スレッド・採用LINEの管理画面から取ったものです。候補者の名前は載せていません。</div>
+ <div class="foot">数字は各媒体の管理画面と応募・面接管理シートから取っています。候補者は番号だけを載せ、名前は載せていません。</div>
 </aside>
 
-<main class="main" id="top">
- <div class="kick">採用（CA・キャリアアドバイザー）ダッシュボード</div>
- <h1>CAを12月末までに4名採用</h1>
- <div class="meta">
-  <span class="chip">各管理画面から取得（12/5 23:30）</span>
-  <span class="date">基準日 2026/12/05</span>
-  <a class="btn" href="https://docs.google.com/spreadsheets/d/17Johm0lRUF6HB1fSkQ-JKkElh_htwOw7saFPpTM-4J8/edit#gid=7105" target="_blank" rel="noopener">KPIシートを開く ↗</a>
- </div>
+<main class="main">
 
- <div class="call">
-  <div class="k">いまの課題と、やること</div>
-  <p>新しい応募はIndeedに集まっている（今週5件）。返信していない4名への連絡と、面接日程の確定が最優先です。</p>
-  <a href="#todo">今週やることを見る →</a>
- </div>
+<!-- ============ 全体 ============ -->
+<section class="tab" id="home">
+ <div class="kick">②採用｜ダッシュボード</div>
+ <h1>CAを12月末までに4名採用</h1>
+ <div class="meta"><span class="chip">各管理画面から取得（12/5 23:30）</span><span class="date">基準日 2026/12/05</span><a class="btn" href="https://docs.google.com/spreadsheets/d/1rh3b42n3kPteTdYJ3v5nlCsNprKHY_KYPjLPiMiMjK0/edit" target="_blank" rel="noopener">管理シートを開く ↗</a></div>
+ <div class="call"><div class="k">いまの課題と、やること</div><p>新しい応募はIndeedに集まっている（今週5件）。返信していない4名への連絡と、面接日程の確定が最優先です。</p><a href="#taio">求職者対応を見る →</a></div>
 
  <h2>今の数字<small>12/5時点</small></h2>
  <div class="cards">
   <div class="card alert"><div class="l">採用決定（累計）</div><div class="v">0<small>／4名</small></div><div class="s">12/31まで残り26日</div></div>
   <div class="card"><div class="l">CAの新しい応募（今週 12/3〜）</div><div class="v">5<small>件</small></div><div class="s">すべてIndeed</div></div>
-  <div class="card"><div class="l">選考中（面接・日程調整）</div><div class="v">3<small>名</small></div><div class="s">12/4に面接1件</div></div>
-  <div class="card alert"><div class="l">まだ返信していない応募者</div><div class="v">4<small>名</small></div><div class="s">Indeedの新着（12/4〜5の応募）</div></div>
+  <div class="card"><div class="l">人事面接（予定・調整中）</div><div class="v">3<small>名</small></div><div class="s">12/4に面接1件</div></div>
+  <div class="card alert"><div class="l">返信していない応募者</div><div class="v">4<small>名</small></div><div class="s">目標：24時間以内に初回返信</div></div>
+ </div>
+
+ <h2>採用の流れ<small>各タブを押すと詳しく見られます</small></h2>
+ <div class="pipe2">
+  <div class="srcs">
+   <a class="src" href="#threads"><b>Threads</b><span>閲覧 7,358／30日</span><span>CA投稿 2本</span></a>
+   <a class="src" href="#wantedly"><b>Wantedly</b><span>CA応募 2／30日</span><span>PV 136</span></a>
+   <a class="src hot" href="#indeed"><b>Indeed</b><span>CA応募 7／30日</span><span>今週 5件</span></a>
+   <a class="src mute" href="#youtrust"><b>YOUTRUST</b><span>求人なし</span><span>代表の個人アカウント</span></a>
+  </div>
+  <div class="arw">→</div>
+  <a class="stage" href="#line"><b>LINE運用</b><span>採用LINE 友だち27人</span><span class="tag t-gr">受け皿</span></a>
+  <div class="arw">→</div>
+  <a class="stage warn" href="#taio"><b>求職者対応</b><span>未返信4・日程待ち2・要確認2</span><span class="tag t-ng">返信が必要</span></a>
+  <div class="arw">→</div>
+  <a class="stage" href="#mensetsu"><b>人事部との面談設定</b><span>面接1・調整中2</span><span class="tag t-wa">記録なし</span></a>
  </div>
 
  <h2>目標までの進み具合</h2>
  <div class="panel">
   <div class="legend"><span><i class="g"></i>採用が決まった人</span><span><i class="p"></i>選考中の人</span><span><i class="t"></i>今週の目安（1名）</span></div>
-  <div class="row">
-   <div class="n"><b>採用決定</b><span>目標 4名</span></div>
-   <div>
-    <div class="track"><div class="pipe" style="width:75%"></div><div class="done" style="width:0%"></div><div class="tgt" style="left:25%"></div></div>
-    <div class="nums">決定 <b>0名</b> ／ 選考中 3名 ／ 目標 4名（今週の目安 1名）</div>
-   </div>
-  </div>
-  <div class="row">
-   <div class="n"><b>Indeed</b><span>CA求人・8/28〜</span></div>
-   <div>
-    <div class="track"><div class="pipe" style="width:100%"></div><div class="done" style="width:0%"></div></div>
-    <div class="nums">直近30日の応募 <b>7件</b> ／ 累計64件 ／ 入社決定 0名</div>
-   </div>
-  </div>
-  <div class="row">
-   <div class="n"><b>Wantedly</b><span>CA募集・11/26改訂</span></div>
-   <div>
-    <div class="track"><div class="pipe" style="width:29%"></div><div class="done" style="width:0%"></div></div>
-    <div class="nums">直近30日の応募 <b>2件</b> ／ CA募集のPV 136 ／ 累計3件</div>
-   </div>
-  </div>
-  <div class="row">
-   <div class="n"><b>スレッド→採用LINE</b><span>11/26〜</span></div>
-   <div>
-    <div class="track"><div class="pipe" style="width:0%"></div></div>
-    <div class="nums">CA募集投稿の閲覧 <b>1,087</b>（2本合計）／ 採用LINEの友だち 27人 ／ 応募数はまだ測れていない</div>
-   </div>
-  </div>
-  <div class="note">Indeed・Wantedly・スレッド→採用LINEの棒は、直近30日の応募数を比べたものです（いちばん多いIndeedの7件を100%としています）。選考中3名は、12/4に面接した1名と、日程調整中の2名です（Indeedのメッセージで確認）。</div>
+  <div class="row"><div class="n"><b>採用決定</b><span>目標 4名</span></div><div><div class="track"><div class="pipe" style="width:75%"></div><div class="done" style="width:0%"></div><div class="tgt" style="left:25%"></div></div><div class="nums">決定 <b>0名</b> ／ 選考中 3名 ／ 目標 4名（今週の目安 1名）</div></div></div>
  </div>
 
- <h2 id="flow">選考の流れ<small>どこで止まっているか</small></h2>
- <div class="flow">
-  <div class="step"><div class="h">① 知ってもらう</div><div class="v">7,358<small>閲覧</small></div><div class="d">スレッドの30日の閲覧。Wantedly CA募集のPVは136</div><span class="tag t-ok">動いている</span></div>
-  <div class="step"><div class="h">② 応募</div><div class="v">9<small>件/30日</small></div><div class="d">Indeed 7・Wantedly 2</div><span class="tag t-wa">増えてきた</span></div>
-  <div class="step"><div class="h">③ 面接・日程調整</div><div class="v">3<small>名</small></div><div class="d">面接1件（12/4）・調整中2名。返信待ち4名</div><span class="tag t-wa">返信が必要</span></div>
-  <div class="step stop"><div class="h">④ 内定</div><div class="v">—</div><div class="d">まだ記録なし</div><span class="tag t-ng">記録なし</span></div>
-  <div class="step stop"><div class="h">⑤ 採用決定</div><div class="v">0<small>／4名</small></div><div class="d">Indeedの入社決定も0名</div><span class="tag t-ng">未達</span></div>
+ <h2>今週やること<small>12月末に4名に効く順</small></h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>Indeedで返信していない4名に連絡し、面接日程を出す</b><p>12/4〜5の応募。初回返信の目標は24時間以内</p></div><a class="who" href="#taio">求職者対応</a></li>
+  <li><span class="box half"></span><div><b>12/4の面接の結果を記録し、次の選考を決める</b><p>管理シートの「候補者」タブに選考結果を入れる</p></div><a class="who" href="#mensetsu">面談設定</a></li>
+  <li><span class="box half"></span><div><b>日程調整中の2名の面接日を確定する</b><p>11/28と12/3の応募者</p></div><a class="who" href="#mensetsu">面談設定</a></li>
+  <li><span class="box"></span><div><b>今いる応募者を応募・面接管理シートに入れる</b><p>シートはできているが中身が空。入れるとファネルと対応待ちが自動で出る</p></div><a class="who" href="#taio">求職者対応</a></li>
+  <li><span class="box"></span><div><b>採用LINEの友だち27人にCA募集と面談の案内を送る</b><p>送る前に文面を確認してもらう</p></div><a class="who" href="#line">LINE運用</a></li>
+ </ul></div>
+</section>
+
+<!-- ============ Threads ============ -->
+<section class="tab" id="threads" hidden>
+ <div class="kick">②採用 › Threads運用</div>
+ <h1>Threads運用</h1>
+ <div class="meta"><span class="chip">@yorisoi_hr.jp・12/5取得</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">閲覧数（30日）</div><div class="v">7,358</div><div class="s">アカウント全体（採用以外も含む）</div></div>
+  <div class="card"><div class="l">フォロワー</div><div class="v">404<small>人</small></div><div class="s">30日で +5</div></div>
+  <div class="card"><div class="l">CA募集の投稿</div><div class="v">2<small>本</small></div><div class="s">11/26（固定）・12/4</div></div>
+  <div class="card"><div class="l">Threads経由の応募</div><div class="v mut">—</div><div class="s">まだ数えられていない</div></div>
  </div>
- <div class="note">①はスレッドのアカウント全体の閲覧数で、採用以外の投稿の分も含みます。8〜9月のIndeed応募者（連絡済29名・見送り31名）の面接・内定の結果はまだ集計していません。</div>
-
- <h2 id="ch">窓口別の数字<small>12/5時点（採用LINEのみ12/3時点）</small></h2>
- <div class="sc"><table class="tbl">
-  <thead><tr><th>窓口</th><th>直近30日の応募</th><th>今週の応募</th><th>累計の応募</th><th>見られた数</th><th>返信待ち</th><th>いまの状態</th></tr></thead>
-  <tbody>
-   <tr><td><b>Indeed</b></td><td class="n">7</td><td class="n">5</td><td class="n">64</td><td class="n">430<small style="font-weight:400;color:#8b909a">クリック</small></td><td class="n" style="color:#c0392b">4</td><td><span class="tag t-ok" style="margin:0">応募の中心</span></td></tr>
-   <tr><td><b>Wantedly</b></td><td class="n">2</td><td class="n mut">—</td><td class="n">3</td><td class="n">136<small style="font-weight:400;color:#8b909a">PV/30日</small></td><td class="n mut">要確認</td><td><span class="tag t-wa" style="margin:0">伸び悩み</span></td></tr>
-   <tr><td><b>スレッド</b></td><td class="n mut">未計測</td><td class="n mut">未計測</td><td class="n mut">—</td><td class="n">1,087<small style="font-weight:400;color:#8b909a">CA投稿2本</small></td><td class="n mut">—</td><td><span class="tag t-ok" style="margin:0">発信中</span></td></tr>
-   <tr><td><b>採用LINE</b></td><td class="n mut">未計測</td><td class="n mut">—</td><td class="n mut">—</td><td class="n">27<small style="font-weight:400;color:#8b909a">友だち</small></td><td class="n mut">—</td><td><span class="tag t-gr" style="margin:0">受け皿</span></td></tr>
-  </tbody>
- </table></div>
- <div class="note">今週＝12/3（木）〜12/9（水）。Indeedの「見られた数」は8/28からの累計クリック数。WantedlyのCA応募2件は候補者一覧に出ておらず、状況を確認中です（Wantedlyの候補者13人はCA以外の募集への応募で、全員未対応）。スレッドの11/26の投稿は閲覧991・プロフィールへのアクセス170、12/4の投稿は閲覧96。採用LINEは友だち追加34・ブロック7。</div>
-
- <h2 id="todo">今週やること<small>12月末に4名に効く順</small></h2>
- <div class="panel">
-  <ul class="todo">
-   <li><span class="box"></span><div><b>Indeedで返信していない4名に連絡し、面接日程を出す</b><p>12/4〜5に応募した4名。応募から日が浅いうちに返すほど面接につながりやすい</p></div><span class="who">Indeed</span></li>
-   <li><span class="box half"></span><div><b>12/4の面接の結果を記録し、次の選考を決める</b><p>内定に進めるかを決め、KPIシートの⑤タブに記録する</p></div><span class="who">Indeed</span></li>
-   <li><span class="box half"></span><div><b>日程調整中の2名の面接日を確定する</b><p>11/28と12/3の応募者。12/3の応募者は来週までに日程の回答予定</p></div><span class="who">Indeed</span></li>
-   <li><span class="box"></span><div><b>8〜9月の応募者60名の結果を集計し、もう一度声をかけられる人を選ぶ</b><p>面接した人数・辞退・見送りを数え、再度案内できる人を洗い出す</p></div><span class="who">Indeed</span></li>
-   <li><span class="box"></span><div><b>WantedlyのCA応募2件の状況を確かめる</b><p>メッセージを確認し、返信していなければ返信と日程調整をする</p></div><span class="who">Wantedly</span></li>
-   <li><span class="box"></span><div><b>採用LINEの友だち27人にCA募集と面談の案内を送る</b><p>送る前に文面を確認してもらう</p></div><span class="who">採用LINE</span></li>
-  </ul>
+ <h2>CA募集の投稿</h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>投稿日</th><th>内容</th><th>閲覧</th><th>プロフィールへのアクセス</th><th>いいね</th><th>案内先</th></tr></thead><tbody>
+  <tr><td>11/26</td><td>CA募集（固定表示）</td><td class="n">991</td><td class="n">170</td><td class="n">19</td><td>Wantedly・採用LINE・DM</td></tr>
+  <tr><td>12/4</td><td>CA募集（再投稿）</td><td class="n">96</td><td class="n">0</td><td class="n">4</td><td>Indeed・Wantedly・採用LINE・DM</td></tr>
+ </tbody></table></div>
+ <div class="two">
+  <div class="panel"><h3>やっていること</h3><ul class="bl"><li>CA募集を投稿し、コメント欄から採用LINEへ案内（リンク先は2本とも採用LINE @102tscgx）</li><li>12/2に広報・マーケ担当の募集も投稿</li></ul></div>
+  <div class="panel"><h3>止まっていること</h3><ul class="bl"><li>Threadsから応募・LINE登録した人数がまだ測れていない</li><li>プロフィールの会社名が「株式会社YOIROSI」と誤字（法人リード用も兼ねるため、広報マーケのチャットで修正）</li></ul></div>
  </div>
- <div class="note"><span class="guess">推測</span> 4名を12月中に決めるには、今週から毎週1名ずつ内定・承諾まで進める必要があります。新しい応募だけでは足りない可能性があるため、8〜9月の応募者への声かけも並行します。</div>
+ <h2>次の一手</h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>CA募集の投稿を週2本続ける</b><p>11/26の投稿（閲覧991）と同じ型で、働く人の声や1日の流れを入れる。投稿の前に内容を確認してもらう</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>Threads経由の応募を管理シートの「媒体」で数える</b><p>採用LINEで「どこで知ったか」を聞き、応募ログに媒体＝Threadsと入れる</p></div><span class="who">今週</span></li>
+ </ul></div>
+</section>
 
- <h2 id="log">これまでの動き<small>新しい順</small></h2>
- <div class="panel">
-  <ul class="tl">
-   <li class="hot"><span class="dt">12/5</span><span class="c">Indeed</span>CAの新しい応募が3件</li>
-   <li class="hot"><span class="dt">12/4</span><span class="c">Indeed</span>応募者1名と面接。新しい応募1件</li>
-   <li class="hot"><span class="dt">12/4</span><span class="c">スレッド</span>CA募集を再投稿。Indeed・Wantedly・採用LINEへの案内を追加<p>閲覧96（12/5時点）</p></li>
-   <li><span class="dt">12/3</span><span class="c">Indeed</span>新しい応募1件（面接日程は来週までに回答予定）</li>
-   <li><span class="dt">12/2</span><span class="c">スレッド</span>広報・マーケ担当の募集を投稿</li>
-   <li><span class="dt">11/27〜28</span><span class="c">Indeed</span>新しい応募2件</li>
-   <li><span class="dt">11/26</span><span class="c">スレッド</span>CA募集を投稿して固定表示。採用LINEへ案内<p>閲覧991・プロフィールへのアクセス170</p></li>
-   <li><span class="dt">11/26</span><span class="c">Wantedly</span>CA募集を「キャリアアドバイザー募集」に書き換え</li>
-   <li><span class="dt">10/23</span><span class="c">Wantedly</span>ストーリー「入社2週間で内定承諾を支援。CA育成とは」を公開</li>
-   <li><span class="dt">8/28</span><span class="c">Indeed</span>CA求人の掲載を開始<p>8〜9月に応募が集中（60名）</p></li>
-  </ul>
+<!-- ============ Wantedly ============ -->
+<section class="tab" id="wantedly" hidden>
+ <div class="kick">②採用 › Wantedly運用</div>
+ <h1>Wantedly運用</h1>
+ <div class="meta"><span class="chip">管理画面（株式会社YORISOI）・12/5取得</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">CA募集の応募（30日）</div><div class="v">2<small>件</small></div><div class="s">累計3件</div></div>
+  <div class="card"><div class="l">CA募集のPV（30日）</div><div class="v">136</div><div class="s">累計296</div></div>
+  <div class="card alert"><div class="l">未対応の候補者</div><div class="v">13<small>人</small></div><div class="s">CA以外の募集への応募</div></div>
+  <div class="card"><div class="l">スカウト（30日）</div><div class="v">0<small>件</small></div><div class="s">会社ランキング 414位</div></div>
  </div>
+ <h2>募集の状態<small>累計</small></h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>募集</th><th>状態</th><th>PV</th><th>応募</th></tr></thead><tbody>
+  <tr><td><b>キャリアアドバイザー（CA）</b>・11/26改訂</td><td><span class="tag t-ok">募集中</span></td><td class="n">296</td><td class="n">3</td></tr>
+  <tr><td>広報/PR/マーケ担当</td><td><span class="tag t-ok">募集中</span></td><td class="n">335</td><td class="n">10</td></tr>
+  <tr><td>法人営業</td><td><span class="tag t-ok">募集中</span></td><td class="n">164</td><td class="n">1</td></tr>
+  <tr><td>採用事務・営業事務・広報PR事務・CSマネージャー・旧キャリアコンサルタント</td><td><span class="tag t-gr">停止中</span></td><td class="n">939</td><td class="n">7</td></tr>
+ </tbody></table></div>
+ <div class="two">
+  <div class="panel"><h3>やっていること</h3><ul class="bl"><li>11/26にCA募集を「キャリアアドバイザー募集」に書き換え</li><li>CA育成などのストーリーを11本公開</li></ul></div>
+  <div class="panel"><h3>止まっていること</h3><ul class="bl"><li>CAの応募2件が候補者一覧に出ていない</li><li>候補者13人が全員未対応（最も古い応募は約1ヶ月前）</li><li>スカウトを送っていない</li></ul></div>
+ </div>
+ <h2>次の一手</h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>CAの応募2件をメッセージ画面で確かめ、返信する</b><p>返信していなければ、管理シートの下書きタブで文面を作って確認してもらう</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>未対応13人に一次返信する</b><p>人と話す仕事に関心がある人にはCAの選考も案内する</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>CA向けスカウトを始める</b><p>「谷脇さんのような人」に近い経歴の人を選んで送る（送信は確認後）</p></div><span class="who">来週</span></li>
+ </ul></div>
+</section>
 
- <div class="note" id="src" style="margin-top:24px">データの出どころ（2026/12/05 23時台に取得）：Indeed管理画面（株式会社YORISOI）の求人一覧・応募者一覧／Wantedly管理画面（株式会社YORISOI）のホーム・候補者・アナリティクス（CA募集の11/5〜12/5）／スレッド（@yorisoi_hr.jp）のアカウントと投稿ごとのインサイト／LINE公式アカウント「(株)YORISOI_採用チーム」（@102tscgx）のホーム（12/3時点。12/5はログインが切れていたため未更新）。面接・内定・採用決定はKPIシート「⑤CA採用_週次KPI」に記録していきます（まだ記入なし）。</div>
+<!-- ============ Indeed ============ -->
+<section class="tab" id="indeed" hidden>
+ <div class="kick">②採用 › Indeed運用</div>
+ <h1>Indeed運用</h1>
+ <div class="meta"><span class="chip">管理画面（株式会社YORISOI）・12/5取得</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">CAの応募（今週 12/3〜）</div><div class="v">5<small>件</small></div><div class="s">直近30日は7件</div></div>
+  <div class="card alert"><div class="l">新着（まだ返信していない）</div><div class="v">4<small>名</small></div><div class="s">12/4〜5の応募</div></div>
+  <div class="card"><div class="l">CAの応募（累計）</div><div class="v">64<small>件</small></div><div class="s">8/28〜・クリック430</div></div>
+  <div class="card"><div class="l">入社決定</div><div class="v">0<small>名</small></div><div class="s">連絡済29・見送り31</div></div>
+ </div>
+ <h2>求人の状態</h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>求人</th><th>掲載開始</th><th>応募（累計）</th><th>クリック</th><th>掲載の形</th></tr></thead><tbody>
+  <tr><td><b>キャリアアドバイザー</b></td><td>8/28</td><td class="n">64</td><td class="n">430</td><td>Indeed PLUS・スポンサー（1日300円）</td></tr>
+  <tr><td>渋谷のリクルーティングアドバイザー（CA以外）</td><td>8/28</td><td class="n">31</td><td class="n">213</td><td>Indeed PLUS・スポンサー（1日300円）</td></tr>
+ </tbody></table></div>
+ <div class="two">
+  <div class="panel"><h3>やっていること</h3><ul class="bl"><li>8/28からCA求人を掲載中。8〜9月に応募が集中（60名）</li><li>応募者への連絡はIndeedのメッセージで実施</li><li>11/27以降、新しい応募が戻ってきている（7件）</li></ul></div>
+  <div class="panel"><h3>止まっていること</h3><ul class="bl"><li>12/4〜5の応募4名にまだ返信していない</li><li>8〜9月の応募者60名の面接・内定の結果をまとめていない</li><li>原稿が8月のまま</li></ul></div>
+ </div>
+ <h2>次の一手</h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>新着4名に一次返信し、面接の候補日を出す</b><p>管理シートの下書きタブで文面を作り、確認してから送る</p></div><span class="who">今日</span></li>
+  <li><span class="box"></span><div><b>8〜9月の応募者60名から、もう一度声をかけられる人を選ぶ</b><p>連絡済29名のうち、面接に進まなかった人に再度案内する</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>原稿を「谷脇さんのような人」に合わせて書き直す</b><p>変更は確認後に行う</p></div><span class="who">来週</span></li>
+ </ul></div>
+</section>
+
+<!-- ============ YOUTRUST ============ -->
+<section class="tab" id="youtrust" hidden>
+ <div class="kick">②採用 › YOUTRUST運用</div>
+ <h1>YOUTRUST運用</h1>
+ <div class="meta"><span class="chip">代表（竹原）の個人アカウント・12/6確認</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">つながり</div><div class="v">20<small>人</small></div><div class="s">代表の個人アカウント</div></div>
+  <div class="card"><div class="l">あしあと</div><div class="v">37</div><div class="s">プロフィールを見た人</div></div>
+  <div class="card alert"><div class="l">YORISOIの求人</div><div class="v">0<small>件</small></div><div class="s">プロフィール上に見当たらない</div></div>
+  <div class="card"><div class="l">YOUTRUST経由の応募</div><div class="v mut">—</div><div class="s">まだ記録なし</div></div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3>やっていること</h3><ul class="bl"><li>代表のプロフィール（充実度92%）に会社紹介とWantedlyへのリンクを掲載</li></ul></div>
+  <div class="panel"><h3>止まっていること</h3><ul class="bl"><li>CAの求人（ジョブ）を出していない</li><li>関連リンクの会社名が「株式会社YORIOSI」と誤字</li></ul></div>
+ </div>
+ <h2>次の一手</h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>CAの求人をYOUTRUSTに出すかを決める</b><p>出す場合は、Indeedの原稿をもとに下書きを作って確認してもらう</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>関連リンクの会社名の誤字を直す</b><p>代表のアカウントなので、直してよいか確認してから行う</p></div><span class="who">今週</span></li>
+ </ul></div>
+</section>
+
+<!-- ============ LINE ============ -->
+<section class="tab" id="line" hidden>
+ <div class="kick">②採用 › LINE運用</div>
+ <h1>LINE運用（採用LINE）</h1>
+ <div class="meta"><span class="chip">(株)YORISOI_採用チーム @102tscgx・12/3時点</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">友だち（有効）</div><div class="v">27<small>人</small></div><div class="s">ブロックを除いた人数</div></div>
+  <div class="card"><div class="l">友だち追加（累計）</div><div class="v">34<small>人</small></div><div class="s">11/27〜12/3は増えていない</div></div>
+  <div class="card"><div class="l">ブロック</div><div class="v">7<small>人</small></div><div class="s"></div></div>
+  <div class="card"><div class="l">今月の一斉配信</div><div class="v">0<small>回</small></div><div class="s">残り200通</div></div>
+ </div>
+ <div class="two">
+  <div class="panel"><h3>やっていること</h3><ul class="bl"><li>Threadsの募集投稿から採用LINEへ案内</li><li>個別チャットで求職者とやり取り</li></ul></div>
+  <div class="panel"><h3>止まっていること</h3><ul class="bl"><li>友だちが1週間増えていない</li><li>友だちにCA募集や面談の案内をまだ送っていない</li><li>12/5はログインが切れていて数字を更新できていない</li></ul></div>
+ </div>
+ <h2>次の一手</h2>
+ <div class="panel"><ul class="todo">
+  <li><span class="box"></span><div><b>友だち27人にCA募集と面談の案内を送る</b><p>文面を作って確認してもらってから配信する</p></div><span class="who">今週</span></li>
+  <li><span class="box"></span><div><b>あいさつメッセージで「どこで知ったか」を聞く</b><p>Threads・Wantedly・Indeed・YOUTRUSTのどこから来たかを応募ログに入れられるようにする</p></div><span class="who">今週</span></li>
+ </ul></div>
+</section>
+
+<!-- ============ 求職者対応 ============ -->
+<section class="tab" id="taio" hidden>
+ <div class="kick">②採用 › 求職者対応</div>
+ <h1>求職者対応</h1>
+ <div class="meta"><span class="chip">Indeed・Wantedlyの管理画面から（12/5）</span><a class="btn" href="https://docs.google.com/spreadsheets/d/1rh3b42n3kPteTdYJ3v5nlCsNprKHY_KYPjLPiMiMjK0/edit" target="_blank" rel="noopener">管理シートの対応待ちを開く ↗</a></div>
+ <div class="cards">
+  <div class="card alert"><div class="l">未返信</div><div class="v">4<small>名</small></div><div class="s">目標：24時間以内に初回返信</div></div>
+  <div class="card"><div class="l">候補日の回答待ち・調整中</div><div class="v">2<small>名</small></div><div class="s"></div></div>
+  <div class="card"><div class="l">要確認</div><div class="v">2<small>件</small></div><div class="s">WantedlyのCA応募</div></div>
+  <div class="card"><div class="l">CA以外の未対応</div><div class="v">13<small>人</small></div><div class="s">Wantedly（広報・事務・営業）</div></div>
+ </div>
+ <h2>対応待ち<small>期限が近い順</small></h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>状況</th><th>期限</th><th>候補者</th><th>媒体</th><th>応募日</th><th>次の一手</th></tr></thead><tbody>
+  <tr><td><span class="tag t-ng">期限切れ</span></td><td>12/5</td><td>候補者A</td><td>Indeed</td><td>12/4</td><td>初回返信・面接の候補日を送る</td></tr>
+  <tr><td><span class="tag t-ng">今日まで</span></td><td>12/6</td><td>候補者B</td><td>Indeed</td><td>12/5</td><td>初回返信・面接の候補日を送る</td></tr>
+  <tr><td><span class="tag t-ng">今日まで</span></td><td>12/6</td><td>候補者C</td><td>Indeed</td><td>12/5</td><td>初回返信・面接の候補日を送る</td></tr>
+  <tr><td><span class="tag t-ng">今日まで</span></td><td>12/6</td><td>候補者D</td><td>Indeed</td><td>12/5</td><td>初回返信・面接の候補日を送る</td></tr>
+  <tr><td><span class="tag t-wa">要確認</span></td><td>12/7</td><td>候補者E・F</td><td>Wantedly</td><td>11月</td><td>メッセージを確認し、未返信なら返信する</td></tr>
+  <tr><td><span class="tag t-gr">候補日待ち</span></td><td>12/9</td><td>候補者G</td><td>Indeed</td><td>12/3</td><td>来週までに日程の回答が来る予定。来なければ催促</td></tr>
+  <tr><td><span class="tag t-gr">調整中</span></td><td>12/9</td><td>候補者H</td><td>Indeed</td><td>11/28</td><td>面接日を確定する</td></tr>
+ </tbody></table></div>
+ <div class="note">候補者は仮の記号です。応募・面接管理シートの「応募ログ」に入れると候補者IDが付くので、以後はそのIDで表示します。いまシートは空なので、この表はIndeed・Wantedlyの管理画面を見て作っています。</div>
+ <h2>対応のルール<small>運用ルールより</small></h2>
+ <div class="panel"><ul class="bl">
+  <li>初回返信は24時間以内。返信の文面は管理シートの「下書き」タブで作り、河本が確認してから送る</li>
+  <li>同じ人が複数の媒体から応募しても1人として数える（メール・電話・LINE表示名で照合）</li>
+  <li>名前と連絡先は管理シートの中だけ。このダッシュボードには番号だけを出す</li>
+ </ul></div>
+</section>
+
+<!-- ============ 面談設定 ============ -->
+<section class="tab" id="mensetsu" hidden>
+ <div class="kick">②採用 › 人事部との面談設定</div>
+ <h1>人事部との面談設定</h1>
+ <div class="meta"><span class="chip">最重要KPI：人事面接の実施数</span></div>
+ <div class="cards">
+  <div class="card"><div class="l">人事面接（今週の予定）</div><div class="v">1<small>件</small></div><div class="s">12/4（結果は未記録）</div></div>
+  <div class="card"><div class="l">日程調整中</div><div class="v">2<small>名</small></div><div class="s">12/9までに確定したい</div></div>
+  <div class="card"><div class="l">内定承諾</div><div class="v">0<small>名</small></div><div class="s"></div></div>
+  <div class="card alert"><div class="l">採用決定</div><div class="v">0<small>／4名</small></div><div class="s">今週の目安 1名</div></div>
+ </div>
+ <h2>面接の予定と結果</h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>候補者</th><th>媒体</th><th>状態</th><th>面接日</th><th>人事への引継ぎ</th><th>次の一手</th></tr></thead><tbody>
+  <tr><td>候補者I</td><td>Indeed（11/27応募）</td><td><span class="tag t-wa">結果の入力待ち</span></td><td>12/4</td><td class="mut">未記録</td><td>結果を管理シートの「候補者」タブに入れ、次の選考を決める</td></tr>
+  <tr><td>候補者H</td><td>Indeed（11/28応募）</td><td><span class="tag t-gr">調整中</span></td><td class="mut">未定</td><td class="mut">—</td><td>面接日を確定し、人事に引き継ぐ</td></tr>
+  <tr><td>候補者G</td><td>Indeed（12/3応募）</td><td><span class="tag t-gr">候補日待ち</span></td><td class="mut">未定</td><td class="mut">—</td><td>回答が来たら社内の予約枠と照らして確定</td></tr>
+ </tbody></table></div>
+ <h2>媒体別ファネル<small>今週（12/3〜12/9）・管理シートの「ファネル」タブ</small></h2>
+ <div class="sc"><table class="tbl"><thead><tr><th>媒体</th><th>応募</th><th>有効応募</th><th>面接予約</th><th>人事面接の実施</th><th>内定承諾</th><th>初回返信までの時間</th></tr></thead><tbody>
+  <tr><td>Threads</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="mut">—</td></tr>
+  <tr><td>Wantedly</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="mut">—</td></tr>
+  <tr><td>Indeed</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="mut">—</td></tr>
+  <tr><td>YOUTRUST</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="mut">—</td></tr>
+  <tr><td>LINE</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="n mut">0</td><td class="mut">—</td></tr>
+ </tbody></table></div>
+ <div class="note">管理シートにまだ応募者が入っていないため、ファネルはすべて0です（実際にはIndeedだけで今週5件の応募があります）。応募ログと面接日程に入れると、ここに媒体ごとの数と返信時間が出ます。面接の日程は、応募者が確認した日時と社内の予約枠が一致したときだけ確定として数えます。</div>
+</section>
+
+<!-- ============ これまでの動き ============ -->
+<section class="tab" id="log" hidden>
+ <div class="kick">②採用｜これまでの動き</div>
+ <h1>これまでの動き</h1>
+ <div class="panel"><ul class="tl">
+  <li class="hot"><span class="dt">12/6</span><span class="c">管理</span>応募・面接管理シートと運用ルールを作成</li>
+  <li class="hot"><span class="dt">12/5</span><span class="c">Indeed</span>CAの新しい応募が3件</li>
+  <li class="hot"><span class="dt">12/4</span><span class="c">Indeed</span>応募者1名と面接（予定）。新しい応募1件</li>
+  <li class="hot"><span class="dt">12/4</span><span class="c">Threads</span>CA募集を再投稿。Indeed・Wantedly・採用LINEへの案内を追加<p>閲覧96（12/5時点）</p></li>
+  <li><span class="dt">12/3</span><span class="c">Indeed</span>新しい応募1件（面接日程は来週までに回答予定）</li>
+  <li><span class="dt">12/2</span><span class="c">Threads</span>広報・マーケ担当の募集を投稿</li>
+  <li><span class="dt">11/27〜28</span><span class="c">Indeed</span>新しい応募2件</li>
+  <li><span class="dt">11/26</span><span class="c">Threads</span>CA募集を投稿して固定表示。採用LINEへ案内<p>閲覧991・プロフィールへのアクセス170</p></li>
+  <li><span class="dt">11/26</span><span class="c">Wantedly</span>CA募集を「キャリアアドバイザー募集」に書き換え</li>
+  <li><span class="dt">10/23</span><span class="c">Wantedly</span>ストーリー「入社2週間で内定承諾を支援。CA育成とは」を公開</li>
+  <li><span class="dt">8/28</span><span class="c">Indeed</span>CA求人の掲載を開始<p>8〜9月に応募が集中（60名）</p></li>
+ </ul></div>
+</section>
+
+<div class="note" style="margin-top:28px">データの出どころ：Indeed・Wantedly管理画面（株式会社YORISOI、12/5取得）／Threads @yorisoi_hr.jp のインサイト（12/5）／採用LINE @102tscgx のホーム（12/3）／YOUTRUST 代表のプロフィール（12/6）／応募・面接管理シート（12/6時点で未入力）。</div>
 </main>
 </div>
 <script>
-(function(){var ls=[].slice.call(document.querySelectorAll('.nav a'));var ids=ls.map(function(a){return a.getAttribute('href').slice(1)});
-function on(){var y=window.scrollY+120,cur=ids[0];ids.forEach(function(id){var e=document.getElementById(id);if(e&&e.getBoundingClientRect().top+window.scrollY<=y)cur=id;});ls.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
-window.addEventListener('scroll',on,{passive:true});on();})();
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('.tab'));
+ var links=[].slice.call(document.querySelectorAll('.nav a,.mtop a'));
+ function show(){
+  var id=(location.hash||'#home').slice(1);
+  if(!document.getElementById(id)||!document.getElementById(id).classList.contains('tab'))id='home';
+  tabs.forEach(function(t){t.hidden=t.id!==id});
+  links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);
+ }
+ window.addEventListener('hashchange',show);show();
+})();
 </script>
+
 </body></html>
