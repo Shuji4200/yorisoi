@@ -21,6 +21,7 @@
   }
   function start() {
     mark();
+    if (window.matchMedia && matchMedia('(max-width:760px)').matches) document.querySelectorAll('.y-nav details.u-more').forEach(function (d) { d.open = true; });
     var pend = false;
     new MutationObserver(function () {
       if (pend) return;

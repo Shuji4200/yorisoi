@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YORISOI 法人リード獲得 ダッシュボード</title>
+<title>YORISOI 法人リード・広報 ダッシュボード</title>
 <meta name="robots" content="noindex, nofollow">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
@@ -170,8 +170,8 @@ body{padding:16px}
 </style>
 <style id="tk-css">.tk .wk-cols{grid-template-columns:1fr}.tk-na{color:#b0b5bd;font-size:12px;font-weight:400}.tk .wk-v .tk-na{font-size:15px}</style>
 <style id="ysw-css">.y-sw{display:flex;align-items:center;gap:6px;margin:2px 10px;padding:9px 12px;border-radius:10px;border:1px dashed #cbd5e1;color:#0f766e;font-weight:700;font-size:13.5px;text-decoration:none}.y-sw:hover{background:#f0fdfa;border-color:#0f766e}@media (max-width:760px){.y-sw{flex:0 0 auto;margin:0;padding:7px 12px;border-radius:999px;white-space:nowrap;font-size:13px}}</style>
-<link rel="stylesheet" href="ui2.css?v=1205a">
-<script defer src="ui2.js?v=1205a"></script>
+<link rel="stylesheet" href="ui2.css?v=1206a">
+<script defer src="ui2.js?v=1206a"></script>
 </head>
 <body>
 <div class="y-snap"><span data-snap-at>2026/11/30 10:17</span> 時点のデータです。商談・成約は【①広報・マーケKPI】シート、HP・検索はGA4・サーチコンソール、SNSはPostizから取得しています。公式LINE・PR TIMES・Wantedlyは11/14時点。Wantedlyの候補者名は伏せています。<a href="report.html" style="color:#b42318;font-weight:700;margin-left:6px">広報マーケ 定例レポートを見る →</a></div>
@@ -368,33 +368,36 @@ body{padding:16px}
 </style>
 <div class="y-app">
  <nav class="y-nav" id="nav" aria-label="ページ">
-  <div class="y-brand"><div class="y-logo">Y</div><div><b>YORISOI 法人リード獲得</b><small>リード・商談・広報の管理</small></div></div>
+  <div class="y-brand"><div class="y-logo">Y</div><div><b>YORISOI 法人リード・広報</b><small>運用ごとの数字と商談</small></div></div>
   <a class="y-exec" href="report.html">📊 広報マーケ 定例レポート</a>
-  <button data-tab="home" aria-current="page">🏠 ホーム（施策マップ）</button>
+  <button data-tab="home" aria-current="page">🏠 ホーム</button>
   <button data-tab="actions"><span>✅ ネクストアクション</span><span class="y-badge" data-draw="nb-na"></span></button>
-  <button data-tab="report">📅 月別レポート</button>
-  <button data-tab="overview">🧾 全体総括</button>
-  <button data-tab="pmf"><span>🎯 問い合わせ・PMF</span><span class="y-badge" data-draw="nb-pmf"></span></button>
-  <div class="y-navlabel">① 法人リード</div>
-  <button data-tab="traffic">📈 HP流入・問い合わせ</button>
-  <button data-tab="sns">💬 SNS（X・Threads・LinkedIn）</button>
+  <div class="y-navlabel">① 法人リード・広報の運用</div>
   <button data-tab="pr">📰 PR TIMES</button>
-  <button data-tab="line">💚 公式LINE</button>
+  <button data-tab="note">📝 note</button>
+  <button data-tab="x">𝕏 X</button>
+  <button data-tab="threads">🧵 Threads</button>
+  <button data-tab="traffic">📈 HP・GA4・サーチコンソール</button>
+  <button data-tab="line">💚 LINE（Lステップ）</button>
+  <button data-tab="mail"><span>✉️ メール面談設定</span><span class="y-badge">11</span></button>
   <div class="y-navlabel">② 商談</div>
   <button data-tab="deals"><span>🤝 商談一覧</span><span class="y-badge" data-draw="nb-deals"></span></button>
   <button data-tab="follow"><span>⏰ 要フォロー</span><span class="y-badge" data-draw="nb-follow"></span></button>
-  <div class="y-navlabel">③ ブランディング</div>
-  <button data-tab="seo">🔍 検索・HPブログ</button>
+  <details class="u-more"><summary>記録・分析をもっと見る</summary>
+   <button data-tab="report">📅 月別レポート</button>
+   <button data-tab="overview">🧾 全体総括</button>
+   <button data-tab="pmf"><span>🎯 問い合わせ・PMF</span><span class="y-badge" data-draw="nb-pmf"></span></button>
+   <button data-tab="seo">🔍 検索・HPブログ</button>
+   <button data-tab="hp">🖥️ HPダッシュボード</button>
+   <button data-tab="lp">📄 LP管理（閲覧・編集）</button>
+   <button data-tab="sns">💬 SNS投稿（Postiz・〜11/20）</button>
+   <button data-tab="activities">🗂️ 施策の実施履歴</button>
+   <button data-tab="analysis">📊 分析レポート</button>
+   <button data-tab="weekly">🗓️ 週次定例</button>
+  </details>
   <div class="y-navlabel">ほかのダッシュボード</div>
   <a class="y-sw y-sw-h" href="saiyo.html">👥 採用（CA）ダッシュボードへ ↗</a>
   <a class="y-sw" href="tenshoku.html">📱 転職.com ダッシュボードへ ↗</a>
-  <div class="y-navlabel">HP・LP管理</div>
-  <button data-tab="hp">🖥️ HPダッシュボード</button>
-  <button data-tab="lp">📄 LP管理（閲覧・編集）</button>
-  <div class="y-navlabel">⑤ 分析・基盤</div>
-  <button data-tab="activities">🗂️ 施策の実施履歴</button>
-  <button data-tab="analysis">📊 分析レポート</button>
-  <button data-tab="weekly">🗓️ 週次定例</button>
  </nav>
 
  <div class="y-main">
@@ -405,7 +408,7 @@ body{padding:16px}
   <div class="y-head">
    <div><div class="y-date" data-draw="today">—</div><h1 class="y-h1">ホーム</h1></div>
    <div class="y-actions">
-    <a class="y-btn" href="#map">🎯 施策マップを見る</a>
+    <a class="y-btn" href="report.html">📊 定例レポート</a>
     <a class="y-btn primary" href="https://docs.google.com/spreadsheets/d/10idx57IE6GjOlY2KGsp8nuHLK3e0jmMkjrOeRrn5nXM/edit#gid=1471313298" target="_blank" rel="noopener">＋ 商談を登録</a>
    </div>
   </div>
@@ -413,57 +416,11 @@ body{padding:16px}
 
   <div data-summary></div>
   <div class="y-card" id="home-progress" data-draw="r-progress" style="margin-bottom:var(--cds-gap-md)"></div>
-  
-  <div data-aio style="margin:0 0 var(--cds-gap-md,16px)"></div>
-  <h2 class="y-h2" id="goal">ゴールと現在地<small>選んだ期間の数字（目標：月 着座40・成約8／週 着座10・成約2）</small></h2>
-  <div class="y-grid y-goal">
-   <div class="y-card"><h3>② 商談：着座</h3>
-    <div><span class="y-big" data-draw="p-seated">—</span><span class="y-unit">件</span></div>
-    <div class="y-bar"><i data-draw="p-bar-seated" style="width:0"></i></div>
-    <div class="y-sub" data-draw="p-seated-sub"></div></div>
-   <div class="y-card"><h3>② 商談：送客くん・採用くんの成約獲得</h3>
-    <div><span class="y-big" data-draw="p-won25">—</span><span class="y-unit">件</span></div>
-    <div class="y-bar"><i data-draw="p-bar-won25" style="width:0"></i></div>
-    <div class="y-sub" data-draw="p-won25-sub"></div></div>
-   <div class="y-card"><h3>② 商談：商談設定</h3>
-    <div><span class="y-big" data-draw="p-meet">—</span><span class="y-unit">件</span></div>
-    <div class="y-bar"><i data-draw="p-bar-meet" style="width:0"></i></div>
-    <div class="y-sub" data-draw="p-meet-sub"></div></div>
-  </div>
-
-  <h2 class="y-h2" id="channels">チャネル別<small>選んだ期間・クリックで詳細タブへ</small></h2>
-  <div class="y-chs" data-draw="chstrip"></div>
+  <h2 class="y-h2" id="streams">運用ごとの今月<small>押すと各運用のページへ</small></h2>
+  <div data-streams-home style="margin-bottom:var(--cds-gap-md)"></div>
 
   <h2 class="y-h2" id="next"><span>ネクストアクション <small>優先度順・上位5件</small></span><button class="y-linkbtn" data-go="actions">すべて見る →</button></h2>
   <div class="y-card"><ul class="y-nalist" data-draw="na-home" data-limit="5"></ul><div class="y-note">事実欄はGA4・データシート・Postiz・PR TIMES・LINE・Wantedlyの実データ、アクション欄はルールによる提案です。高＝今月の着座・成約に直結／中＝来月以降のリード／低＝計測・整備。</div></div>
-
-
-  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
-   <div class="y-card" id="funnel">
-    <div class="y-cardhead"><h3>ファネル<small data-draw="f-summary"></small></h3>
-     <div class="y-seg" role="group" aria-label="期間"><button data-fseg="all" aria-pressed="false">全期間</button><button data-fseg="month" aria-pressed="true">選択期間</button></div></div>
-    <div class="y-funnel" data-draw="funnel"></div>
-    <div class="y-note">右の%は、ひとつ前の段階からの移行率。フォーム送信はGA4のキーイベントで、営業・求職者も含むため商談設定より大きくなります。商談以降は商談DB（データシート）（問い合わせ区分＝法人）。成約と「送客くん・採用くん」は成約日の月（未入力なら商談日の月）で数えます。</div>
-   </div>
-   <div class="y-card" id="todo"><h3>今日やること（要フォロー） <span class="y-count" data-draw="todo-count">—</span></h3>
-    <ul class="y-todo" data-draw="todo"></ul>
-    <div class="y-note">ルール：着座・提案中は3日・7日・14日後にフォロー。商談日を過ぎて「設定済」のままの行は結果の更新待ち。</div>
-   </div>
-  </div>
-
-  <div class="y-grid2" style="margin-top:var(--cds-gap-md)">
-   <div class="y-card"><h3>週ごとの商談（月曜はじまり・法人）</h3>
-    <div class="y-legend"><span><i data-draw="lg0"></i>商談設定</span><span><i data-draw="lg1"></i>着座</span><span>点線＝週の目安10件</span></div>
-    <div class="y-chart" data-draw="weekchart"></div>
-   </div>
-   <div class="y-card"><h3>流入経路別の商談（今月・法人）</h3>
-    <div class="y-hbars" data-draw="channels"></div>
-    <div class="y-note">流入経路＝最後にHPへ来た経路。「何で知ったか」（認知経路）はまだ未記入の行が多いです。</div>
-   </div>
-  </div>
-
-  <h2 class="y-h2" id="map">施策マップ<small>5軸・24施策の今月の数字（クリックで詳細タブへ・「未計測」はデータ未接続）</small></h2>
-  <div class="y-axes" data-draw="imap"></div>
  </section>
 
 
@@ -663,8 +620,9 @@ body{padding:16px}
 
  <!-- 公式LINE -->
  <section id="line" data-page hidden>
-  <h1 class="y-h1">公式LINE</h1>
+  <h1 class="y-h1">LINE（Lステップ）</h1>
   <p class="y-lede">【公式】株式会社YORISOI。見るのは選んだ期間の「友だち増加」です（合計は参考）。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="line"></div></div>
   <div class="y-pks" data-draw="p-line"></div>
   <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（公式LINE）</h3><ul class="y-nalist" data-draw="na-3" data-ch="公式LINE"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
   <div class="y-card"><h3>友だち数の推移と日ごとの増加</h3>
@@ -706,6 +664,7 @@ body{padding:16px}
  <section id="pr" data-page hidden>
   <h1 class="y-h1">PR TIMES</h1>
   <p class="y-lede">PR TIMES管理画面のリリース別レポート（<b data-draw="pr-total">—</b> 本）。記事のPV・訪問者・転載サイト数は 2026/9/1〜11/14 の値、HP流入は今月のGA4（utm_source=prtimes）を記事番号で突き合わせています。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="pr"></div></div>
   <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（PR TIMES）</h3><ul class="y-nalist" data-draw="na-2" data-ch="PR TIMES"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
   <div class="y-pks" data-draw="p-pr"></div>
   <div class="y-grid" style="margin-bottom:var(--cds-gap-md)">
@@ -742,10 +701,42 @@ body{padding:16px}
    <tbody data-draw="sns-body"></tbody></table></div>
  </section>
 
+ <section id="note" data-page hidden>
+  <h1 class="y-h1">note</h1>
+  <p class="y-lede">note記事からHPへの流入とフォーム送信。記事を出したらUTM一覧の形式でリンクにUTMを付け、データシートの施策ログに記録します。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="note"></div></div>
+  <div class="y-card"><h3>これまでの分析</h3><ul class="y-ilist" style="margin:0;padding-left:18px"><li>2026/11/3「note・Wantedly・HPブログの現状整理」：noteは代表名義の1本のみ、法人向けの記事0本。法人の問い合わせフォーム送信は0件。</li><li>次の一手：法人向けnote記事を週2本、記事ごとのUTM、流入経路に「note」を追加。</li></ul><div class="y-note">詳しくは「記録・分析をもっと見る」＞分析レポート。</div></div>
+ </section>
+
+ <section id="x" data-page hidden>
+  <h1 class="y-h1">X</h1>
+  <p class="y-lede">プロフィール欄のUTMでアカウント単位に計測しています（投稿ごとにはUTMを付けない）。投稿ごとの反応はGrokで確認します。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="x"></div></div>
+  <div class="y-card"><h3>投稿の記録（Postiz・10/23〜11/20）</h3><div data-stream-posts="x"></div></div>
+ </section>
+
+ <section id="threads" data-page hidden>
+  <h1 class="y-h1">Threads</h1>
+  <p class="y-lede">プロフィール欄のUTMでアカウント単位に計測しています。Threadsは商談の流入経路として最も件数が多いチャネルです。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="threads"></div></div>
+  <div class="y-card"><h3>投稿の記録（Postiz・10/23〜11/20）</h3><div data-stream-posts="threads"></div></div>
+ </section>
+
+ <section id="mail" data-page hidden>
+  <h1 class="y-h1">メール面談設定</h1>
+  <p class="y-lede">HPフォームの問い合わせにメールで返信し、商談の日程を決めるまで。届いた問い合わせのうち、まだ商談になっていない会社を先に追いかけます。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="mail"></div></div>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>商談になっていない有効な問い合わせ</h3><div data-mail-missing></div></div>
+  <div class="y-card"><h3>次のページ</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="y-btn" data-go="deals">🤝 商談一覧</button><button class="y-btn" data-go="follow">⏰ 要フォロー</button><button class="y-btn" data-go="pmf">🎯 問い合わせ・PMF</button></div></div>
+ </section>
+
  <!-- 流入 -->
  <section id="traffic" data-page hidden>
-  <h1 class="y-h1">流入（GA4）</h1>
+  <h1 class="y-h1">HP・GA4・サーチコンソール</h1>
   <p class="y-lede">yorisoi-hr.com の直近60日のセッションとフォーム送信（キーイベント）。</p>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>月別のまとめ</h3><div data-stream="hp"></div></div>
+  <div data-aio style="margin:0 0 var(--cds-gap-md,16px)"></div>
+  <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>くわしいページ</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="y-btn" data-go="seo">🔍 検索・HPブログ</button><button class="y-btn" data-go="hp">🖥️ HPダッシュボード</button><button class="y-btn" data-go="lp">📄 LP管理</button></div></div>
   <div class="y-card" style="margin-bottom:var(--cds-gap-md)"><h3>ネクストアクション（HP）</h3><ul class="y-nalist" data-draw="na-0" data-ch="HP"></ul><div class="y-note">事実は実データ、アクションはルールによる提案です。</div></div>
   <div class="y-pks" data-draw="p-ga"></div>
   <div class="y-card"><h3>日別セッションとフォーム送信</h3>
@@ -811,6 +802,8 @@ body{padding:16px}
 </div>
 
 <script src="data.js?v=1126f"></script>
+<script>window.YSTREAM={"missing": [["11/19・11/30", "Asset Business", "送客くん。2回目の問い合わせで、12/1の商談を希望していた", "最優先"], ["11/26", "株式会社ZEKA", "送客くん。料金がわかる資料の希望", "高"], ["11/26", "オールイン株式会社", "送客くん。支援先への提案を検討", "中"], ["11/27", "医療法人社団Plexus", "送客くん。2027年の事業立ち上げに向けて", "中"], ["11/30", "株式会社A-Doc", "送客くん。ターゲットと料金を聞きたい", "高"], ["12/1", "アイビーメディカル株式会社", "医療・介護の人材紹介。資料請求", "高"], ["12/1", "株式会社KoKoKaRa", "送客くん。少数からの導入を検討", "高"], ["11/19", "株式会社明光キャリアパートナーズ", "送客くん。導入検討・電話希望", "高"], ["11/19", "株式会社ナハト", "送客くん。利用希望", "高"], ["11/20", "ママル株式会社", "送客くん。岡山県北での対応可否", "中"], ["11/25", "株式会社ハンズグローバル", "送客くん。前向きに検討", "高"]], "missing_note": "定例（今週の定例（11/26〜12/2））時点で、商談一覧にない有効な問い合わせ。返信・日程調整が終わったらKPIシート①タブに商談として記入します。"};</script>
+<script defer src="streams.js?v=1206a"></script>
 <script src="runtime.js?v=1126f"></script>
 <script src="base.js?v=1126f"></script>
 <script src="notion.js?v=1126f"></script>
